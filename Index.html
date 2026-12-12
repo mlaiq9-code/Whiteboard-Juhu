@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Whiteboard-Juhu — AI Math & Science Tutor</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dfe4ec;
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --grid: #eceff4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    header {
+      height: 54px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      flex-shrink: 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: #e8f0fe; color: var(--primary);
+      display: grid; place-items: center; font-weight: 700; font-size: 16px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 11px; color: var(--muted); display: block; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .status-badge {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Responsive Workspace Layout */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 230px 1fr 310px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Left Panel: Reserved Tutor Avatar/Video Slot */
+    .tutor-panel {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tutor-slot {
+      flex: 1;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      gap: 8px;
+    }
+    .tutor-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #fef3c7);
+      border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+    }
+    .slot-label { font-size: 12px; font-weight: 600; color: var(--primary); }
+    .slot-sub { font-size: 11px; color: var(--muted); }
+
+    /* Center Panel: Interactive Grid Whiteboard */
+    .board-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow: hidden;
+    }
+
+    canvas {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .color-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid #fff; box-shadow: 0 0 0 1px #cbd5e1;
+      cursor: pointer;
+    }
+
+    /* Right Panel: AI Tutor & Voice Chat */
+    .chat-panel {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-header {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .messages {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      max-width: 90%;
+      line-height: 1.4;
+    }
+    .msg.ai { background: #eff6ff; color: #1e3a8a; align-self: flex-start; }
+    .msg.user { background: #f3f4f6; color: #111827; align-self: flex-end; }
+
+    .chat-input {
+      border-top: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      gap: 6px;
+    }
+    .chat-input input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .send-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Mobile & Tablet Auto-Adjustment (< 860px) */
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 220px;
+      }
+      /* Float Tutor Feed as compact card in top-left of whiteboard */
+      .tutor-panel {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 128px;
+        height: 156px;
+        z-index: 10;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      }
+      .tutor-avatar { width: 52px; height: 52px; font-size: 26px; }
+      .slot-sub { display: none; }
+      .chat-panel {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      .hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">J</div>
+      <div>
+        <h1>Whiteboard-Juhu</h1>
+        <span>AI Math & Science Tutor</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="status-badge">AI Ready</span>
+      <button class="pill-btn hide-mobile" onclick="uploadImage()">Upload Homework</button>
+      <button class="pill-btn" onclick="toggleTutor()">Tutor Slot</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left / Floating Reserved Tutor Window -->
+    <aside class="tutor-panel" id="tutorPanel">
+      <div class="panel-title">
+        <span>Tutor Feed</span>
+        <span style="cursor:pointer;color:#6b7280;" onclick="toggleTutor()">✕</span>
+      </div>
+      <div class="tutor-slot" id="liveTutorContainer">
+        <!-- Replace this avatar block with a video/canvas stream in the future -->
+        <div class="tutor-avatar">👩‍🏫</div>
+        <div class="slot-label">Live Tutor Slot</div>
+        <div class="slot-sub">Reserved for animated AI tutor</div>
+      </div>
+    </aside>
+
+    <!-- Center Interactive Whiteboard -->
+    <section class="board-area">
+      <canvas id="board"></canvas>
+      <div class="toolbar">
+        <button class="tool-btn active" id="penBtn" onclick="setTool('pen')">Pen</button>
+        <button class="tool-btn" id="eraserBtn" onclick="setTool('eraser')">Eraser</button>
+        <div class="color-dot" style="background:#111827" onclick="setColor('#111827')"></div>
+        <div class="color-dot" style="background:#2563eb" onclick="setColor('#2563eb')"></div>
+        <div class="color-dot" style="background:#dc2626" onclick="setColor('#dc2626')"></div>
+        <button class="tool-btn" onclick="undo()">Undo</button>
+        <button class="tool-btn" onclick="clearBoard()">Clear</button>
+      </div>
+    </section>
+
+    <!-- Right / Bottom AI Tutor Chat -->
+    <section class="chat-panel">
+      <div class="chat-header">
+        <span>AI Tutor & Voice</span>
+        <span style="color:#047857;font-size:11px;">● Active</span>
+      </div>
+      <div class="messages" id="messages">
+        <div class="msg ai">
+          Hi! Write or draw a math problem on the board, or type your question below and we'll solve it step by step.
+        </div>
+      </div>
+      <form class="chat-input" onsubmit="sendMessage(event)">
+        <input id="promptInput" type="text" placeholder="Ask Juhu a question or request hints..." required />
+        <button class="send-btn" type="submit">Ask AI</button>
+      </form>
+    </section>
+  </main>
+
+  <input type="file" id="fileInput" accept="image/*" hidden />
+
+  <script>
+    const canvas = document.getElementById("board");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+    let tool = "pen";
+    let color = "#111827";
+    let history = [];
+
+    function resizeCanvas() {
+      const snapshot = canvas.toDataURL();
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = snapshot;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("load", () => {
+      resizeCanvas();
+      saveState();
+    });
+
+    function saveState() {
+      history.push(canvas.toDataURL());
+      if (history.length > 25) history.shift();
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      drawing = true;
+      const { x, y } = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const { x, y } = getPos(e);
+      ctx.globalCompositeOperation = tool === "eraser" ? "destination-out" : "source-over";
+      ctx.strokeStyle = color;
+      ctx.lineWidth = tool === "eraser" ? 22 : 3;
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    });
+
+    canvas.addEventListener("pointerup", () => {
+      if (drawing) { drawing = false; saveState(); }
+    });
+
+    function setTool(t) {
+      tool = t;
+      document.getElementById("penBtn").classList.toggle("active", t === "pen");
+      document.getElementById("eraserBtn").classList.toggle("active", t === "eraser");
+    }
+
+    function setColor(c) {
+      color = c;
+      setTool("pen");
+    }
+
+    function undo() {
+      if (history.length <= 1) return;
+      history.pop();
+      const rect = canvas.getBoundingClientRect();
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      };
+      img.src = history[history.length - 1];
+    }
+
+    function clearBoard() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      saveState();
+    }
+
+    function toggleTutor() {
+      const panel = document.getElementById("tutorPanel");
+      panel.style.display = panel.style.display === "none" ? "flex" : "none";
+      setTimeout(resizeCanvas, 50);
+    }
+
+    function uploadImage() {
+      document.getElementById("fileInput").click();
+    }
+
+    function sendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("promptInput");
+      const text = input.value.trim();
+      if (!text) return;
+      addMsg(text, "user");
+      input.value = "";
+      setTimeout(() => {
+        addMsg("Step 1: Let's identify what is given on the board and break it down together. (Next: connect your AI API endpoint here.)", "ai");
+      }, 400);
+    }
+
+    function addMsg(text, sender) {
+      const box = document.getElementById("messages");
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+</body>
+</html>
