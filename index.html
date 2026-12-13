@@ -23,6 +23,12 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -30,7 +36,6 @@
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
     }
 
     header {
@@ -86,6 +91,7 @@
 
     .workspace {
       flex: 1;
+      min-height: 0;
       display: grid;
       grid-template-columns: 230px 1fr 320px;
       overflow: hidden;
@@ -99,6 +105,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-height: 0;
     }
     .panel-title {
       font-size: 13px;
@@ -109,6 +116,7 @@
     }
     .tutor-slot {
       flex: 1;
+      min-height: 0;
       border: 1.5px dashed #cbd5e1;
       border-radius: 12px;
       background: #f8fafc;
@@ -141,207 +149,10 @@
 
     .board-area {
       position: relative;
+      min-width: 0;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       background-color: #fffef9;
       background-image:
-        linear-gradient(to right, var(--grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-      background-size: 24px 24px;
-      overflow: hidden;
-    }
 
-    canvas {
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: crosshair;
-      display: block;
-    }
-
-    .toolbar {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tool-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .color-dot {
-      width: 22px; height: 22px; border-radius: 50%;
-      border: 2px solid #fff; box-shadow: 0 0 0 1px #cbd5e1;
-      cursor: pointer;
-    }
-
-    .chat-panel {
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .chat-header {
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .messages {
-      flex: 1;
-      padding: 12px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13px;
-    }
-    .msg {
-      padding: 10px 12px;
-      border-radius: 12px;
-      max-width: 92%;
-      line-height: 1.5;
-      white-space: pre-wrap;
-    }
-    .msg.ai { background: #eff6ff; color: #1e3a8a; align-self: flex-start; }
-    .msg.user { background: #f3f4f6; color: #111827; align-self: flex-end; }
-
-    .chat-input {
-      border-top: 1px solid var(--border);
-      padding: 10px;
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .chat-input input {
-      flex: 1;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
-      min-width: 0;
-    }
-    .mic-btn {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .mic-btn.listening {
-      background: #fee2e2;
-      border-color: #ef4444;
-      color: #b91c1c;
-    }
-    .send-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 18px;
-      width: 100%;
-      max-width: 380px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .modal h2 { font-size: 16px; }
-    .modal p { font-size: 12px; color: var(--muted); line-height: 1.4; }
-    .modal input {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 13px;
-    }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-
-    @media (max-width: 860px) {
-      .workspace {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 220px;
-      }
-      .tutor-panel {
-        position: absolute;
-        top: 10px;
-        left: 10px;
-        width: 128px;
-        height: 156px;
-        z-index: 10;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 8px;
-        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-      }
-      .tutor-avatar { width: 52px; height: 52px; font-size: 26px; }
-      .slot-sub { display: none; }
-      .chat-panel {
-        border-left: none;
-        border-top: 1px solid var(--border);
-      }
-      .hide-mobile { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">
-      <div class="brand-icon">J</div>
-      <div>
-        <h1>Whiteboard-Juhu</h1>
-        <span>AI Math & Science Tutor</span>
-      </div>
-    </div>
-    <div class="header-actions">
-      <span class="status-badge" id="apiStatus">No API Key</span>
-      <button class="pill-btn active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
-      <button class="pill-btn" onclick="openSettings()">API Key</button>
-      <button class="pill-btn hide-mobile" onclick="uploadImage()">Upload</button>
-      <button class="pill-btn" onclick="toggleTutor()">Tutor Slot</button>
-    </div>
-  </header>
-
-  <main class="workspace">
-    <aside class="tutor-panel" id="tutorPanel">
-      <div class="panel-title">
-        <span>Tutor Feed</span>
-        <span style="cursor:pointer;color:#6b7280;" onclick="toggleTutor()">✕</span>
-      </div>
-      <div class="tutor-slot" id="liveTutorContainer">
