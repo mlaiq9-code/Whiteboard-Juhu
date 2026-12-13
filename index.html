@@ -3,120 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <title>Whiteboard-Juhu — AI Math & Science Tutor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --border: #dfe4ec;
-      --primary: #1e3a5f;
-      --accent: #2563eb;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --grid: #eaedf3;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-    }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      height: 100dvh;
+      background: #f4f6f9;
+      color: #1f2937;
+      height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
-
     header {
       height: 54px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      border-bottom: 1px solid #dfe4ec;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 14px;
       flex-shrink: 0;
     }
-
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 10px;
-      background: #e8f0fe; color: var(--primary);
+      background: #e8f0fe; color: #1e3a5f;
       display: grid; place-items: center; font-weight: 700; font-size: 16px;
     }
-    .brand h1 { font-size: 16px; font-weight: 700; line-height: 1.1; }
-    .brand span { font-size: 11px; color: var(--muted); display: block; }
-
+    .brand h1 { font-size: 16px; font-weight: 700; }
+    .brand span { font-size: 11px; color: #6b7280; display: block; }
     .header-actions { display: flex; align-items: center; gap: 8px; }
     .pill-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .pill-btn.active {
-      background: #eff6ff;
-      border-color: #93c5fd;
-      color: #1d4ed8;
-      font-weight: 600;
+      border: 1px solid #dfe4ec; background: #fff; color: #1f2937;
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
     }
     .status-badge {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
+      background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
     }
     .status-badge.connected {
-      background: #ecfdf5;
-      color: #047857;
-      border-color: #a7f3d0;
+      background: #ecfdf5; color: #047857; border-color: #a7f3d0;
     }
-
     .workspace {
       flex: 1;
+      display: flex;
       min-height: 0;
-      display: grid;
-      grid-template-columns: 230px 1fr 320px;
+      width: 100%;
       overflow: hidden;
-      position: relative;
     }
-
     .tutor-panel {
-      background: var(--surface);
-      border-right: 1px solid var(--border);
+      width: 220px;
+      background: #ffffff;
+      border-right: 1px solid #dfe4ec;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      min-height: 0;
-    }
-    .panel-title {
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-shrink: 0;
     }
     .tutor-slot {
       flex: 1;
-      min-height: 0;
       border: 1.5px dashed #cbd5e1;
       border-radius: 12px;
       background: #f8fafc;
@@ -129,30 +76,314 @@
       gap: 8px;
     }
     .tutor-avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #dbeafe, #fef3c7);
-      border: 3px solid #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      display: grid;
-      place-items: center;
-      font-size: 42px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      width: 84px; height: 84px; border-radius: 50%;
+      background: #dbeafe; display: grid; place-items: center; font-size: 38px;
     }
-    .tutor-avatar.speaking {
-      transform: scale(1.06);
-      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18);
-    }
-    .slot-label { font-size: 12px; font-weight: 600; color: var(--primary); }
-    .slot-sub { font-size: 11px; color: var(--muted); }
-
     .board-area {
-      position: relative;
+      flex: 1;
       min-width: 0;
-      min-height: 0;
       display: flex;
       flex-direction: column;
       background-color: #fffef9;
       background-image:
+        linear-gradient(to right, #eaedf3 1px, transparent 1px),
+        linear-gradient(to bottom, #eaedf3 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    canvas {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .toolbar {
+      background: #ffffff;
+      border-top: 1px solid #dfe4ec;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tool-btn {
+      border: 1px solid #dfe4ec; background: #fff;
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    }
+    .tool-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+    .color-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid #fff; box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer;
+    }
+    .chat-panel {
+      width: 320px;
+      background: #ffffff;
+      border-left: 1px solid #dfe4ec;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .chat-header {
+      padding: 12px; border-bottom: 1px solid #dfe4ec;
+      font-size: 13px; font-weight: 700; display: flex; justify-content: space-between;
+    }
+    .messages {
+      flex: 1; padding: 12px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px; font-size: 13px;
+    }
+    .msg {
+      padding: 10px 12px; border-radius: 12px; max-width: 92%;
+      line-height: 1.45; white-space: pre-wrap;
+    }
+    .msg.ai { background: #eff6ff; color: #1e3a8a; align-self: flex-start; }
+    .msg.user { background: #f3f4f6; color: #111827; align-self: flex-end; }
+    .chat-input {
+      border-top: 1px solid #dfe4ec; padding: 10px; display: flex; gap: 6px;
+    }
+    .chat-input input {
+      flex: 1; border: 1px solid #dfe4ec; border-radius: 8px; padding: 8px 10px; font-size: 13px;
+    }
+    .send-btn {
+      background: #1e3a5f; color: #fff; border: none; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 14px; padding: 18px; width: 100%; max-width: 380px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal input {
+      width: 100%; border: 1px solid #dfe4ec; border-radius: 8px; padding: 10px; font-size: 13px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    @media (max-width: 860px) {
+      .workspace { flex-direction: column; }
+      .tutor-panel { display: none; }
+      .chat-panel { width: 100%; height: 220px; border-left: none; border-top: 1px solid #dfe4ec; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">J</div>
+      <div>
+        <h1>Whiteboard-Juhu</h1>
+        <span>AI Math & Science Tutor</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="status-badge" id="apiStatus">No API Key</span>
+      <button class="pill-btn" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice</button>
+      <button class="pill-btn" onclick="openSettings()">API Key</button>
+    </div>
+  </header>
 
+  <main class="workspace">
+    <aside class="tutor-panel">
+      <div style="font-size:13px;font-weight:700;">Tutor Feed</div>
+      <div class="tutor-slot">
+        <div class="tutor-avatar">👩‍🏫</div>
+        <div style="font-size:12px;font-weight:600;color:#1e3a5f;">Juhu Tutor</div>
+        <div style="font-size:11px;color:#6b7280;">Step-by-step board helper</div>
+      </div>
+    </aside>
+
+    <section class="board-area">
+      <canvas id="board"></canvas>
+      <div class="toolbar">
+        <button class="tool-btn active" id="penBtn" onclick="setTool('pen')">Pen</button>
+        <button class="tool-btn" id="eraserBtn" onclick="setTool('eraser')">Eraser</button>
+        <div class="color-dot" style="background:#111827" onclick="setColor('#111827')"></div>
+        <div class="color-dot" style="background:#2563eb" onclick="setColor('#2563eb')"></div>
+        <div class="color-dot" style="background:#dc2626" onclick="setColor('#dc2626')"></div>
+        <button class="tool-btn" onclick="clearBoard()">Clear</button>
+      </div>
+    </section>
+
+    <section class="chat-panel">
+      <div class="chat-header">
+        <span>AI Tutor</span>
+        <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
+      </div>
+      <div class="messages" id="messages">
+        <div class="msg ai">Draw a problem on the board and ask Juhu for step-by-step help.</div>
+      </div>
+      <form class="chat-input" onsubmit="sendMessage(event)">
+        <button class="pill-btn" type="button" onclick="startListening()">🎤</button>
+        <input id="promptInput" type="text" placeholder="Ask Juhu..." required />
+        <button class="send-btn" type="submit">Ask AI</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2 style="font-size:16px;">Gemini API Key</h2>
+      <input id="apiKeyInput" type="password" placeholder="Paste AIza... key here" />
+      <div class="modal-actions">
+        <button class="pill-btn" onclick="closeSettings()">Cancel</button>
+        <button class="send-btn" onclick="saveApiKey()">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "whiteboard_juhu_gemini_key";
+    const MODEL_NAME = "gemini-3.5-flash-lite";
+    const canvas = document.getElementById("board");
+    const ctx = canvas.getContext("2d");
+    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 220;
+
+    function syncCanvasSize() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      canvas.width = Math.round(rect.width);
+      canvas.height = Math.round(rect.height);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+    }
+
+    window.addEventListener("resize", syncCanvasSize);
+    setTimeout(syncCanvasSize, 50);
+    setTimeout(syncCanvasSize, 300);
+
+    function getApiKey() { return localStorage.getItem(STORAGE_KEY) || ""; }
+    function updateBadge() {
+      const b = document.getElementById("apiStatus");
+      if (getApiKey()) { b.textContent = "AI Connected"; b.classList.add("connected"); }
+      else { b.textContent = "No API Key"; b.classList.remove("connected"); }
+    }
+    updateBadge();
+
+    function openSettings() {
+      document.getElementById("apiKeyInput").value = getApiKey();
+      document.getElementById("settingsModal").classList.add("open");
+    }
+    function closeSettings() { document.getElementById("settingsModal").classList.remove("open"); }
+    function saveApiKey() {
+      const v = document.getElementById("apiKeyInput").value.trim();
+      if (v) localStorage.setItem(STORAGE_KEY, v); else localStorage.removeItem(STORAGE_KEY);
+      updateBadge();
+      closeSettings();
+    }
+
+    function toggleVoice() {
+      voiceOn = !voiceOn;
+      document.getElementById("voiceToggleBtn").textContent = voiceOn ? "🔊 Voice" : "🔇 Muted";
+    }
+    function speak(t) {
+      if (!voiceOn || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(t.replace(/\$/g, "")));
+    }
+    function startListening() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      const rec = new SR();
+      rec.lang = "en-US";
+      rec.onresult = (e) => {
+        document.getElementById("promptInput").value = e.results[0][0].transcript;
+        sendMessage(new Event("submit"));
+      };
+      rec.start();
+    }
+
+    function pos(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.addEventListener("pointerdown", (e) => {
+      drawing = true;
+      const p = pos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const p = pos(e);
+      ctx.globalCompositeOperation = tool === "eraser" ? "destination-out" : "source-over";
+      ctx.strokeStyle = color;
+      ctx.lineWidth = tool === "eraser" ? 22 : 3;
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+    canvas.addEventListener("pointerup", () => { drawing = false; });
+
+    function setTool(t) {
+      tool = t;
+      document.getElementById("penBtn").classList.toggle("active", t === "pen");
+      document.getElementById("eraserBtn").classList.toggle("active", t === "eraser");
+    }
+    function setColor(c) { color = c; setTool("pen"); }
+    function clearBoard() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      noteY = 220;
+    }
+
+    function writeHandwrittenNote(text) {
+      const lines = text.replace(/\$/g, "").split("\n").map(s => s.trim()).filter(Boolean).slice(0, 4);
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.font = "bold 28px 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif";
+      ctx.fillStyle = "#1d4ed8";
+      for (const line of lines) {
+        ctx.fillText(line.slice(0, 45), 60, noteY);
+        noteY += 38;
+      }
+      ctx.restore();
+    }
+
+    async function sendMessage(e) {
+      e.preventDefault();
+      const apiKey = getApiKey();
+      if (!apiKey) { openSettings(); return; }
+      const inp = document.getElementById("promptInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      addMsg(text, "user");
+      inp.value = "";
+      document.getElementById("tutorState").textContent = "● Thinking...";
+      const b64 = canvas.toDataURL("image/png").split(",")[1];
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: "You are Juhu, a helpful whiteboard math/science tutor. Do not use $ signs. Keep replies concise and end with BOARD_NOTE: followed by 1-3 short step lines." }] },
+            contents: [{ role: "user", parts: [{ text }, { inlineData: { mimeType: "image/png", data: b64 } }] }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "API error");
+        const full = (data.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/\$/g, "");
+        const idx = full.indexOf("BOARD_NOTE:");
+        const chatText = idx >= 0 ? full.slice(0, idx).trim() : full;
+        const boardText = idx >= 0 ? full.slice(idx + 11).trim() : "";
+        addMsg(chatText, "ai");
+        speak(chatText);
+        if (boardText) writeHandwrittenNote(boardText);
+      } catch (err) {
+        addMsg("Error: " + err.message, "ai");
+      } finally {
+        document.getElementById("tutorState").textContent = "● Ready";
+      }
+    }
+
+    function addMsg(t, who) {
+      const box = document.getElementById("messages");
+      const d = document.createElement("div");
+      d.className = "msg " + who;
+      d.textContent = t;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+</body>
+</html>
