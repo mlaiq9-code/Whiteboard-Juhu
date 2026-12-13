@@ -6,6 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Whiteboard-Juhu — AI Math & Science Tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f6f9;
@@ -15,7 +18,7 @@
       --accent: #2563eb;
       --text: #1f2937;
       --muted: #6b7280;
-      --grid: #eceff4;
+      --grid: #eaedf3;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,6 +63,12 @@
       font-size: 12px;
       cursor: pointer;
     }
+    .pill-btn.active {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
     .status-badge {
       background: #fef3c7;
       color: #92400e;
@@ -78,7 +87,7 @@
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 230px 1fr 310px;
+      grid-template-columns: 230px 1fr 320px;
       overflow: hidden;
       position: relative;
     }
@@ -121,6 +130,11 @@
       display: grid;
       place-items: center;
       font-size: 42px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tutor-avatar.speaking {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18);
     }
     .slot-label { font-size: 12px; font-weight: 600; color: var(--primary); }
     .slot-sub { font-size: 11px; color: var(--muted); }
@@ -185,6 +199,7 @@
       font-weight: 700;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
     .messages {
       flex: 1;
@@ -198,8 +213,8 @@
     .msg {
       padding: 10px 12px;
       border-radius: 12px;
-      max-width: 90%;
-      line-height: 1.45;
+      max-width: 92%;
+      line-height: 1.5;
       white-space: pre-wrap;
     }
     .msg.ai { background: #eff6ff; color: #1e3a8a; align-self: flex-start; }
@@ -210,6 +225,7 @@
       padding: 10px;
       display: flex;
       gap: 6px;
+      align-items: center;
     }
     .chat-input input {
       flex: 1;
@@ -217,6 +233,20 @@
       border-radius: 8px;
       padding: 8px 10px;
       font-size: 13px;
+      min-width: 0;
+    }
+    .mic-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .mic-btn.listening {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
     }
     .send-btn {
       background: var(--primary);
@@ -227,9 +257,9 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    /* API Key Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -301,6 +331,7 @@
     </div>
     <div class="header-actions">
       <span class="status-badge" id="apiStatus">No API Key</span>
+      <button class="pill-btn active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
       <button class="pill-btn" onclick="openSettings()">API Key</button>
       <button class="pill-btn hide-mobile" onclick="uploadImage()">Upload</button>
       <button class="pill-btn" onclick="toggleTutor()">Tutor Slot</button>
@@ -314,310 +345,3 @@
         <span style="cursor:pointer;color:#6b7280;" onclick="toggleTutor()">✕</span>
       </div>
       <div class="tutor-slot" id="liveTutorContainer">
-        <div class="tutor-avatar" id="tutorAvatar">👩‍🏫</div>
-        <div class="slot-label">Live Tutor Slot</div>
-        <div class="slot-sub">Reserved for animated AI tutor</div>
-      </div>
-    </aside>
-
-    <section class="board-area">
-      <canvas id="board"></canvas>
-      <div class="toolbar">
-        <button class="tool-btn active" id="penBtn" onclick="setTool('pen')">Pen</button>
-        <button class="tool-btn" id="eraserBtn" onclick="setTool('eraser')">Eraser</button>
-        <div class="color-dot" style="background:#111827" onclick="setColor('#111827')"></div>
-        <div class="color-dot" style="background:#2563eb" onclick="setColor('#2563eb')"></div>
-        <div class="color-dot" style="background:#dc2626" onclick="setColor('#dc2626')"></div>
-        <button class="tool-btn" onclick="undo()">Undo</button>
-        <button class="tool-btn" onclick="clearBoard()">Clear</button>
-      </div>
-    </section>
-
-    <section class="chat-panel">
-      <div class="chat-header">
-        <span>AI Tutor & Voice</span>
-        <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
-      </div>
-      <div class="messages" id="messages">
-        <div class="msg ai">
-          Tap "API Key" at the top to save your Gemini API key once, then draw or type any question and I will help solve it step by step!
-        </div>
-      </div>
-      <form class="chat-input" onsubmit="sendMessage(event)">
-        <input id="promptInput" type="text" placeholder="Ask Juhu a question or request hints..." required />
-        <button class="send-btn" type="submit">Ask AI</button>
-      </form>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <h2>Gemini API Key Settings</h2>
-      <p>Your key is stored only in this browser on your device and sent directly to Google's Gemini API.</p>
-      <input id="apiKeyInput" type="password" placeholder="Paste AIza... key here" />
-      <div class="modal-actions">
-        <button class="pill-btn" onclick="closeSettings()">Cancel</button>
-        <button class="send-btn" onclick="saveApiKey()">Save Key</button>
-      </div>
-    </div>
-  </div>
-
-  <input type="file" id="fileInput" accept="image/*" hidden />
-
-  <script>
-    const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const MODEL_NAME = "gemini-3.5-flash-lite";
-
-    const canvas = document.getElementById("board");
-    const ctx = canvas.getContext("2d");
-    let drawing = false;
-    let tool = "pen";
-    let color = "#111827";
-    let history = [];
-
-    function getApiKey() {
-      return localStorage.getItem(STORAGE_KEY) || "";
-    }
-
-    function updateApiBadge() {
-      const badge = document.getElementById("apiStatus");
-      if (getApiKey()) {
-        badge.textContent = "AI Connected";
-        badge.classList.add("connected");
-      } else {
-        badge.textContent = "No API Key";
-        badge.classList.remove("connected");
-      }
-    }
-
-    function openSettings() {
-      document.getElementById("apiKeyInput").value = getApiKey();
-      document.getElementById("settingsModal").classList.add("open");
-    }
-
-    function closeSettings() {
-      document.getElementById("settingsModal").classList.remove("open");
-    }
-
-    function saveApiKey() {
-      const val = document.getElementById("apiKeyInput").value.trim();
-      if (val) {
-        localStorage.setItem(STORAGE_KEY, val);
-      } else {
-        localStorage.removeItem(STORAGE_KEY);
-      }
-      updateApiBadge();
-      closeSettings();
-    }
-
-    function resizeCanvas() {
-      const snapshot = canvas.toDataURL();
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      const img = new Image();
-      img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
-      img.src = snapshot;
-    }
-
-    window.addEventListener("resize", resizeCanvas);
-    window.addEventListener("load", () => {
-      resizeCanvas();
-      saveState();
-      updateApiBadge();
-      if (!getApiKey()) openSettings();
-    });
-
-    function saveState() {
-      history.push(canvas.toDataURL());
-      if (history.length > 25) history.shift();
-    }
-
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    }
-
-    canvas.addEventListener("pointerdown", (e) => {
-      drawing = true;
-      const { x, y } = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-    });
-
-    canvas.addEventListener("pointermove", (e) => {
-      if (!drawing) return;
-      const { x, y } = getPos(e);
-      ctx.globalCompositeOperation = tool === "eraser" ? "destination-out" : "source-over";
-      ctx.strokeStyle = color;
-      ctx.lineWidth = tool === "eraser" ? 22 : 3;
-      ctx.lineTo(x, y);
-      ctx.stroke();
-    });
-
-    canvas.addEventListener("pointerup", () => {
-      if (drawing) { drawing = false; saveState(); }
-    });
-
-    function setTool(t) {
-      tool = t;
-      document.getElementById("penBtn").classList.toggle("active", t === "pen");
-      document.getElementById("eraserBtn").classList.toggle("active", t === "eraser");
-    }
-
-    function setColor(c) {
-      color = c;
-      setTool("pen");
-    }
-
-    function undo() {
-      if (history.length <= 1) return;
-      history.pop();
-      const rect = canvas.getBoundingClientRect();
-      const img = new Image();
-      img.onload = () => {
-        ctx.clearRect(0, 0, rect.width, rect.height);
-        ctx.drawImage(img, 0, 0, rect.width, rect.height);
-      };
-      img.src = history[history.length - 1];
-    }
-
-    function clearBoard() {
-      const rect = canvas.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      saveState();
-    }
-
-    function toggleTutor() {
-      const panel = document.getElementById("tutorPanel");
-      panel.style.display = panel.style.display === "none" ? "flex" : "none";
-      setTimeout(resizeCanvas, 50);
-    }
-
-    function uploadImage() {
-      document.getElementById("fileInput").click();
-    }
-
-    document.getElementById("fileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const rect = canvas.getBoundingClientRect();
-          const scale = Math.min(rect.width / img.width, rect.height / img.height, 0.85);
-          const w = img.width * scale;
-          const h = img.height * scale;
-          ctx.globalCompositeOperation = "source-over";
-          ctx.drawImage(img, (rect.width - w) / 2, (rect.height - h) / 2, w, h);
-          saveState();
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function writeNoteOnBoard(noteText) {
-      const rect = canvas.getBoundingClientRect();
-      ctx.save();
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#1e3a8a";
-      ctx.font = "600 14px sans-serif";
-      const lines = noteText.split("\n").slice(0, 5);
-      let y = Math.max(40, rect.height - 110);
-      for (const line of lines) {
-        ctx.fillText(line.slice(0, 46), 24, y);
-        y += 20;
-      }
-      ctx.restore();
-      saveState();
-    }
-
-    async function sendMessage(e) {
-      e.preventDefault();
-      const apiKey = getApiKey();
-      if (!apiKey) {
-        openSettings();
-        return;
-      }
-
-      const input = document.getElementById("promptInput");
-      const text = input.value.trim();
-      if (!text) return;
-
-      addMsg(text, "user");
-      input.value = "";
-
-      const stateEl = document.getElementById("tutorState");
-      stateEl.textContent = "● Thinking...";
-
-      const boardDataUrl = canvas.toDataURL("image/png");
-      const base64Png = boardDataUrl.split(",")[1];
-
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent`;
-        const response = await fetch(url, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey
-          },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{
-                text: "You are Juhu, a friendly, encouraging AI math and science tutor on a shared whiteboard. Give clear, concise step-by-step guidance. Also include a short 1-2 line 'BOARD_NOTE:' at the end if helpful to write on the board."
-              }]
-            },
-            contents: [{
-              role: "user",
-              parts: [
-                { text },
-                { inlineData: { mimeType: "image/png", data: base64Png } }
-              ]
-            }]
-          })
-        });
-
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.error?.message || "API request failed");
-        }
-
-        const reply =
-          data.candidates?.[0]?.content?.parts
-            ?.map((p) => p.text || "")
-            .join("")
-            .trim() || "I couldn't generate a response.";
-
-        const splitMarker = "BOARD_NOTE:";
-        const idx = reply.indexOf(splitMarker);
-        const chatReply = idx >= 0 ? reply.slice(0, idx).trim() : reply;
-        const boardNote = idx >= 0 ? reply.slice(idx + splitMarker.length).trim() : "";
-
-        addMsg(chatReply, "ai");
-        if (boardNote) {
-          writeNoteOnBoard(boardNote);
-        }
-      } catch (err) {
-        addMsg("Error: " + err.message + " (Tap 'API Key' above if you need to check your key.)", "ai");
-      } finally {
-        stateEl.textContent = "● Ready";
-      }
-    }
-
-    function addMsg(text, sender) {
-      const box = document.getElementById("messages");
-      const div = document.createElement("div");
-      div.className = "msg " + sender;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
-  </script>
-</body>
-</html>
