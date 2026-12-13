@@ -327,16 +327,36 @@
       noteY = 220;
     }
 
-    function writeHandwrittenNote(text) {
-      const lines = text.replace(/\$/g, "").split("\n").map(s => s.trim()).filter(Boolean).slice(0, 4);
+    async function writeHandwrittenNote(text) {
+      const lines = text
+        .replace(/\$/g, "")
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 4);
+
+      if (!lines.length) return;
+
+      const startX = 60;
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.font = "bold 28px 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif";
-      ctx.fillStyle = "#1d4ed8";
-      for (const line of lines) {
-        ctx.fillText(line.slice(0, 45), 60, noteY);
+      ctx.font = "bold 28px 'Patrick Hand', 'Caveat', 'Comic Sans MS', cursive, sans-serif";
+
+      for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
+        const line = lines[lineIdx].slice(0, 46);
+        ctx.fillStyle = lineIdx === lines.length - 1 ? "#047857" : "#1d4ed8";
+        let cursorX = startX;
+
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          ctx.fillText(ch, cursorX, noteY);
+          cursorX += ctx.measureText(ch).width;
+          await new Promise((resolve) => setTimeout(resolve, 25));
+        }
+
         noteY += 38;
       }
+
       ctx.restore();
     }
 
@@ -368,7 +388,7 @@
         const boardText = idx >= 0 ? full.slice(idx + 11).trim() : "";
         addMsg(chatText, "ai");
         speak(chatText);
-        if (boardText) writeHandwrittenNote(boardText);
+        if (boardText) await writeHandwrittenNote(boardText);
       } catch (err) {
         addMsg("Error: " + err.message, "ai");
       } finally {
