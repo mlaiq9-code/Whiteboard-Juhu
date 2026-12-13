@@ -30,7 +30,6 @@
       overflow: hidden;
     }
 
-    /* Top Header */
     header {
       height: 54px;
       background: var(--surface);
@@ -62,16 +61,20 @@
       cursor: pointer;
     }
     .status-badge {
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
     }
+    .status-badge.connected {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
 
-    /* Responsive Workspace Layout */
     .workspace {
       flex: 1;
       display: grid;
@@ -80,7 +83,6 @@
       position: relative;
     }
 
-    /* Left Panel: Reserved Tutor Avatar/Video Slot */
     .tutor-panel {
       background: var(--surface);
       border-right: 1px solid var(--border);
@@ -123,7 +125,6 @@
     .slot-label { font-size: 12px; font-weight: 600; color: var(--primary); }
     .slot-sub { font-size: 11px; color: var(--muted); }
 
-    /* Center Panel: Interactive Grid Whiteboard */
     .board-area {
       position: relative;
       display: flex;
@@ -170,7 +171,6 @@
       cursor: pointer;
     }
 
-    /* Right Panel: AI Tutor & Voice Chat */
     .chat-panel {
       background: var(--surface);
       border-left: 1px solid var(--border);
@@ -199,7 +199,8 @@
       padding: 10px 12px;
       border-radius: 12px;
       max-width: 90%;
-      line-height: 1.4;
+      line-height: 1.45;
+      white-space: pre-wrap;
     }
     .msg.ai { background: #eff6ff; color: #1e3a8a; align-self: flex-start; }
     .msg.user { background: #f3f4f6; color: #111827; align-self: flex-end; }
@@ -228,13 +229,45 @@
       cursor: pointer;
     }
 
-    /* Mobile & Tablet Auto-Adjustment (< 860px) */
+    /* API Key Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal h2 { font-size: 16px; }
+    .modal p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .modal input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
     @media (max-width: 860px) {
       .workspace {
         grid-template-columns: 1fr;
         grid-template-rows: 1fr 220px;
       }
-      /* Float Tutor Feed as compact card in top-left of whiteboard */
       .tutor-panel {
         position: absolute;
         top: 10px;
@@ -267,28 +300,26 @@
       </div>
     </div>
     <div class="header-actions">
-      <span class="status-badge">AI Ready</span>
-      <button class="pill-btn hide-mobile" onclick="uploadImage()">Upload Homework</button>
+      <span class="status-badge" id="apiStatus">No API Key</span>
+      <button class="pill-btn" onclick="openSettings()">API Key</button>
+      <button class="pill-btn hide-mobile" onclick="uploadImage()">Upload</button>
       <button class="pill-btn" onclick="toggleTutor()">Tutor Slot</button>
     </div>
   </header>
 
   <main class="workspace">
-    <!-- Left / Floating Reserved Tutor Window -->
     <aside class="tutor-panel" id="tutorPanel">
       <div class="panel-title">
         <span>Tutor Feed</span>
         <span style="cursor:pointer;color:#6b7280;" onclick="toggleTutor()">✕</span>
       </div>
       <div class="tutor-slot" id="liveTutorContainer">
-        <!-- Replace this avatar block with a video/canvas stream in the future -->
-        <div class="tutor-avatar">👩‍🏫</div>
+        <div class="tutor-avatar" id="tutorAvatar">👩‍🏫</div>
         <div class="slot-label">Live Tutor Slot</div>
         <div class="slot-sub">Reserved for animated AI tutor</div>
       </div>
     </aside>
 
-    <!-- Center Interactive Whiteboard -->
     <section class="board-area">
       <canvas id="board"></canvas>
       <div class="toolbar">
@@ -302,15 +333,14 @@
       </div>
     </section>
 
-    <!-- Right / Bottom AI Tutor Chat -->
     <section class="chat-panel">
       <div class="chat-header">
         <span>AI Tutor & Voice</span>
-        <span style="color:#047857;font-size:11px;">● Active</span>
+        <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
         <div class="msg ai">
-          Hi! Write or draw a math problem on the board, or type your question below and we'll solve it step by step.
+          Tap "API Key" at the top to save your Gemini API key once, then draw or type any question and I will help solve it step by step!
         </div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
@@ -320,15 +350,65 @@
     </section>
   </main>
 
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>Gemini API Key Settings</h2>
+      <p>Your key is stored only in this browser on your device and sent directly to Google's Gemini API.</p>
+      <input id="apiKeyInput" type="password" placeholder="Paste AIza... key here" />
+      <div class="modal-actions">
+        <button class="pill-btn" onclick="closeSettings()">Cancel</button>
+        <button class="send-btn" onclick="saveApiKey()">Save Key</button>
+      </div>
+    </div>
+  </div>
+
   <input type="file" id="fileInput" accept="image/*" hidden />
 
   <script>
+    const STORAGE_KEY = "whiteboard_juhu_gemini_key";
+    const MODEL_NAME = "gemini-3.5-flash-lite";
+
     const canvas = document.getElementById("board");
     const ctx = canvas.getContext("2d");
     let drawing = false;
     let tool = "pen";
     let color = "#111827";
     let history = [];
+
+    function getApiKey() {
+      return localStorage.getItem(STORAGE_KEY) || "";
+    }
+
+    function updateApiBadge() {
+      const badge = document.getElementById("apiStatus");
+      if (getApiKey()) {
+        badge.textContent = "AI Connected";
+        badge.classList.add("connected");
+      } else {
+        badge.textContent = "No API Key";
+        badge.classList.remove("connected");
+      }
+    }
+
+    function openSettings() {
+      document.getElementById("apiKeyInput").value = getApiKey();
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettings() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById("apiKeyInput").value.trim();
+      if (val) {
+        localStorage.setItem(STORAGE_KEY, val);
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+      updateApiBadge();
+      closeSettings();
+    }
 
     function resizeCanvas() {
       const snapshot = canvas.toDataURL();
@@ -348,6 +428,8 @@
     window.addEventListener("load", () => {
       resizeCanvas();
       saveState();
+      updateApiBadge();
+      if (!getApiKey()) openSettings();
     });
 
     function saveState() {
@@ -420,16 +502,112 @@
       document.getElementById("fileInput").click();
     }
 
-    function sendMessage(e) {
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const rect = canvas.getBoundingClientRect();
+          const scale = Math.min(rect.width / img.width, rect.height / img.height, 0.85);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, (rect.width - w) / 2, (rect.height - h) / 2, w, h);
+          saveState();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function writeNoteOnBoard(noteText) {
+      const rect = canvas.getBoundingClientRect();
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#1e3a8a";
+      ctx.font = "600 14px sans-serif";
+      const lines = noteText.split("\n").slice(0, 5);
+      let y = Math.max(40, rect.height - 110);
+      for (const line of lines) {
+        ctx.fillText(line.slice(0, 46), 24, y);
+        y += 20;
+      }
+      ctx.restore();
+      saveState();
+    }
+
+    async function sendMessage(e) {
       e.preventDefault();
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        openSettings();
+        return;
+      }
+
       const input = document.getElementById("promptInput");
       const text = input.value.trim();
       if (!text) return;
+
       addMsg(text, "user");
       input.value = "";
-      setTimeout(() => {
-        addMsg("Step 1: Let's identify what is given on the board and break it down together. (Next: connect your AI API endpoint here.)", "ai");
-      }, 400);
+
+      const stateEl = document.getElementById("tutorState");
+      stateEl.textContent = "● Thinking...";
+
+      const boardDataUrl = canvas.toDataURL("image/png");
+      const base64Png = boardDataUrl.split(",")[1];
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent`;
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{
+                text: "You are Juhu, a friendly, encouraging AI math and science tutor on a shared whiteboard. Give clear, concise step-by-step guidance. Also include a short 1-2 line 'BOARD_NOTE:' at the end if helpful to write on the board."
+              }]
+            },
+            contents: [{
+              role: "user",
+              parts: [
+                { text },
+                { inlineData: { mimeType: "image/png", data: base64Png } }
+              ]
+            }]
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error?.message || "API request failed");
+        }
+
+        const reply =
+          data.candidates?.[0]?.content?.parts
+            ?.map((p) => p.text || "")
+            .join("")
+            .trim() || "I couldn't generate a response.";
+
+        const splitMarker = "BOARD_NOTE:";
+        const idx = reply.indexOf(splitMarker);
+        const chatReply = idx >= 0 ? reply.slice(0, idx).trim() : reply;
+        const boardNote = idx >= 0 ? reply.slice(idx + splitMarker.length).trim() : "";
+
+        addMsg(chatReply, "ai");
+        if (boardNote) {
+          writeNoteOnBoard(boardNote);
+        }
+      } catch (err) {
+        addMsg("Error: " + err.message + " (Tap 'API Key' above if you need to check your key.)", "ai");
+      } finally {
+        stateEl.textContent = "● Ready";
+      }
     }
 
     function addMsg(text, sender) {
