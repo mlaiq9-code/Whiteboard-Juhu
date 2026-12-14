@@ -34,26 +34,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 10px;
+      padding: 6px 8px;
       gap: 6px;
       flex-shrink: 0;
-      z-index: 30;
+      z-index: 40;
+      position: relative;
     }
 
-    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .brand-icon {
-      width: 32px; height: 32px; border-radius: 9px;
+      width: 30px; height: 30px; border-radius: 9px;
       background: #e8f0fe; color: var(--primary);
-      display: grid; place-items: center; font-weight: 700; font-size: 15px;
+      display: grid; place-items: center; font-weight: 700; font-size: 14px;
       flex-shrink: 0;
     }
-    .brand h1 { font-size: 14px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
-    .brand span { font-size: 10px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand h1 { font-size: 13px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+    .brand span { font-size: 10px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 105px; }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: nowrap;
       position: relative;
     }
@@ -62,7 +63,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 5px 8px;
+      padding: 5px 7px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 600;
@@ -79,7 +80,7 @@
       background: #fef3c7;
       color: #92400e;
       border: 1px solid #fde68a;
-      padding: 4px 7px;
+      padding: 4px 6px;
       border-radius: 999px;
       font-size: 10px;
       font-weight: 700;
@@ -91,25 +92,22 @@
       border-color: #a7f3d0;
     }
 
-    /* Dropdown Menu (Tablet, Laptop, Desktop) */
-    .dropdown-wrap { position: relative; display: none; }
-    @media (min-width: 768px) {
-      .dropdown-wrap { display: inline-block; }
-    }
+    .dropdown-wrap { position: relative; display: inline-block; }
     .dropdown-menu {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 6px);
-      width: 240px;
+      position: fixed;
+      right: 10px;
+      top: 58px;
+      width: 250px;
+      max-width: calc(100vw - 20px);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
       padding: 6px;
       display: none;
       flex-direction: column;
       gap: 2px;
-      z-index: 60;
+      z-index: 90;
     }
     .dropdown-menu.open { display: flex; }
     .dropdown-item {
@@ -117,7 +115,7 @@
       text-align: left;
       background: transparent;
       border: none;
-      padding: 9px 10px;
+      padding: 10px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
@@ -129,16 +127,15 @@
     }
     .dropdown-item:hover { background: #eff6ff; color: var(--accent); }
 
-    /* Sub-page Overlay (Dashboard, Subjects, Chapters, Homework, Exams, Settings, Progress) */
     .page-view {
       position: fixed;
       inset: 54px 0 0 0;
       background: var(--bg);
-      z-index: 25;
+      z-index: 35;
       display: none;
       flex-direction: column;
       overflow-y: auto;
-      padding: 16px;
+      padding: 14px;
     }
     .page-view.active { display: flex; }
 
@@ -149,12 +146,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .page-nav-left { display: flex; align-items: center; gap: 8px; }
-    .page-title { font-size: 16px; font-weight: 700; color: var(--primary); }
+    .page-nav-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .page-title { font-size: 15px; font-weight: 700; color: var(--primary); }
 
     .card {
       background: var(--surface);
@@ -165,33 +163,31 @@
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
     }
 
-    /* Wheel Progress Ring */
     .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; }
     .wheel-ring {
-      width: 78px;
-      height: 78px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       background: conic-gradient(var(--accent) calc(var(--pct) * 1%), #e5e7eb 0);
     }
     .wheel-inner {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: #fff;
       display: grid;
       place-items: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--primary);
     }
 
-    /* Main Whiteboard Workspace */
     .workspace {
       flex: 1;
       display: flex;
@@ -312,15 +308,15 @@
       padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
 
-    /* Mobile Layout: Show AI Tutor Image + Future Live Slot cleanly without clipping */
     @media (max-width: 767px) {
+      .status-badge { display: none; }
       .workspace { flex-direction: column; }
       .tutor-panel {
         position: absolute;
         top: 8px;
         left: 8px;
-        width: 96px;
-        height: 124px;
+        width: 92px;
+        height: 118px;
         border: 1px solid var(--border);
         border-radius: 12px;
         padding: 6px;
@@ -329,7 +325,7 @@
       }
       .tutor-panel.hidden-mobile { display: none; }
       .tutor-slot { padding: 4px; gap: 3px; }
-      .tutor-avatar { width: 42px; height: 42px; font-size: 22px; }
+      .tutor-avatar { width: 40px; height: 40px; font-size: 20px; }
       .live-badge { font-size: 8px; padding: 2px 5px; }
       .chat-panel {
         width: 100%;
@@ -339,10 +335,9 @@
       }
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-      display: none; align-items: center; justify-content: center; z-index: 70; padding: 16px;
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
@@ -377,663 +372,5 @@
 
     <div class="header-actions">
       <span class="status-badge" id="apiStatus">No API Key</span>
-      <button class="pill-btn" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice</button>
-      <button class="pill-btn" onclick="openSettings()">API Key</button>
-
-      <div class="dropdown-wrap">
-        <button class="pill-btn primary" onclick="toggleDropdown(event)">Menu ▾</button>
-        <div class="dropdown-menu" id="mainDropdown">
-          <button class="dropdown-item" onclick="navigateTo('home')"><span>🏠 Whiteboard Home</span><span>→</span></button>
-          <button class="dropdown-item" onclick="navigateTo('dashboard')"><span>1. Dashboard</span><span>→</span></button>
-          <button class="dropdown-item" onclick="navigateTo('subjects')"><span>2. Subjects</span><span>→</span></button>
-          <button class="dropdown-item" onclick="navigateTo('chapters')"><span>3. Chapters</span><span>→</span></button>
-          <button class="dropdown-item" onclick="navigateTo('homework')"><span>4. Homework</span><span>→</span></button>
-          <button class="dropdown-item" onclick="navigateTo('exams')"><span>5. Exams Mode</span><span>→</span></button>
-          <button class="dropdown-item" onclick="navigateTo('tutor-settings')"><span>6. Tutor & Voice Settings</span><span>→</span></button>
-          <button class="dropdown-item" onclick="navigateTo('progress')"><span>7. Progress</span><span>→</span></button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="workspace" id="homeView">
-    <aside class="tutor-panel" id="tutorPanel">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;">
-        <span>Tutor</span>
-        <span style="cursor:pointer;color:#6b7280;" onclick="toggleTutorPanel()">✕</span>
-      </div>
-      <div class="tutor-slot">
-        <div class="tutor-avatar" id="tutorAvatar">👩‍🏫</div>
-        <div style="font-size:11px;font-weight:700;color:#1e3a5f;" id="tutorNameLabel">Juhu</div>
-        <span class="live-badge" id="liveSlotBadge">Live Feed Ready</span>
-      </div>
-    </aside>
-
-    <section class="board-area">
-      <canvas id="board"></canvas>
-      <div class="toolbar">
-        <button class="tool-btn active" id="penBtn" onclick="setTool('pen')">Pen</button>
-        <button class="tool-btn" id="eraserBtn" onclick="setTool('eraser')">Eraser</button>
-        <div class="color-dot" style="background:#111827" onclick="setColor('#111827')"></div>
-        <div class="color-dot" style="background:#2563eb" onclick="setColor('#2563eb')"></div>
-        <div class="color-dot" style="background:#dc2626" onclick="setColor('#dc2626')"></div>
-        <button class="tool-btn" onclick="clearBoard()">Clear</button>
-        <button class="tool-btn" onclick="toggleTutorPanel()">Tutor</button>
-      </div>
-    </section>
-
-    <section class="chat-panel">
-      <div class="chat-header">
-        <span>AI Tutor</span>
-        <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
-      </div>
-      <div class="messages" id="messages">
-        <div class="msg ai">Draw on the board, speak with 🎤, or type a question. Juhu explains step by step!</div>
-      </div>
-      <form class="chat-input" onsubmit="sendMessage(event)">
-        <button class="pill-btn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="Ask Juhu..." required />
-        <button class="send-btn" type="submit">Ask AI</button>
-      </form>
-    </section>
-  </main>
-
-  <!-- 1. DASHBOARD -->
-  <section class="page-view" id="view-dashboard">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">1. Student Dashboard</span>
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:14px;margin-bottom:8px;">Student Learning Profile</h3>
-      <div class="grid-2">
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Student Name</label>
-          <input id="profName" type="text" value="Student" onchange="saveProfile()" />
-        </div>
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Curriculum / Class</label>
-          <input id="profGrade" type="text" value="CBSE / Senior Secondary" onchange="saveProfile()" />
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:14px;margin-bottom:10px;">Subject Progress Wheels</h3>
-      <div class="grid-2" id="dashboardWheels"></div>
-    </div>
-  </section>
-
-  <!-- 2. SUBJECTS -->
-  <section class="page-view" id="view-subjects">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">2. Subjects</span>
-      </div>
-      <button class="pill-btn primary" onclick="navigateTo('chapters')">Next: Chapters →</button>
-    </div>
-    <div class="card">
-      <p style="font-size:12px;color:#6b7280;margin-bottom:10px;">Select a subject below, then tap <strong>Next: Chapters →</strong> to view its chapters.</p>
-      <div class="grid-2" id="subjectsList"></div>
-    </div>
-  </section>
-
-  <!-- 3. CHAPTERS -->
-  <section class="page-view" id="view-chapters">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title" id="chaptersTitle">3. Chapters</span>
-      </div>
-    </div>
-    <div class="card" id="chaptersList"></div>
-  </section>
-
-  <!-- 4. HOMEWORK -->
-  <section class="page-view" id="view-homework">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">4. Homework Helper</span>
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:14px;margin-bottom:8px;">Upload Homework Page Photo or PDF</h3>
-      <input type="file" id="hwFileInput" accept="image/*,application/pdf" onchange="handleHwFile(event)" />
-      <p id="hwFileStatus" style="font-size:12px;color:#6b7280;margin-top:6px;">No file selected yet.</p>
-      <textarea id="hwPrompt" rows="3" style="margin-top:10px;" placeholder="Optional: tell Juhu which question or step you need help with..."></textarea>
-      <div style="margin-top:10px;display:flex;gap:8px;">
-        <button class="send-btn" onclick="askHomeworkAI()">Get Step-by-Step Help</button>
-      </div>
-      <div id="hwResult" class="msg ai" style="margin-top:12px;max-width:100%;display:none;"></div>
-    </div>
-  </section>
-
-  <!-- 5. EXAMS MODE -->
-  <section class="page-view" id="view-exams">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">5. Exams Mode (Past 5–10 Years Analysis)</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="disclaimer-box">
-        <strong>Study Guidance Note:</strong> Past-paper trend analysis and sample papers help you practice high-frequency concepts, but <strong>no sample paper or prediction is ever guaranteed 100% to appear in the final exam</strong>.
-      </div>
-      <div class="grid-2">
-        <div>
-          <label style="font-size:11px;color:#6b7280;">School Curriculum & Class</label>
-          <input id="examCurriculum" type="text" value="Class 10 / 12 School Board" />
-        </div>
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Subject</label>
-          <select id="examSubject">
-            <option>Maths</option>
-            <option>Science</option>
-            <option>English</option>
-            <option>Social</option>
-            <option>Hindi</option>
-          </select>
-        </div>
-      </div>
-      <div style="margin-top:10px;">
-        <button class="send-btn" onclick="runExamAnalysis()">Analyze 5–10 Year Trends & Create Practice Paper</button>
-      </div>
-      <div id="examResult" class="msg ai" style="margin-top:12px;max-width:100%;display:none;"></div>
-    </div>
-  </section>
-
-  <!-- 6. TUTOR FACE & VOICE SETTINGS -->
-  <section class="page-view" id="view-tutor-settings">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">6. Tutor Face & Voice Settings</span>
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:14px;margin-bottom:10px;">Choose Tutor Face</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="pill-btn" onclick="setTutorAvatar('👩‍🏫', 'Juhu')">👩‍🏫 Juhu</button>
-        <button class="pill-btn" onclick="setTutorAvatar('🧑‍🏫', 'Prof. Juhu')">🧑‍🏫 Prof. Juhu</button>
-        <button class="pill-btn" onclick="setTutorAvatar('🤖', 'AI Tutor')">🤖 AI Tutor</button>
-        <button class="pill-btn" onclick="setTutorAvatar('🦉', 'Wise Owl')">🦉 Wise Owl</button>
-      </div>
-      <div style="margin-top:12px;">
-        <label style="font-size:11px;color:#6b7280;">Future Live Slot Status Label</label>
-        <input id="liveSlotInput" type="text" value="Live Feed Ready" onchange="updateLiveSlotLabel()" />
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:14px;margin-bottom:10px;">Voice Settings</h3>
-      <div class="grid-2">
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Speech Speed (Rate)</label>
-          <input id="voiceRate" type="range" min="0.7" max="1.4" step="0.05" value="1.0" onchange="saveVoicePrefs()" />
-        </div>
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Voice Pitch</label>
-          <input id="voicePitch" type="range" min="0.7" max="1.4" step="0.05" value="1.05" onchange="saveVoicePrefs()" />
-        </div>
-      </div>
-      <div style="margin-top:10px;">
-        <button class="pill-btn primary" onclick="speak('Hello! This is your selected Juhu tutor voice.')">Test Voice</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. PROGRESS -->
-  <section class="page-view" id="view-progress">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">7. Progress by Subject & Chapter</span>
-      </div>
-    </div>
-    <div class="card" id="progressBreakdown"></div>
-  </section>
-
-  <!-- API KEY MODAL -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <h2 style="font-size:16px;">Gemini API Key</h2>
-      <input id="apiKeyInput" type="password" placeholder="Paste AIza... key here" />
-      <div class="modal-actions">
-        <button class="pill-btn" onclick="closeSettings()">Cancel</button>
-        <button class="send-btn" onclick="saveApiKey()">Save Key</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const STATE_KEY = "whiteboard_juhu_student_state_v1";
-    const MODEL_NAME = "gemini-3.5-flash-lite";
-
-    const SUBJECT_CHAPTERS = {
-      "Maths": ["Linear Equations", "Triangles & Geometry", "Coordinate Graphs", "Fractions & Ratios"],
-      "Science": ["Force & Motion", "Chemical Reactions", "Light & Reflection", "Cells & Life"],
-      "English": ["Reading Comprehension", "Grammar & Tenses", "Essay & Letter Writing", "Literature Themes"],
-      "Social": ["History Timelines", "Geography & Maps", "Civics & Constitution", "Economics Basics"],
-      "Hindi": ["गद्य पाठ (Prose)", "काव्य पाठ (Poetry)", "व्याकरण (Grammar)", "लेखन कौशल (Writing)"]
-    };
-
-    let appState = {
-      name: "Student",
-      grade: "CBSE / Senior Secondary",
-      selectedSubject: "Maths",
-      avatar: "👩‍🏫",
-      avatarName: "Juhu",
-      liveSlotLabel: "Live Feed Ready",
-      rate: 1.0,
-      pitch: 1.05,
-      completed: {}
-    };
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
-        if (saved) appState = { ...appState, ...saved };
-      } catch (e) {}
-    }
-    function persistState() {
-      localStorage.setItem(STATE_KEY, JSON.stringify(appState));
-    }
-    loadState();
-
-    // Navigation with Back & Home support
-    let navHistory = ["home"];
-    function navigateTo(view) {
-      document.getElementById("mainDropdown").classList.remove("open");
-      document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
-      if (view !== "home") {
-        const target = document.getElementById("view-" + view);
-        if (target) target.classList.add("active");
-      }
-      if (navHistory[navHistory.length - 1] !== view) {
-        navHistory.push(view);
-      }
-      document.getElementById("activeSubBanner").textContent =
-        view === "home" ? `Home • ${appState.selectedSubject}` : `${view.toUpperCase()} • ${appState.selectedSubject}`;
-      renderAllViews();
-      if (view === "home") setTimeout(syncCanvasSize, 40);
-    }
-
-    function goBack() {
-      if (navHistory.length > 1) {
-        navHistory.pop();
-        const prev = navHistory[navHistory.length - 1];
-        document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
-        if (prev !== "home") {
-          const target = document.getElementById("view-" + prev);
-          if (target) target.classList.add("active");
-        }
-        document.getElementById("activeSubBanner").textContent =
-          prev === "home" ? `Home • ${appState.selectedSubject}` : `${prev.toUpperCase()} • ${appState.selectedSubject}`;
-        if (prev === "home") setTimeout(syncCanvasSize, 40);
-      } else {
-        navigateTo("home");
-      }
-    }
-
-    function toggleDropdown(e) {
-      e.stopPropagation();
-      document.getElementById("mainDropdown").classList.toggle("open");
-    }
-    document.addEventListener("click", () => {
-      const dd = document.getElementById("mainDropdown");
-      if (dd) dd.classList.remove("open");
-    });
-
-    function getSubjectPct(subj) {
-      const list = SUBJECT_CHAPTERS[subj] || [];
-      if (!list.length) return 0;
-      const done = list.filter((ch) => !!appState.completed[`${subj}::${ch}`]).length;
-      return Math.round((done / list.length) * 100);
-    }
-
-    function renderAllViews() {
-      document.getElementById("profName").value = appState.name;
-      document.getElementById("profGrade").value = appState.grade;
-      document.getElementById("tutorAvatar").textContent = appState.avatar;
-      document.getElementById("tutorNameLabel").textContent = appState.avatarName;
-      document.getElementById("liveSlotBadge").textContent = appState.liveSlotLabel;
-      document.getElementById("liveSlotInput").value = appState.liveSlotLabel;
-      document.getElementById("voiceRate").value = appState.rate;
-      document.getElementById("voicePitch").value = appState.pitch;
-
-      const subjects = Object.keys(SUBJECT_CHAPTERS);
-
-      // 1. Dashboard Wheels
-      document.getElementById("dashboardWheels").innerHTML = subjects.map((s) => {
-        const pct = getSubjectPct(s);
-        return `
-          <div class="wheel-wrap">
-            <div class="wheel-ring" style="--pct:${pct};">
-              <div class="wheel-inner">${pct}%</div>
-            </div>
-            <div style="font-size:12px;font-weight:700;">${s}</div>
-          </div>`;
-      }).join("");
-
-      // 2. Subjects
-      document.getElementById("subjectsList").innerHTML = subjects.map((s) => {
-        const active = appState.selectedSubject === s;
-        return `
-          <button class="pill-btn ${active ? "primary" : ""}" style="padding:12px;text-align:left;display:flex;justify-content:space-between;" onclick="selectSubject('${s}')">
-            <span>${s}</span>
-            <span>${getSubjectPct(s)}%</span>
-          </button>`;
-      }).join("");
-
-      // 3. Chapters
-      const curSubj = appState.selectedSubject;
-      document.getElementById("chaptersTitle").textContent = `3. Chapters — ${curSubj}`;
-      const chList = SUBJECT_CHAPTERS[curSubj] || [];
-      document.getElementById("chaptersList").innerHTML = chList.map((ch) => {
-        const key = `${curSubj}::${ch}`;
-        const done = !!appState.completed[key];
-        return `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eef2f6;gap:8px;">
-            <div>
-              <div style="font-size:13px;font-weight:600;">${ch}</div>
-              <div style="font-size:11px;color:#6b7280;">${done ? "Completed" : "In Progress"}</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="pill-btn" onclick="toggleChapterDone('${curSubj}', '${ch}')">${done ? "✓ Done" : "Mark Done"}</button>
-              <button class="pill-btn primary" onclick="practiceChapterOnBoard('${curSubj}', '${ch}')">Practice</button>
-            </div>
-          </div>`;
-      }).join("");
-
-      // 7. Progress
-      document.getElementById("progressBreakdown").innerHTML = subjects.map((s) => {
-        const pct = getSubjectPct(s);
-        const items = (SUBJECT_CHAPTERS[s] || []).map((ch) => {
-          const done = !!appState.completed[`${s}::${ch}`];
-          return `<li style="margin-left:18px;font-size:12px;padding:3px 0;">${ch} — <strong>${done ? "Completed" : "Pending"}</strong></li>`;
-        }).join("");
-        return `
-          <div style="margin-bottom:14px;">
-            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
-              <span>${s}</span>
-              <span>${pct}%</span>
-            </div>
-            <ul>${items}</ul>
-          </div>`;
-      }).join("");
-    }
-
-    function saveProfile() {
-      appState.name = document.getElementById("profName").value.trim() || "Student";
-      appState.grade = document.getElementById("profGrade").value.trim() || "School";
-      persistState();
-    }
-    function selectSubject(s) {
-      appState.selectedSubject = s;
-      persistState();
-      renderAllViews();
-    }
-    function toggleChapterDone(s, ch) {
-      const k = `${s}::${ch}`;
-      appState.completed[k] = !appState.completed[k];
-      persistState();
-      renderAllViews();
-    }
-    function practiceChapterOnBoard(s, ch) {
-      navigateTo("home");
-      document.getElementById("promptInput").value = `Teach me ${ch} in ${s} step by step on the whiteboard.`;
-    }
-    function setTutorAvatar(emoji, label) {
-      appState.avatar = emoji;
-      appState.avatarName = label;
-      persistState();
-      renderAllViews();
-    }
-    function updateLiveSlotLabel() {
-      appState.liveSlotLabel = document.getElementById("liveSlotInput").value.trim() || "Live Feed Ready";
-      persistState();
-      renderAllViews();
-    }
-    function saveVoicePrefs() {
-      appState.rate = Number(document.getElementById("voiceRate").value) || 1.0;
-      appState.pitch = Number(document.getElementById("voicePitch").value) || 1.05;
-      persistState();
-    }
-
-    // Canvas & Voice & Gemini AI
-    const canvas = document.getElementById("board");
-    const ctx = canvas.getContext("2d");
-    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 190;
-    let hwBase64 = "", hwMime = "";
-
-    function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
-
-    function syncCanvasSize() {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      canvas.width = Math.round(rect.width);
-      canvas.height = Math.round(rect.height);
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-    }
-    window.addEventListener("resize", syncCanvasSize);
-    setTimeout(syncCanvasSize, 50);
-    setTimeout(syncCanvasSize, 300);
-
-    function getApiKey() { return localStorage.getItem(STORAGE_KEY) || ""; }
-    function updateBadge() {
-      const b = document.getElementById("apiStatus");
-      if (getApiKey()) { b.textContent = "AI Connected"; b.classList.add("connected"); }
-      else { b.textContent = "No API Key"; b.classList.remove("connected"); }
-    }
-    updateBadge();
-    renderAllViews();
-
-    function openSettings() {
-      document.getElementById("apiKeyInput").value = getApiKey();
-      document.getElementById("settingsModal").classList.add("open");
-    }
-    function closeSettings() { document.getElementById("settingsModal").classList.remove("open"); }
-    function saveApiKey() {
-      const v = document.getElementById("apiKeyInput").value.trim();
-      if (v) localStorage.setItem(STORAGE_KEY, v); else localStorage.removeItem(STORAGE_KEY);
-      updateBadge();
-      closeSettings();
-    }
-
-    function toggleTutorPanel() {
-      const panel = document.getElementById("tutorPanel");
-      if (window.innerWidth <= 767) {
-        panel.classList.toggle("hidden-mobile");
-      } else {
-        panel.style.display = panel.style.display === "none" ? "flex" : "none";
-        setTimeout(syncCanvasSize, 40);
-      }
-    }
-
-    function toggleVoice() {
-      voiceOn = !voiceOn;
-      document.getElementById("voiceToggleBtn").textContent = voiceOn ? "🔊 Voice" : "🔇 Muted";
-    }
-    function speak(t) {
-      if (!voiceOn || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t.replace(/\$/g, ""));
-      u.rate = appState.rate;
-      u.pitch = appState.pitch;
-      window.speechSynthesis.speak(u);
-    }
-    function startListening() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return;
-      const rec = new SR();
-      rec.lang = "en-US";
-      rec.onresult = (e) => {
-        document.getElementById("promptInput").value = e.results[0][0].transcript;
-        sendMessage(new Event("submit"));
-      };
-      rec.start();
-    }
-
-    function pos(e) {
-      const r = canvas.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
-    }
-    canvas.addEventListener("pointerdown", (e) => {
-      drawing = true;
-      const p = pos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-    });
-    canvas.addEventListener("pointermove", (e) => {
-      if (!drawing) return;
-      const p = pos(e);
-      ctx.globalCompositeOperation = tool === "eraser" ? "destination-out" : "source-over";
-      ctx.strokeStyle = color;
-      ctx.lineWidth = tool === "eraser" ? 22 : 3;
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    });
-    canvas.addEventListener("pointerup", () => { drawing = false; });
-
-    function setTool(t) {
-      tool = t;
-      document.getElementById("penBtn").classList.toggle("active", t === "pen");
-      document.getElementById("eraserBtn").classList.toggle("active", t === "eraser");
-    }
-    function setColor(c) { color = c; setTool("pen"); }
-    function clearBoard() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      noteY = 190;
-    }
-
-    async function writeHandwrittenNote(text) {
-      const lines = text.replace(/\$/g, "").split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 4);
-      if (!lines.length) return;
-      ctx.save();
-      ctx.globalCompositeOperation = "source-over";
-      ctx.font = "bold 26px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
-      for (let l = 0; l < lines.length; l++) {
-        const line = lines[l].slice(0, 46);
-        ctx.fillStyle = l === lines.length - 1 ? "#047857" : "#1d4ed8";
-        let x = 40;
-        for (let i = 0; i < line.length; i++) {
-          ctx.fillText(line[i], x, noteY);
-          x += ctx.measureText(line[i]).width;
-          await sleep(24);
-        }
-        noteY += 36;
-      }
-      ctx.restore();
-    }
-
-    async function callGemini(parts, systemText) {
-      const apiKey = getApiKey();
-      if (!apiKey) { openSettings(); throw new Error("Please save your Gemini API key first."); }
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemText }] },
-          contents: [{ role: "user", parts }]
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || "API error");
-      return (data.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/\$/g, "");
-    }
-
-    async function sendMessage(e) {
-      e.preventDefault();
-      const inp = document.getElementById("promptInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      addMsg(text, "user");
-      inp.value = "";
-      document.getElementById("tutorState").textContent = "● Thinking...";
-      try {
-        const b64 = canvas.toDataURL("image/png").split(",")[1];
-        const full = await callGemini(
-          [{ text }, { inlineData: { mimeType: "image/png", data: b64 } }],
-          `You are ${appState.avatarName}, a friendly whiteboard tutor for ${appState.grade} (${appState.selectedSubject}). Do not use $ signs. Keep replies concise and end with BOARD_NOTE: followed by 1-3 short lines.`
-        );
-        const idx = full.indexOf("BOARD_NOTE:");
-        const chatText = idx >= 0 ? full.slice(0, idx).trim() : full;
-        const boardText = idx >= 0 ? full.slice(idx + 11).trim() : "";
-        addMsg(chatText, "ai");
-        speak(chatText);
-        if (boardText) await writeHandwrittenNote(boardText);
-      } catch (err) {
-        addMsg("Error: " + err.message, "ai");
-      } finally {
-        document.getElementById("tutorState").textContent = "● Ready";
-      }
-    }
-
-    function handleHwFile(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      hwMime = f.type || "image/jpeg";
-      document.getElementById("hwFileStatus").textContent = `Selected: ${f.name}`;
-      const reader = new FileReader();
-      reader.onload = () => {
-        hwBase64 = String(reader.result).split(",")[1] || "";
-      };
-      reader.readAsDataURL(f);
-    }
-
-    async function askHomeworkAI() {
-      const out = document.getElementById("hwResult");
-      out.style.display = "block";
-      out.textContent = "Analyzing homework...";
-      const note = document.getElementById("hwPrompt").value.trim() || "Help me solve this homework step by step.";
-      const parts = [{ text: note }];
-      if (hwBase64) parts.push({ inlineData: { mimeType: hwMime, data: hwBase64 } });
-      try {
-        const reply = await callGemini(parts, "You are Juhu, a patient homework tutor. Explain concepts and steps clearly without using $ signs.");
-        out.textContent = reply;
-        speak(reply);
-      } catch (err) {
-        out.textContent = "Error: " + err.message;
-      }
-    }
-
-    async function runExamAnalysis() {
-      const out = document.getElementById("examResult");
-      out.style.display = "block";
-      out.textContent = "Reviewing 5–10 year curriculum patterns and building a practice paper...";
-      const curr = document.getElementById("examCurriculum").value.trim();
-      const subj = document.getElementById("examSubject").value;
-      try {
-        const reply = await callGemini(
-          [{ text: `For ${curr}, subject ${subj}, summarize frequently tested topics over 5-10 year exam patterns, ask me how I want to prepare, and provide a short practice sample paper. Always remind me that sample papers are for practice and not guaranteed 100% in the final exam.` }],
-          "You are Juhu in Exams Mode. Never claim any sample paper or topic is 100% certain to appear in the final exam. Do not use $ signs."
-        );
-        out.textContent = reply;
-      } catch (err) {
-        out.textContent = "Error: " + err.message;
-      }
-    }
-
-    function addMsg(t, who) {
-      const box = document.getElementById("messages");
-      const d = document.createElement("div");
-      d.className = "msg " + who;
-      d.textContent = t;
-      box.appendChild(d);
-      box.scrollTop = box.scrollHeight;
-    }
-  </script>
-</body>
-</html>
+      <button class="pill-btn" id="voiceToggleBtn" type="button" onclick="toggleVoice()">🔊 Voice</button>
+      <button class="pill-btn" type="button
