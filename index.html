@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — AI Tutor</title>
+  <title>Whiteboard-Juhu — Chapter Sections Test</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -68,7 +68,7 @@
     .brand h1 { font-size: 13px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
     .brand span {
       font-size: 10px; color: var(--muted); display: block;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 125px;
     }
 
     .header-actions {
@@ -115,7 +115,7 @@
       position: fixed;
       right: 10px;
       top: 58px;
-      width: 250px;
+      width: 265px;
       max-width: calc(100vw - 20px);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -144,6 +144,33 @@
       align-items: center;
     }
     .dropdown-item:hover { background: #eff6ff; color: var(--accent); }
+
+    .section-strip {
+      background: #eef3f9;
+      border-bottom: 1px solid var(--border);
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .sec-chip {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1f2937;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sec-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
     .page-view {
       position: fixed;
@@ -182,38 +209,10 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-    }
-
-    .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; }
-    .wheel-ring {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: conic-gradient(var(--accent) calc(var(--pct) * 1%), #e5e7eb 0);
-    }
-    .wheel-inner {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-    }
 
     .workspace {
       flex: 1;
-      height: calc(100vh - 54px);
+      min-height: 0;
       display: flex;
       width: 100%;
       position: relative;
@@ -221,7 +220,7 @@
     }
 
     .tutor-panel {
-      width: 210px;
+      width: 245px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 10px;
@@ -229,37 +228,31 @@
       flex-direction: column;
       gap: 8px;
       flex-shrink: 0;
+      overflow-y: auto;
     }
-    .tutor-slot {
-      flex: 1;
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 12px;
-      background: #f8fafc;
+    .lesson-box {
+      border: 1px solid #dbeafe;
+      background: #f8fbff;
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 11px;
+      line-height: 1.45;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 10px;
       gap: 6px;
     }
-    .tutor-avatar {
-      width: 76px; height: 76px; border-radius: 50%;
-      background: #dbeafe; display: flex; align-items: center; justify-content: center; font-size: 36px;
-    }
-    .live-badge {
+    .lesson-tag {
       font-size: 10px;
-      background: #eef2ff;
-      color: #3730a3;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     .board-area {
       flex: 1;
       min-width: 0;
-      min-height: 220px;
+      min-height: 180px;
       display: flex;
       flex-direction: column;
       background-color: #fffef9;
@@ -281,26 +274,26 @@
     .toolbar {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 7px 8px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
     .tool-btn {
       border: 1px solid var(--border); background: #fff;
-      padding: 5px 9px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+      padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
     .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .color-dot {
-      width: 20px; height: 20px; border-radius: 50%;
+      width: 18px; height: 18px; border-radius: 50%;
       border: 2px solid #fff; box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer;
     }
 
     .chat-panel {
-      width: 310px;
+      width: 305px;
       background: var(--surface);
       border-left: 1px solid var(--border);
       display: flex;
@@ -308,51 +301,42 @@
       flex-shrink: 0;
     }
     .chat-header {
-      padding: 10px 12px; border-bottom: 1px solid var(--border);
+      padding: 9px 12px; border-bottom: 1px solid var(--border);
       font-size: 12px; font-weight: 700; display: flex; justify-content: space-between;
     }
     .messages {
-      flex: 1; padding: 10px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 8px; font-size: 12px;
+      flex: 1; padding: 9px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 7px; font-size: 12px;
     }
     .msg {
-      padding: 9px 11px; border-radius: 12px; max-width: 92%;
-      line-height: 1.45; white-space: pre-wrap;
+      padding: 8px 10px; border-radius: 12px; max-width: 94%;
+      line-height: 1.42; white-space: pre-wrap;
     }
     .msg.ai { background: #eff6ff; color: #1e3a8a; align-self: flex-start; }
     .msg.user { background: #f3f4f6; color: #111827; align-self: flex-end; }
     .chat-input {
-      border-top: 1px solid var(--border); padding: 8px; display: flex; gap: 5px;
+      border-top: 1px solid var(--border); padding: 7px; display: flex; gap: 5px;
     }
     .chat-input input {
       flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 12px; min-width: 0;
     }
     .send-btn {
       background: var(--primary); color: #fff; border: none; border-radius: 8px;
-      padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
 
     @media (max-width: 767px) {
       .workspace { flex-direction: column; }
       .tutor-panel {
-        position: absolute;
-        top: 8px;
-        left: 8px;
-        width: 92px;
-        height: 118px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 6px;
-        z-index: 12;
-        box-shadow: 0 6px 16px rgba(0,0,0,0.09);
+        width: 100%;
+        max-height: 145px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 6px 8px;
       }
-      .tutor-panel.hidden-mobile { display: none; }
-      .tutor-slot { padding: 4px; gap: 3px; }
-      .tutor-avatar { width: 40px; height: 40px; font-size: 20px; }
-      .live-badge { font-size: 8px; padding: 2px 5px; }
       .chat-panel {
         width: 100%;
-        height: 185px;
+        height: 175px;
         border-left: none;
         border-top: 1px solid var(--border);
       }
@@ -368,20 +352,10 @@
       background: #fff; border-radius: 14px; padding: 18px; width: 100%; max-width: 380px;
       display: flex; flex-direction: column; gap: 12px;
     }
-    .modal input, .page-view input, .page-view select, .page-view textarea {
-      width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; background: #fff;
+    .modal input {
+      width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px;
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .disclaimer-box {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
   </style>
 </head>
 <body>
@@ -392,7 +366,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="activeSubBanner">Home • Maths</span>
+        <span id="subBanner">Class 7 Maths • Ch 7</span>
       </div>
     </div>
 
@@ -406,25 +380,37 @@
 
   <div class="dropdown-menu" id="mainDropdown">
     <button class="dropdown-item" type="button" onclick="navigateTo('home')"><span>🏠 Whiteboard Home</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="navigateTo('dashboard')"><span>1. Dashboard</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="navigateTo('subjects')"><span>2. Subjects</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="navigateTo('chapters')"><span>3. Chapters</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="navigateTo('homework')"><span>4. Homework</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="navigateTo('exams')"><span>5. Exams Mode</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="navigateTo('tutor-settings')"><span>6. Tutor & Voice Settings</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="navigateTo('progress')"><span>7. Progress</span><span>→</span></button>
+    <button class="dropdown-item" type="button" onclick="navigateTo('sections-info')"><span>📚 Chapter Sections (5 Parts)</span><span>→</span></button>
+    <button class="dropdown-item" type="button" onclick="selectSection('Explorer')"><span>1. Explorer (Test Q1 Ready)</span><span>→</span></button>
+    <button class="dropdown-item" type="button" onclick="selectSection('Builder')"><span>2. Builder (Next Phase)</span><span>→</span></button>
+    <button class="dropdown-item" type="button" onclick="selectSection('Challenger')"><span>3. Challenger (Next Phase)</span><span>→</span></button>
+    <button class="dropdown-item" type="button" onclick="selectSection('Practice')"><span>4. Practice (Next Phase)</span><span>→</span></button>
+    <button class="dropdown-item" type="button" onclick="selectSection('Mastery')"><span>5. Mastery 100M (Next Phase)</span><span>→</span></button>
+  </div>
+
+  <div class="section-strip" id="sectionStrip">
+    <button class="sec-chip active" id="chip-Explorer" type="button" onclick="selectSection('Explorer')">1. Explorer</button>
+    <button class="sec-chip" id="chip-Builder" type="button" onclick="selectSection('Builder')">2. Builder</button>
+    <button class="sec-chip" id="chip-Challenger" type="button" onclick="selectSection('Challenger')">3. Challenger</button>
+    <button class="sec-chip" id="chip-Practice" type="button" onclick="selectSection('Practice')">4. Practice</button>
+    <button class="sec-chip" id="chip-Mastery" type="button" onclick="selectSection('Mastery')">5. Mastery (100M)</button>
   </div>
 
   <main class="workspace" id="homeView">
-    <aside class="tutor-panel" id="tutorPanel">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;">
-        <span>Tutor</span>
-        <span style="cursor:pointer;color:#6b7280;" onclick="toggleTutorPanel()">✕</span>
-      </div>
-      <div class="tutor-slot">
-        <div class="tutor-avatar" id="tutorAvatar">👩‍🏫</div>
-        <div style="font-size:11px;font-weight:700;color:#1e3a5f;" id="tutorNameLabel">Juhu</div>
-        <span class="live-badge" id="liveSlotBadge">Live Feed Ready</span>
+    <aside class="tutor-panel">
+      <div class="lesson-box" id="lessonCard">
+        <div class="lesson-tag" id="lessonTag">EXPLORER • QUESTION 1 OF 1</div>
+        <div id="lessonBody">
+          <strong>How to Solve:</strong> Check if three crossing lines meet at 3 separate corners not all on one straight line.
+          <br /><br />
+          <strong>Example:</strong> Lines meet at A, B, C (non-collinear) → forms triangle ABC.
+          <br /><br />
+          <strong>Your Question:</strong> Lines p, q, r cross at 3 distinct non-collinear points X, Y, Z. Do they form a triangle, and what are its 3 vertices?
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
+          <button class="pill-btn primary" type="button" onclick="playExplorerTest()">▶ Teach & Write</button>
+          <button class="pill-btn" type="button" onclick="giveExplorerHint()">💡 Hint Only</button>
+        </div>
       </div>
     </aside>
 
@@ -437,182 +423,42 @@
         <div class="color-dot" style="background:#2563eb" onclick="setColor('#2563eb')"></div>
         <div class="color-dot" style="background:#dc2626" onclick="setColor('#dc2626')"></div>
         <button class="tool-btn" type="button" onclick="clearBoard()">Clear</button>
-        <button class="tool-btn" type="button" onclick="toggleTutorPanel()">Tutor</button>
       </div>
     </section>
 
     <section class="chat-panel">
       <div class="chat-header">
-        <span>AI Tutor</span>
+        <span>Juhu Tutor</span>
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Draw on the board, speak with 🎤, or type a question. Juhu explains step by step!</div>
+        <div class="msg ai">Tap "Teach & Write" to hear Juhu explain Question 1 and write/draw on the board, then type your answer or tap "Hint Only".</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="Ask Juhu..." required />
-        <button class="send-btn" type="submit">Ask AI</button>
+        <input id="promptInput" type="text" placeholder="Type your answer or ask for a hint..." required />
+        <button class="send-btn" type="submit">Send</button>
       </form>
     </section>
   </main>
 
-  <section class="page-view" id="view-dashboard">
+  <section class="page-view" id="view-sections-info">
     <div class="page-topbar">
       <div class="page-nav-left">
         <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
         <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">1. Student Dashboard</span>
+        <span class="page-title">Chapter Sections Blueprint (Test Mode)</span>
       </div>
     </div>
     <div class="card">
-      <h3 style="font-size:14px;margin-bottom:8px;">Student Learning Profile</h3>
-      <div class="grid-2">
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Student Name</label>
-          <input id="profName" type="text" value="Student" onchange="saveProfile()" />
-        </div>
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Curriculum / Class</label>
-          <input id="profGrade" type="text" value="CBSE / Senior Secondary" onchange="saveProfile()" />
-        </div>
-      </div>
+      <p style="font-size:13px;line-height:1.55;">
+        1. <strong>Explorer:</strong> 10 questions per chapter; explains how to solve first, shows an example, gives a practice question, and gives method reminders (without solving) when asked for help.<br />
+        2. <strong>Builder:</strong> Extra questions on the same Explorer topics with changed numbers or names.<br />
+        3. <strong>Challenger:</strong> Slightly harder questions on the same topic with a method reminder before solving.<br />
+        4. <strong>Practice:</strong> 10 questions per topic using book questions plus generated ones if fewer than 10 exist.<br />
+        5. <strong>Mastery (100 Marks):</strong> 30 chapter questions (5 MCQs × 2m = 10, 10 small × 3m = 30, 15 challenging × 4m = 60).
+      </p>
     </div>
-    <div class="card">
-      <h3 style="font-size:14px;margin-bottom:10px;">Subject Progress Wheels</h3>
-      <div class="grid-2" id="dashboardWheels"></div>
-    </div>
-  </section>
-
-  <section class="page-view" id="view-subjects">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">2. Subjects</span>
-      </div>
-      <button class="pill-btn primary" type="button" onclick="navigateTo('chapters')">Next: Chapters →</button>
-    </div>
-    <div class="card">
-      <p style="font-size:12px;color:#6b7280;margin-bottom:10px;">Select a subject below, then tap <strong>Next: Chapters →</strong> to view its chapters.</p>
-      <div class="grid-2" id="subjectsList"></div>
-    </div>
-  </section>
-
-  <section class="page-view" id="view-chapters">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title" id="chaptersTitle">3. Chapters</span>
-      </div>
-    </div>
-    <div class="card" id="chaptersList"></div>
-  </section>
-
-  <section class="page-view" id="view-homework">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">4. Homework Helper</span>
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:14px;margin-bottom:8px;">Upload Homework Page Photo or PDF</h3>
-      <input type="file" id="hwFileInput" accept="image/*,application/pdf" onchange="handleHwFile(event)" />
-      <p id="hwFileStatus" style="font-size:12px;color:#6b7280;margin-top:6px;">No file selected yet.</p>
-      <textarea id="hwPrompt" rows="3" style="margin-top:10px;" placeholder="Optional: tell Juhu which question or step you need help with..."></textarea>
-      <div style="margin-top:10px;display:flex;gap:8px;">
-        <button class="send-btn" type="button" onclick="askHomeworkAI()">Get Step-by-Step Help</button>
-      </div>
-      <div id="hwResult" class="msg ai" style="margin-top:12px;max-width:100%;display:none;"></div>
-    </div>
-  </section>
-
-  <section class="page-view" id="view-exams">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">5. Exams Mode (Past 5–10 Years Analysis)</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="disclaimer-box">
-        <strong>Study Guidance Note:</strong> Past-paper trend analysis and sample papers help you practice high-frequency concepts, but <strong>no sample paper or prediction is ever guaranteed 100% to appear in the final exam</strong>.
-      </div>
-      <div class="grid-2">
-        <div>
-          <label style="font-size:11px;color:#6b7280;">School Curriculum & Class</label>
-          <input id="examCurriculum" type="text" value="Class 10 / 12 School Board" />
-        </div>
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Subject</label>
-          <select id="examSubject">
-            <option>Maths</option>
-            <option>Science</option>
-            <option>English</option>
-            <option>Social</option>
-            <option>Hindi</option>
-          </select>
-        </div>
-      </div>
-      <div style="margin-top:10px;">
-        <button class="send-btn" type="button" onclick="runExamAnalysis()">Analyze 5–10 Year Trends & Create Practice Paper</button>
-      </div>
-      <div id="examResult" class="msg ai" style="margin-top:12px;max-width:100%;display:none;"></div>
-    </div>
-  </section>
-
-  <section class="page-view" id="view-tutor-settings">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">6. Tutor Face & Voice Settings</span>
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:14px;margin-bottom:10px;">Choose Tutor Face</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="pill-btn" type="button" onclick="setTutorAvatar('👩‍🏫', 'Juhu')">👩‍🏫 Juhu</button>
-        <button class="pill-btn" type="button" onclick="setTutorAvatar('🧑‍🏫', 'Prof. Juhu')">🧑‍🏫 Prof. Juhu</button>
-        <button class="pill-btn" type="button" onclick="setTutorAvatar('🤖', 'AI Tutor')">🤖 AI Tutor</button>
-        <button class="pill-btn" type="button" onclick="setTutorAvatar('🦉', 'Wise Owl')">🦉 Wise Owl</button>
-      </div>
-      <div style="margin-top:12px;">
-        <label style="font-size:11px;color:#6b7280;">Future Live Slot Status Label</label>
-        <input id="liveSlotInput" type="text" value="Live Feed Ready" onchange="updateLiveSlotLabel()" />
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:14px;margin-bottom:10px;">Voice Settings</h3>
-      <div class="grid-2">
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Speech Speed (Rate)</label>
-          <input id="voiceRate" type="range" min="0.7" max="1.4" step="0.05" value="1.0" onchange="saveVoicePrefs()" />
-        </div>
-        <div>
-          <label style="font-size:11px;color:#6b7280;">Voice Pitch</label>
-          <input id="voicePitch" type="range" min="0.7" max="1.4" step="0.05" value="1.05" onchange="saveVoicePrefs()" />
-        </div>
-      </div>
-      <div style="margin-top:10px;">
-        <button class="pill-btn primary" type="button" onclick="speak('Hello! This is your selected Juhu tutor voice.')">Test Voice</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="page-view" id="view-progress">
-    <div class="page-topbar">
-      <div class="page-nav-left">
-        <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
-        <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">7. Progress by Subject & Chapter</span>
-      </div>
-    </div>
-    <div class="card" id="progressBreakdown"></div>
   </section>
 
   <div class="modal-backdrop" id="settingsModal">
@@ -636,57 +482,26 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const STATE_KEY = "whiteboard_juhu_student_state_v1";
     const MODEL_NAME = "gemini-3.5-flash-lite";
 
-    const SUBJECT_CHAPTERS = {
-      "Maths": ["Linear Equations", "Triangles & Geometry", "Coordinate Graphs", "Fractions & Ratios"],
-      "Science": ["Force & Motion", "Chemical Reactions", "Light & Reflection", "Cells & Life"],
-      "English": ["Reading Comprehension", "Grammar & Tenses", "Essay & Letter Writing", "Literature Themes"],
-      "Social": ["History Timelines", "Geography & Maps", "Civics & Constitution", "Economics Basics"],
-      "Hindi": ["गद्य पाठ (Prose)", "काव्य पाठ (Poetry)", "व्याकरण (Grammar)", "लेखन कौशल (Writing)"]
+    const EXPLORER_Q1 = {
+      howToSolve: "When three straight lines cross one another, check if they meet at three separate points that do not all lie on one straight line. Three distinct non-collinear crossing points close into a triangle.",
+      example: "Example: If lines cross at three distinct non-collinear points A, B, and C, they close into triangle ABC with vertices A, B, and C.",
+      question: "Your Question: Three lines p, q, and r cross at three distinct points X, Y, and Z not on one line. Do they form a triangle, and what are its 3 vertices?",
+      hint: "Remember our earlier example where three lines crossed at A, B, and C to close a shape? Look at the three crossing points X, Y, and Z here—check if they are three separate corners not on one straight line, then name the shape and its three vertices."
     };
 
-    let appState = {
-      name: "Student",
-      grade: "CBSE / Senior Secondary",
-      selectedSubject: "Maths",
-      avatar: "👩‍🏫",
-      avatarName: "Juhu",
-      liveSlotLabel: "Live Feed Ready",
-      rate: 1.0,
-      pitch: 1.05,
-      completed: {}
-    };
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
-        if (saved) appState = Object.assign({}, appState, saved);
-      } catch (e) {}
-    }
-    function persistState() {
-      try {
-        localStorage.setItem(STATE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-    }
-    loadState();
-
+    let currentSection = "Explorer";
     let navHistory = ["home"];
+
     function navigateTo(view) {
-      const dd = document.getElementById("mainDropdown");
-      if (dd) dd.classList.remove("open");
+      document.getElementById("mainDropdown").classList.remove("open");
       document.querySelectorAll(".page-view").forEach(function (el) { el.classList.remove("active"); });
       if (view !== "home") {
         const target = document.getElementById("view-" + view);
         if (target) target.classList.add("active");
       }
-      if (navHistory[navHistory.length - 1] !== view) {
-        navHistory.push(view);
-      }
-      document.getElementById("activeSubBanner").textContent =
-        view === "home" ? ("Home • " + appState.selectedSubject) : (view.toUpperCase() + " • " + appState.selectedSubject);
-      renderAllViews();
+      if (navHistory[navHistory.length - 1] !== view) navHistory.push(view);
       if (view === "home") setTimeout(syncCanvasSize, 40);
     }
 
@@ -699,8 +514,6 @@
           const target = document.getElementById("view-" + prev);
           if (target) target.classList.add("active");
         }
-        document.getElementById("activeSubBanner").textContent =
-          prev === "home" ? ("Home • " + appState.selectedSubject) : (prev.toUpperCase() + " • " + appState.selectedSubject);
         if (prev === "home") setTimeout(syncCanvasSize, 40);
       } else {
         navigateTo("home");
@@ -709,136 +522,42 @@
 
     function toggleDropdown(e) {
       if (e) e.stopPropagation();
-      const dd = document.getElementById("mainDropdown");
-      if (dd) dd.classList.toggle("open");
+      document.getElementById("mainDropdown").classList.toggle("open");
     }
     document.addEventListener("click", function (e) {
       const dd = document.getElementById("mainDropdown");
       const btn = document.getElementById("menuBtn");
-      if (!dd || !dd.classList.contains("open")) return;
-      if (!dd.contains(e.target) && (!btn || !btn.contains(e.target))) {
+      if (dd && dd.classList.contains("open") && !dd.contains(e.target) && (!btn || !btn.contains(e.target))) {
         dd.classList.remove("open");
       }
     });
 
-    function getSubjectPct(subj) {
-      const list = SUBJECT_CHAPTERS[subj] || [];
-      if (!list.length) return 0;
-      const done = list.filter(function (ch) { return !!appState.completed[subj + "::" + ch]; }).length;
-      return Math.round((done / list.length) * 100);
-    }
-
-    function renderAllViews() {
-      document.getElementById("profName").value = appState.name;
-      document.getElementById("profGrade").value = appState.grade;
-      document.getElementById("tutorAvatar").textContent = appState.avatar;
-      document.getElementById("tutorNameLabel").textContent = appState.avatarName;
-      document.getElementById("liveSlotBadge").textContent = appState.liveSlotLabel;
-      document.getElementById("liveSlotInput").value = appState.liveSlotLabel;
-      document.getElementById("voiceRate").value = appState.rate;
-      document.getElementById("voicePitch").value = appState.pitch;
-
-      const subjects = Object.keys(SUBJECT_CHAPTERS);
-
-      document.getElementById("dashboardWheels").innerHTML = subjects.map(function (s) {
-        const pct = getSubjectPct(s);
-        return '<div class="wheel-wrap">' +
-          '<div class="wheel-ring" style="--pct:' + pct + ';">' +
-          '<div class="wheel-inner">' + pct + '%</div>' +
-          '</div>' +
-          '<div style="font-size:12px;font-weight:700;">' + s + '</div>' +
-          '</div>';
-      }).join("");
-
-      document.getElementById("subjectsList").innerHTML = subjects.map(function (s) {
-        const active = appState.selectedSubject === s;
-        return '<button class="pill-btn ' + (active ? "primary" : "") + '" type="button" style="padding:12px;text-align:left;display:flex;justify-content:space-between;" onclick="selectSubject(\'' + s + '\')">' +
-          '<span>' + s + '</span>' +
-          '<span>' + getSubjectPct(s) + '%</span>' +
-          '</button>';
-      }).join("");
-
-      const curSubj = appState.selectedSubject;
-      document.getElementById("chaptersTitle").textContent = "3. Chapters — " + curSubj;
-      const chList = SUBJECT_CHAPTERS[curSubj] || [];
-      document.getElementById("chaptersList").innerHTML = chList.map(function (ch, idx) {
-        const key = curSubj + "::" + ch;
-        const done = !!appState.completed[key];
-        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eef2f6;gap:8px;">' +
-          '<div>' +
-          '<div style="font-size:13px;font-weight:600;">' + ch + '</div>' +
-          '<div style="font-size:11px;color:#6b7280;">' + (done ? "Completed" : "In Progress") + '</div>' +
-          '</div>' +
-          '<div style="display:flex;gap:6px;">' +
-          '<button class="pill-btn" type="button" onclick="toggleChapterByIndex(' + idx + ')">' + (done ? "✓ Done" : "Mark Done") + '</button>' +
-          '<button class="pill-btn primary" type="button" onclick="practiceChapterByIndex(' + idx + ')">Practice</button>' +
-          '</div>' +
-          '</div>';
-      }).join("");
-
-      document.getElementById("progressBreakdown").innerHTML = subjects.map(function (s) {
-        const pct = getSubjectPct(s);
-        const items = (SUBJECT_CHAPTERS[s] || []).map(function (ch) {
-          const done = !!appState.completed[s + "::" + ch];
-          return '<li style="margin-left:18px;font-size:12px;padding:3px 0;">' + ch + ' — <strong>' + (done ? "Completed" : "Pending") + '</strong></li>';
-        }).join("");
-        return '<div style="margin-bottom:14px;">' +
-          '<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">' +
-          '<span>' + s + '</span>' +
-          '<span>' + pct + '%</span>' +
-          '</div>' +
-          '<ul>' + items + '</ul>' +
-          '</div>';
-      }).join("");
-    }
-
-    function saveProfile() {
-      appState.name = document.getElementById("profName").value.trim() || "Student";
-      appState.grade = document.getElementById("profGrade").value.trim() || "School";
-      persistState();
-    }
-    function selectSubject(s) {
-      appState.selectedSubject = s;
-      persistState();
-      renderAllViews();
-    }
-    function toggleChapterByIndex(idx) {
-      const s = appState.selectedSubject;
-      const ch = (SUBJECT_CHAPTERS[s] || [])[idx];
-      if (!ch) return;
-      const k = s + "::" + ch;
-      appState.completed[k] = !appState.completed[k];
-      persistState();
-      renderAllViews();
-    }
-    function practiceChapterByIndex(idx) {
-      const s = appState.selectedSubject;
-      const ch = (SUBJECT_CHAPTERS[s] || [])[idx];
-      if (!ch) return;
+    function selectSection(sec) {
+      currentSection = sec;
+      document.getElementById("mainDropdown").classList.remove("open");
       navigateTo("home");
-      document.getElementById("promptInput").value = "Teach me " + ch + " in " + s + " step by step on the whiteboard.";
-    }
-    function setTutorAvatar(emoji, label) {
-      appState.avatar = emoji;
-      appState.avatarName = label;
-      persistState();
-      renderAllViews();
-    }
-    function updateLiveSlotLabel() {
-      appState.liveSlotLabel = document.getElementById("liveSlotInput").value.trim() || "Live Feed Ready";
-      persistState();
-      renderAllViews();
-    }
-    function saveVoicePrefs() {
-      appState.rate = Number(document.getElementById("voiceRate").value) || 1.0;
-      appState.pitch = Number(document.getElementById("voicePitch").value) || 1.05;
-      persistState();
+      document.querySelectorAll(".sec-chip").forEach(function (c) { c.classList.remove("active"); });
+      const chip = document.getElementById("chip-" + sec);
+      if (chip) chip.classList.add("active");
+      document.getElementById("subBanner").textContent = "Class 7 Maths • " + sec;
+
+      const tag = document.getElementById("lessonTag");
+      const body = document.getElementById("lessonBody");
+      if (sec === "Explorer") {
+        tag.textContent = "EXPLORER • QUESTION 1 OF 1 (TEST)";
+        body.innerHTML =
+          "<strong>How to Solve:</strong> " + EXPLORER_Q1.howToSolve + "<br /><br />" +
+          "<strong>" + EXPLORER_Q1.example + "</strong><br /><br />" +
+          "<strong>" + EXPLORER_Q1.question + "</strong>";
+      } else {
+        tag.textContent = sec.toUpperCase() + " • NEXT PHASE";
+        body.innerHTML = "This section (" + sec + ") is ready in the structure and will be filled after we finish testing Explorer Question 1.";
+      }
     }
 
     const canvas = document.getElementById("board");
     const ctx = canvas.getContext("2d");
-    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 190;
-    let hwBase64 = "", hwMime = "";
+    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 95;
 
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
@@ -863,7 +582,6 @@
       else { b.textContent = "No Key"; b.classList.remove("connected"); }
     }
     updateBadge();
-    renderAllViews();
 
     function openSettings() {
       document.getElementById("apiKeyInput").value = getApiKey();
@@ -872,21 +590,9 @@
     function closeSettings() { document.getElementById("settingsModal").classList.remove("open"); }
     function saveApiKey() {
       const v = document.getElementById("apiKeyInput").value.trim();
-      try {
-        if (v) localStorage.setItem(STORAGE_KEY, v); else localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {}
+      try { if (v) localStorage.setItem(STORAGE_KEY, v); else localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       updateBadge();
       closeSettings();
-    }
-
-    function toggleTutorPanel() {
-      const panel = document.getElementById("tutorPanel");
-      if (window.innerWidth <= 767) {
-        panel.classList.toggle("hidden-mobile");
-      } else {
-        panel.style.display = panel.style.display === "none" ? "flex" : "none";
-        setTimeout(syncCanvasSize, 40);
-      }
     }
 
     function toggleVoice() {
@@ -896,10 +602,7 @@
     function speak(t) {
       if (!voiceOn || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t.replace(/\$/g, ""));
-      u.rate = appState.rate;
-      u.pitch = appState.pitch;
-      window.speechSynthesis.speak(u);
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(t));
     }
     function startListening() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -942,45 +645,59 @@
     function setColor(c) { color = c; setTool("pen"); }
     function clearBoard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      noteY = 190;
+      noteY = 95;
     }
 
-    async function writeHandwrittenNote(text) {
-      const lines = text.replace(/\$/g, "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 4);
-      if (!lines.length) return;
+    async function typeLine(line, fillColor) {
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.font = "bold 26px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
-      for (let l = 0; l < lines.length; l++) {
-        const line = lines[l].slice(0, 46);
-        ctx.fillStyle = l === lines.length - 1 ? "#047857" : "#1d4ed8";
-        let x = 40;
-        for (let i = 0; i < line.length; i++) {
-          ctx.fillText(line[i], x, noteY);
-          x += ctx.measureText(line[i]).width;
-          await sleep(24);
-        }
-        noteY += 36;
+      ctx.font = "bold 22px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
+      ctx.fillStyle = fillColor || "#1d4ed8";
+      let x = 36;
+      const clipped = line.slice(0, 46);
+      for (let i = 0; i < clipped.length; i++) {
+        ctx.fillText(clipped[i], x, noteY);
+        x += ctx.measureText(clipped[i]).width;
+        await sleep(24);
       }
+      noteY += 32;
       ctx.restore();
     }
 
-    async function callGemini(parts, systemText) {
-      const apiKey = getApiKey();
-      if (!apiKey) { openSettings(); throw new Error("Please save your Gemini API key first."); }
-      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME + ":generateContent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemText }] },
-          contents: [{ role: "user", parts: parts }]
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error((data.error && data.error.message) || "API error");
-      const firstCand = data.candidates && data.candidates[0];
-      const firstPart = firstCand && firstCand.content && firstCand.content.parts && firstCand.content.parts[0];
-      return ((firstPart && firstPart.text) || "").replace(/\$/g, "");
+    async function drawSampleTriangle() {
+      const bx = 60, by = noteY + 85;
+      ctx.save();
+      ctx.strokeStyle = "#047857";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + 130, by);
+      ctx.lineTo(bx + 60, by - 75);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillStyle = "#047857";
+      ctx.fillText("A", bx - 16, by + 5);
+      ctx.fillText("B", bx + 136, by + 5);
+      ctx.fillText("C", bx + 54, by - 82);
+      ctx.restore();
+      noteY = by + 35;
+    }
+
+    async function playExplorerTest() {
+      clearBoard();
+      const spoken = EXPLORER_Q1.howToSolve + " " + EXPLORER_Q1.example + " Now try this: " + EXPLORER_Q1.question;
+      addMsg(EXPLORER_Q1.howToSolve + "\n\n" + EXPLORER_Q1.example + "\n\n" + EXPLORER_Q1.question, "ai");
+      speak(spoken);
+      await typeLine("1. Check 3 non-collinear crossing points", "#1d4ed8");
+      await typeLine("Example: A, B, C -> Triangle ABC", "#047857");
+      await drawSampleTriangle();
+      await typeLine("Try: Lines p, q, r cross at X, Y, Z!", "#dc2626");
+    }
+
+    function giveExplorerHint() {
+      addMsg(EXPLORER_Q1.hint, "ai");
+      speak(EXPLORER_Q1.hint);
     }
 
     async function sendMessage(e) {
@@ -990,68 +707,40 @@
       if (!text) return;
       addMsg(text, "user");
       inp.value = "";
-      document.getElementById("tutorState").textContent = "● Thinking...";
+
+      const lower = text.toLowerCase();
+      if (lower.includes("help") || lower.includes("hint") || lower.includes("how to solve") || lower.includes("stuck")) {
+        giveExplorerHint();
+        return;
+      }
+
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        addMsg("No API key saved yet—tap Key at top right for AI grading, or tap Hint Only for a method reminder.", "ai");
+        return;
+      }
+
+      document.getElementById("tutorState").textContent = "● Checking...";
       try {
-        const b64 = canvas.toDataURL("image/png").split(",")[1];
-        const full = await callGemini(
-          [{ text: text }, { inlineData: { mimeType: "image/png", data: b64 } }],
-          "You are " + appState.avatarName + ", a friendly whiteboard tutor for " + appState.grade + " (" + appState.selectedSubject + "). Do not use $ signs. Keep replies concise and end with BOARD_NOTE: followed by 1-3 short lines."
-        );
-        const idx = full.indexOf("BOARD_NOTE:");
-        const chatText = idx >= 0 ? full.slice(0, idx).trim() : full;
-        const boardText = idx >= 0 ? full.slice(idx + 11).trim() : "";
-        addMsg(chatText, "ai");
-        speak(chatText);
-        if (boardText) await writeHandwrittenNote(boardText);
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME + ":generateContent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: "You are Juhu tutoring Class 7 Maths Chapter 7 Explorer Q1 (lines p, q, r crossing at non-collinear X, Y, Z form triangle XYZ with vertices X, Y, Z). If the student asks for help, remind them of the previous example method without giving the final answer directly. If they answer, give brief encouraging feedback." }]
+            },
+            contents: [{ role: "user", parts: [{ text: text }] }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error((data.error && data.error.message) || "API error");
+        const reply = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || "";
+        addMsg(reply, "ai");
+        speak(reply);
       } catch (err) {
         addMsg("Error: " + err.message, "ai");
       } finally {
         document.getElementById("tutorState").textContent = "● Ready";
-      }
-    }
-
-    function handleHwFile(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      hwMime = f.type || "image/jpeg";
-      document.getElementById("hwFileStatus").textContent = "Selected: " + f.name;
-      const reader = new FileReader();
-      reader.onload = function () {
-        hwBase64 = String(reader.result).split(",")[1] || "";
-      };
-      reader.readAsDataURL(f);
-    }
-
-    async function askHomeworkAI() {
-      const out = document.getElementById("hwResult");
-      out.style.display = "block";
-      out.textContent = "Analyzing homework...";
-      const note = document.getElementById("hwPrompt").value.trim() || "Help me solve this homework step by step.";
-      const parts = [{ text: note }];
-      if (hwBase64) parts.push({ inlineData: { mimeType: hwMime, data: hwBase64 } });
-      try {
-        const reply = await callGemini(parts, "You are Juhu, a patient homework tutor. Explain concepts and steps clearly without using $ signs.");
-        out.textContent = reply;
-        speak(reply);
-      } catch (err) {
-        out.textContent = "Error: " + err.message;
-      }
-    }
-
-    async function runExamAnalysis() {
-      const out = document.getElementById("examResult");
-      out.style.display = "block";
-      out.textContent = "Reviewing 5–10 year curriculum patterns and building a practice paper...";
-      const curr = document.getElementById("examCurriculum").value.trim();
-      const subj = document.getElementById("examSubject").value;
-      try {
-        const reply = await callGemini(
-          [{ text: "For " + curr + ", subject " + subj + ", summarize frequently tested topics over 5-10 year exam patterns, ask me how I want to prepare, and provide a short practice sample paper. Always remind me that sample papers are for practice and not guaranteed 100% in the final exam." }],
-          "You are Juhu in Exams Mode. Never claim any sample paper or topic is 100% certain to appear in the final exam. Do not use $ signs."
-        );
-        out.textContent = reply;
-      } catch (err) {
-        out.textContent = "Error: " + err.message;
       }
     }
 
