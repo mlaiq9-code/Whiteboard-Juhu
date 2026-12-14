@@ -191,7 +191,7 @@
       <div class="tutor-slot">
         <div class="tutor-avatar">👩‍🏫</div>
         <div style="font-size:12px;font-weight:600;color:#1e3a5f;">Juhu Tutor</div>
-        <div style="font-size:11px;color:#6b7280;">Step-by-step board helper</div>
+        <div style="font-size:11px;color:#6b7280;">Draws shapes, graphs & notes</div>
       </div>
     </aside>
 
@@ -213,11 +213,11 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Draw a problem on the board and ask Juhu for step-by-step help.</div>
+        <div class="msg ai">Ask Juhu to draw a triangle, circle, number line, or graph—or draw something and ask for help!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="Ask Juhu..." required />
+        <input id="promptInput" type="text" placeholder="e.g. Draw a right triangle or y = 2x + 1..." required />
         <button class="send-btn" type="submit">Ask AI</button>
       </form>
     </section>
@@ -239,7 +239,11 @@
     const MODEL_NAME = "gemini-3.5-flash-lite";
     const canvas = document.getElementById("board");
     const ctx = canvas.getContext("2d");
-    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 220;
+    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 190;
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
 
     function syncCanvasSize() {
       const rect = canvas.getBoundingClientRect();
@@ -324,7 +328,159 @@
     function setColor(c) { color = c; setTool("pen"); }
     function clearBoard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      noteY = 220;
+      noteY = 190;
+    }
+
+    async function animateSegment(x1, y1, x2, y2, strokeColor = "#1d4ed8", width = 3, steps = 18) {
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = width;
+      for (let i = 1; i <= steps; i++) {
+        const t1 = (i - 1) / steps;
+        const t2 = i / steps;
+        ctx.beginPath();
+        ctx.moveTo(x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1);
+        ctx.lineTo(x1 + (x2 - x1) * t2, y1 + (y2 - y1) * t2);
+        ctx.stroke();
+        await sleep(16);
+      }
+      ctx.restore();
+    }
+
+    async function drawShapeCommand(cmdLine) {
+      const trimmed = cmdLine.trim();
+      const upper = trimmed.toUpperCase();
+      const startX = 90;
+      const baseY = Math.min(noteY + 60, canvas.height - 140);
+
+      if (upper.startsWith("TRIANGLE")) {
+        const baseMatch = trimmed.match(/base\s*=\s*(\d+)/i);
+        const heightMatch = trimmed.match(/height\s*=\s*(\d+)/i);
+        const labelMatch = trimmed.match(/label\s*=\s*([A-Za-z0-9_]+)/i);
+        const b = Math.min(Math.max(baseMatch ? Number(baseMatch[1]) : 140, 70), 260);
+        const h = Math.min(Math.max(heightMatch ? Number(heightMatch[1]) : 110, 60), 220);
+
+        const pA = { x: startX, y: baseY + h };
+        const pB = { x: startX + b, y: baseY + h };
+        const pC = { x: startX + b * 0.45, y: baseY };
+
+        await animateSegment(pA.x, pA.y, pB.x, pB.y, "#1d4ed8", 3);
+        await animateSegment(pB.x, pB.y, pC.x, pC.y, "#1d4ed8", 3);
+        await animateSegment(pC.x, pC.y, pA.x, pA.y, "#1d4ed8", 3);
+
+        ctx.save();
+        ctx.font = "bold 20px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
+        ctx.fillStyle = "#047857";
+        const lbl = labelMatch ? labelMatch[1] : "A, B, C";
+        ctx.fillText(lbl, startX + b + 14, baseY + h / 2);
+        ctx.restore();
+        noteY = baseY + h + 45;
+        return true;
+      }
+
+      if (upper.startsWith("CIRCLE")) {
+        const rMatch = trimmed.match(/radius\s*=\s*(\d+)/i);
+        const labelMatch = trimmed.match(/label\s*=\s*([^\n,]+)/i);
+        const r = Math.min(Math.max(rMatch ? Number(rMatch[1]) : 65, 30), 130);
+        const cx = startX + r + 20;
+        const cy = baseY + r;
+        const steps = 36;
+
+        ctx.save();
+        ctx.strokeStyle = "#1d4ed8";
+        ctx.lineWidth = 3;
+        for (let i = 1; i <= steps; i++) {
+          const a1 = ((i - 1) / steps) * Math.PI * 2;
+          const a2 = (i / steps) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(cx + r * Math.cos(a1), cy + r * Math.sin(a1));
+          ctx.lineTo(cx + r * Math.cos(a2), cy + r * Math.sin(a2));
+          ctx.stroke();
+          await sleep(14);
+        }
+        ctx.font = "bold 20px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
+        ctx.fillStyle = "#047857";
+        ctx.fillText(labelMatch ? labelMatch[1].trim() : `r = ${r}`, cx + r + 16, cy);
+        ctx.restore();
+        noteY = cy + r + 40;
+        return true;
+      }
+
+      if (upper.startsWith("NUMBERLINE")) {
+        const startMatch = trimmed.match(/start\s*=\s*(-?\d+)/i);
+        const endMatch = trimmed.match(/end\s*=\s*(-?\d+)/i);
+        const markMatch = trimmed.match(/mark\s*=\s*(-?\d+)/i);
+        const sVal = startMatch ? Number(startMatch[1]) : -4;
+        const eVal = endMatch ? Number(endMatch[1]) : 4;
+        const span = Math.max(1, eVal - sVal);
+        const lineLen = Math.min(360, canvas.width - startX - 100);
+        const y = baseY + 35;
+
+        await animateSegment(startX, y, startX + lineLen, y, "#111827", 2.5);
+
+        ctx.save();
+        ctx.font = "bold 16px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
+        ctx.fillStyle = "#111827";
+        for (let val = sVal; val <= eVal; val++) {
+          const tx = startX + ((val - sVal) / span) * lineLen;
+          ctx.beginPath();
+          ctx.moveTo(tx, y - 7);
+          ctx.lineTo(tx, y + 7);
+          ctx.stroke();
+          ctx.fillText(String(val), tx - 6, y + 24);
+        }
+        if (markMatch) {
+          const mVal = Number(markMatch[1]);
+          const mx = startX + ((mVal - sVal) / span) * lineLen;
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.arc(mx, y, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        noteY = y + 50;
+        return true;
+      }
+
+      if (upper.startsWith("GRAPH") || upper.startsWith("AXES")) {
+        const slopeMatch = trimmed.match(/slope\s*=\s*(-?\d+(?:\.\d+)?)/i);
+        const intMatch = trimmed.match(/intercept\s*=\s*(-?\d+(?:\.\d+)?)/i);
+        const m = slopeMatch ? Number(slopeMatch[1]) : 1;
+        const b = intMatch ? Number(intMatch[1]) : 0;
+        const size = 160;
+        const ox = startX + size / 2;
+        const oy = baseY + size / 2;
+        const scale = 20;
+
+        await animateSegment(ox - size / 2, oy, ox + size / 2, oy, "#374151", 2);
+        await animateSegment(ox, oy - size / 2, ox, oy + size / 2, "#374151", 2);
+
+        if (upper.startsWith("GRAPH")) {
+          const x1 = -3.5;
+          const x2 = 3.5;
+          const y1 = m * x1 + b;
+          const y2 = m * x2 + b;
+          await animateSegment(
+            ox + x1 * scale,
+            oy - y1 * scale,
+            ox + x2 * scale,
+            oy - y2 * scale,
+            "#2563eb",
+            3
+          );
+        }
+
+        ctx.save();
+        ctx.font = "bold 18px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
+        ctx.fillStyle = "#047857";
+        ctx.fillText(upper.startsWith("GRAPH") ? `y = ${m}x + ${b}` : "x / y axes", ox + size / 2 + 14, oy - 20);
+        ctx.restore();
+        noteY = oy + size / 2 + 40;
+        return true;
+      }
+
+      return false;
     }
 
     async function writeHandwrittenNote(text) {
@@ -333,31 +489,33 @@
         .split("\n")
         .map((s) => s.trim())
         .filter(Boolean)
-        .slice(0, 4);
+        .slice(0, 5);
 
       if (!lines.length) return;
 
-      const startX = 60;
-      ctx.save();
-      ctx.globalCompositeOperation = "source-over";
-      ctx.font = "bold 28px 'Patrick Hand', 'Caveat', 'Comic Sans MS', cursive, sans-serif";
-
       for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
-        const line = lines[lineIdx].slice(0, 46);
+        const line = lines[lineIdx];
+        const drewShape = await drawShapeCommand(line);
+        if (drewShape) continue;
+
+        const startX = 60;
+        ctx.save();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.font = "bold 28px 'Patrick Hand', 'Caveat', 'Comic Sans MS', cursive, sans-serif";
         ctx.fillStyle = lineIdx === lines.length - 1 ? "#047857" : "#1d4ed8";
         let cursorX = startX;
+        const typedLine = line.slice(0, 46);
 
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
+        for (let i = 0; i < typedLine.length; i++) {
+          const ch = typedLine[i];
           ctx.fillText(ch, cursorX, noteY);
           cursorX += ctx.measureText(ch).width;
-          await new Promise((resolve) => setTimeout(resolve, 25));
+          await sleep(25);
         }
 
         noteY += 38;
+        ctx.restore();
       }
-
-      ctx.restore();
     }
 
     async function sendMessage(e) {
@@ -376,7 +534,11 @@
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: "You are Juhu, a helpful whiteboard math/science tutor. Do not use $ signs. Keep replies concise and end with BOARD_NOTE: followed by 1-3 short step lines." }] },
+            systemInstruction: {
+              parts: [{
+                text: "You are Juhu, a helpful whiteboard math/science tutor. Do not use $ signs. Keep spoken/chat replies concise and end with BOARD_NOTE: followed by 1-4 lines. When a visual shape, triangle, circle, number line, or graph helps, include one of these exact lines in BOARD_NOTE: TRIANGLE: base=140, height=110, label=ABC | CIRCLE: radius=65, label=r=65 | NUMBERLINE: start=-4, end=4, mark=2 | GRAPH: slope=2, intercept=1"
+              }]
+            },
             contents: [{ role: "user", parts: [{ text }, { inlineData: { mimeType: "image/png", data: b64 } }] }]
           })
         });
