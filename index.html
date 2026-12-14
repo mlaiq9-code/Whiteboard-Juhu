@@ -3,63 +3,212 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — AI Math & Science Tutor</title>
+  <title>Whiteboard-Juhu — AI Tutor</title>
   <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dfe4ec;
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f4f6f9;
-      color: #1f2937;
-      height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
+
     header {
-      height: 54px;
-      background: #ffffff;
-      border-bottom: 1px solid #dfe4ec;
+      min-height: 54px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 6px 10px;
+      gap: 6px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: #e8f0fe; color: var(--primary);
+      display: grid; place-items: center; font-weight: 700; font-size: 15px;
       flex-shrink: 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: #e8f0fe; color: #1e3a5f;
-      display: grid; place-items: center; font-weight: 700; font-size: 16px;
+    .brand h1 { font-size: 14px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+    .brand span { font-size: 10px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      position: relative;
     }
-    .brand h1 { font-size: 16px; font-weight: 700; }
-    .brand span { font-size: 11px; color: #6b7280; display: block; }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+
     .pill-btn {
-      border: 1px solid #dfe4ec; background: #fff; color: #1f2937;
-      padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
     }
+    .pill-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
     .status-badge {
-      background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 4px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
     }
     .status-badge.connected {
-      background: #ecfdf5; color: #047857; border-color: #a7f3d0;
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
     }
+
+    /* Dropdown Menu (Tablet, Laptop, Desktop) */
+    .dropdown-wrap { position: relative; display: none; }
+    @media (min-width: 768px) {
+      .dropdown-wrap { display: inline-block; }
+    }
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 60;
+    }
+    .dropdown-menu.open { display: flex; }
+    .dropdown-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dropdown-item:hover { background: #eff6ff; color: var(--accent); }
+
+    /* Sub-page Overlay (Dashboard, Subjects, Chapters, Homework, Exams, Settings, Progress) */
+    .page-view {
+      position: fixed;
+      inset: 54px 0 0 0;
+      background: var(--bg);
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .page-view.active { display: flex; }
+
+    .page-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .page-nav-left { display: flex; align-items: center; gap: 8px; }
+    .page-title { font-size: 16px; font-weight: 700; color: var(--primary); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    /* Wheel Progress Ring */
+    .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; }
+    .wheel-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--accent) calc(var(--pct) * 1%), #e5e7eb 0);
+    }
+    .wheel-inner {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Main Whiteboard Workspace */
     .workspace {
       flex: 1;
       display: flex;
       min-height: 0;
       width: 100%;
+      position: relative;
       overflow: hidden;
     }
+
     .tutor-panel {
-      width: 220px;
-      background: #ffffff;
-      border-right: 1px solid #dfe4ec;
-      padding: 12px;
+      width: 210px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
     .tutor-slot {
@@ -72,13 +221,22 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 12px;
-      gap: 8px;
+      padding: 10px;
+      gap: 6px;
     }
     .tutor-avatar {
-      width: 84px; height: 84px; border-radius: 50%;
-      background: #dbeafe; display: grid; place-items: center; font-size: 38px;
+      width: 78px; height: 78px; border-radius: 50%;
+      background: #dbeafe; display: grid; place-items: center; font-size: 36px;
     }
+    .live-badge {
+      font-size: 10px;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
     .board-area {
       flex: 1;
       min-width: 0;
@@ -89,6 +247,7 @@
         linear-gradient(to right, #eaedf3 1px, transparent 1px),
         linear-gradient(to bottom, #eaedf3 1px, transparent 1px);
       background-size: 24px 24px;
+      position: relative;
     }
     canvas {
       flex: 1;
@@ -98,74 +257,111 @@
       touch-action: none;
       cursor: crosshair;
     }
+
     .toolbar {
-      background: #ffffff;
-      border-top: 1px solid #dfe4ec;
-      padding: 8px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 7px 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
       flex-shrink: 0;
     }
     .tool-btn {
-      border: 1px solid #dfe4ec; background: #fff;
-      padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+      border: 1px solid var(--border); background: #fff;
+      padding: 5px 9px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
-    .tool-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+    .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .color-dot {
-      width: 22px; height: 22px; border-radius: 50%;
+      width: 20px; height: 20px; border-radius: 50%;
       border: 2px solid #fff; box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer;
     }
+
     .chat-panel {
-      width: 320px;
-      background: #ffffff;
-      border-left: 1px solid #dfe4ec;
+      width: 310px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
     }
     .chat-header {
-      padding: 12px; border-bottom: 1px solid #dfe4ec;
-      font-size: 13px; font-weight: 700; display: flex; justify-content: space-between;
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+      font-size: 12px; font-weight: 700; display: flex; justify-content: space-between;
     }
     .messages {
-      flex: 1; padding: 12px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 10px; font-size: 13px;
+      flex: 1; padding: 10px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px; font-size: 12px;
     }
     .msg {
-      padding: 10px 12px; border-radius: 12px; max-width: 92%;
+      padding: 9px 11px; border-radius: 12px; max-width: 92%;
       line-height: 1.45; white-space: pre-wrap;
     }
     .msg.ai { background: #eff6ff; color: #1e3a8a; align-self: flex-start; }
     .msg.user { background: #f3f4f6; color: #111827; align-self: flex-end; }
     .chat-input {
-      border-top: 1px solid #dfe4ec; padding: 10px; display: flex; gap: 6px;
+      border-top: 1px solid var(--border); padding: 8px; display: flex; gap: 5px;
     }
     .chat-input input {
-      flex: 1; border: 1px solid #dfe4ec; border-radius: 8px; padding: 8px 10px; font-size: 13px;
+      flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 12px; min-width: 0;
     }
     .send-btn {
-      background: #1e3a5f; color: #fff; border: none; border-radius: 8px;
-      padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      background: var(--primary); color: #fff; border: none; border-radius: 8px;
+      padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
+
+    /* Mobile Layout: Show AI Tutor Image + Future Live Slot cleanly without clipping */
+    @media (max-width: 767px) {
+      .workspace { flex-direction: column; }
+      .tutor-panel {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        width: 96px;
+        height: 124px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 6px;
+        z-index: 12;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.09);
+      }
+      .tutor-panel.hidden-mobile { display: none; }
+      .tutor-slot { padding: 4px; gap: 3px; }
+      .tutor-avatar { width: 42px; height: 42px; font-size: 22px; }
+      .live-badge { font-size: 8px; padding: 2px 5px; }
+      .chat-panel {
+        width: 100%;
+        height: 190px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-      display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+      display: none; align-items: center; justify-content: center; z-index: 70; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: #fff; border-radius: 14px; padding: 18px; width: 100%; max-width: 380px;
       display: flex; flex-direction: column; gap: 12px;
     }
-    .modal input {
-      width: 100%; border: 1px solid #dfe4ec; border-radius: 8px; padding: 10px; font-size: 13px;
+    .modal input, .page-view input, .page-view select, .page-view textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; background: #fff;
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    @media (max-width: 860px) {
-      .workspace { flex-direction: column; }
-      .tutor-panel { display: none; }
-      .chat-panel { width: 100%; height: 220px; border-left: none; border-top: 1px solid #dfe4ec; }
+    .disclaimer-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 10px;
     }
   </style>
 </head>
@@ -175,23 +371,41 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span>AI Math & Science Tutor</span>
+        <span id="activeSubBanner">Home • Ready</span>
       </div>
     </div>
+
     <div class="header-actions">
       <span class="status-badge" id="apiStatus">No API Key</span>
       <button class="pill-btn" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice</button>
       <button class="pill-btn" onclick="openSettings()">API Key</button>
+
+      <div class="dropdown-wrap">
+        <button class="pill-btn primary" onclick="toggleDropdown(event)">Menu ▾</button>
+        <div class="dropdown-menu" id="mainDropdown">
+          <button class="dropdown-item" onclick="navigateTo('home')"><span>🏠 Whiteboard Home</span><span>→</span></button>
+          <button class="dropdown-item" onclick="navigateTo('dashboard')"><span>1. Dashboard</span><span>→</span></button>
+          <button class="dropdown-item" onclick="navigateTo('subjects')"><span>2. Subjects</span><span>→</span></button>
+          <button class="dropdown-item" onclick="navigateTo('chapters')"><span>3. Chapters</span><span>→</span></button>
+          <button class="dropdown-item" onclick="navigateTo('homework')"><span>4. Homework</span><span>→</span></button>
+          <button class="dropdown-item" onclick="navigateTo('exams')"><span>5. Exams Mode</span><span>→</span></button>
+          <button class="dropdown-item" onclick="navigateTo('tutor-settings')"><span>6. Tutor & Voice Settings</span><span>→</span></button>
+          <button class="dropdown-item" onclick="navigateTo('progress')"><span>7. Progress</span><span>→</span></button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="workspace">
-    <aside class="tutor-panel">
-      <div style="font-size:13px;font-weight:700;">Tutor Feed</div>
+  <main class="workspace" id="homeView">
+    <aside class="tutor-panel" id="tutorPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;">
+        <span>Tutor</span>
+        <span style="cursor:pointer;color:#6b7280;" onclick="toggleTutorPanel()">✕</span>
+      </div>
       <div class="tutor-slot">
-        <div class="tutor-avatar">👩‍🏫</div>
-        <div style="font-size:12px;font-weight:600;color:#1e3a5f;">Juhu Tutor</div>
-        <div style="font-size:11px;color:#6b7280;">Draws shapes, graphs & notes</div>
+        <div class="tutor-avatar" id="tutorAvatar">👩‍🏫</div>
+        <div style="font-size:11px;font-weight:700;color:#1e3a5f;" id="tutorNameLabel">Juhu</div>
+        <span class="live-badge" id="liveSlotBadge">Live Feed Ready</span>
       </div>
     </aside>
 
@@ -204,6 +418,7 @@
         <div class="color-dot" style="background:#2563eb" onclick="setColor('#2563eb')"></div>
         <div class="color-dot" style="background:#dc2626" onclick="setColor('#dc2626')"></div>
         <button class="tool-btn" onclick="clearBoard()">Clear</button>
+        <button class="tool-btn" onclick="toggleTutorPanel()">Tutor</button>
       </div>
     </section>
 
@@ -213,16 +428,182 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Ask Juhu to draw a triangle, circle, number line, or graph—or draw something and ask for help!</div>
+        <div class="msg ai">Draw on the board, speak with 🎤, or type a question. Juhu explains step by step!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="e.g. Draw a right triangle or y = 2x + 1..." required />
+        <input id="promptInput" type="text" placeholder="Ask Juhu..." required />
         <button class="send-btn" type="submit">Ask AI</button>
       </form>
     </section>
   </main>
 
+  <!-- 1. DASHBOARD -->
+  <section class="page-view" id="view-dashboard">
+    <div class="page-topbar">
+      <div class="page-nav-left">
+        <button class="pill-btn" onclick="goBack()">← Back</button>
+        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
+        <span class="page-title">1. Student Dashboard</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:8px;">Student Learning Profile</h3>
+      <div class="grid-2">
+        <div>
+          <label style="font-size:11px;color:#6b7280;">Student Name</label>
+          <input id="profName" type="text" value="Student" onchange="saveProfile()" />
+        </div>
+        <div>
+          <label style="font-size:11px;color:#6b7280;">Curriculum / Class</label>
+          <input id="profGrade" type="text" value="CBSE / Senior Secondary" onchange="saveProfile()" />
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:10px;">Subject Progress Wheels</h3>
+      <div class="grid-2" id="dashboardWheels"></div>
+    </div>
+  </section>
+
+  <!-- 2. SUBJECTS -->
+  <section class="page-view" id="view-subjects">
+    <div class="page-topbar">
+      <div class="page-nav-left">
+        <button class="pill-btn" onclick="goBack()">← Back</button>
+        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
+        <span class="page-title">2. Subjects</span>
+      </div>
+      <button class="pill-btn primary" onclick="navigateTo('chapters')">Next: Chapters →</button>
+    </div>
+    <div class="card">
+      <p style="font-size:12px;color:#6b7280;margin-bottom:10px;">Select a subject below, then tap <strong>Next: Chapters →</strong> to view its chapters.</p>
+      <div class="grid-2" id="subjectsList"></div>
+    </div>
+  </section>
+
+  <!-- 3. CHAPTERS -->
+  <section class="page-view" id="view-chapters">
+    <div class="page-topbar">
+      <div class="page-nav-left">
+        <button class="pill-btn" onclick="goBack()">← Back</button>
+        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
+        <span class="page-title" id="chaptersTitle">3. Chapters</span>
+      </div>
+    </div>
+    <div class="card" id="chaptersList"></div>
+  </section>
+
+  <!-- 4. HOMEWORK -->
+  <section class="page-view" id="view-homework">
+    <div class="page-topbar">
+      <div class="page-nav-left">
+        <button class="pill-btn" onclick="goBack()">← Back</button>
+        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
+        <span class="page-title">4. Homework Helper</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:8px;">Upload Homework Page Photo or PDF</h3>
+      <input type="file" id="hwFileInput" accept="image/*,application/pdf" onchange="handleHwFile(event)" />
+      <p id="hwFileStatus" style="font-size:12px;color:#6b7280;margin-top:6px;">No file selected yet.</p>
+      <textarea id="hwPrompt" rows="3" style="margin-top:10px;" placeholder="Optional: tell Juhu which question or step you need help with..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <button class="send-btn" onclick="askHomeworkAI()">Get Step-by-Step Help</button>
+      </div>
+      <div id="hwResult" class="msg ai" style="margin-top:12px;max-width:100%;display:none;"></div>
+    </div>
+  </section>
+
+  <!-- 5. EXAMS MODE -->
+  <section class="page-view" id="view-exams">
+    <div class="page-topbar">
+      <div class="page-nav-left">
+        <button class="pill-btn" onclick="goBack()">← Back</button>
+        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
+        <span class="page-title">5. Exams Mode (Past 5–10 Years Analysis)</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="disclaimer-box">
+        <strong>Study Guidance Note:</strong> Past-paper trend analysis and sample papers help you practice high-frequency concepts, but <strong>no sample paper or prediction is ever guaranteed 100% to appear in the final exam</strong>.
+      </div>
+      <div class="grid-2">
+        <div>
+          <label style="font-size:11px;color:#6b7280;">School Curriculum & Class</label>
+          <input id="examCurriculum" type="text" value="Class 10 / 12 School Board" />
+        </div>
+        <div>
+          <label style="font-size:11px;color:#6b7280;">Subject</label>
+          <select id="examSubject">
+            <option>Maths</option>
+            <option>Science</option>
+            <option>English</option>
+            <option>Social</option>
+            <option>Hindi</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <button class="send-btn" onclick="runExamAnalysis()">Analyze 5–10 Year Trends & Create Practice Paper</button>
+      </div>
+      <div id="examResult" class="msg ai" style="margin-top:12px;max-width:100%;display:none;"></div>
+    </div>
+  </section>
+
+  <!-- 6. TUTOR FACE & VOICE SETTINGS -->
+  <section class="page-view" id="view-tutor-settings">
+    <div class="page-topbar">
+      <div class="page-nav-left">
+        <button class="pill-btn" onclick="goBack()">← Back</button>
+        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
+        <span class="page-title">6. Tutor Face & Voice Settings</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:10px;">Choose Tutor Face</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="pill-btn" onclick="setTutorAvatar('👩‍🏫', 'Juhu')">👩‍🏫 Juhu</button>
+        <button class="pill-btn" onclick="setTutorAvatar('🧑‍🏫', 'Prof. Juhu')">🧑‍🏫 Prof. Juhu</button>
+        <button class="pill-btn" onclick="setTutorAvatar('🤖', 'AI Tutor')">🤖 AI Tutor</button>
+        <button class="pill-btn" onclick="setTutorAvatar('🦉', 'Wise Owl')">🦉 Wise Owl</button>
+      </div>
+      <div style="margin-top:12px;">
+        <label style="font-size:11px;color:#6b7280;">Future Live Slot Status Label</label>
+        <input id="liveSlotInput" type="text" value="Live Feed Ready" onchange="updateLiveSlotLabel()" />
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:10px;">Voice Settings</h3>
+      <div class="grid-2">
+        <div>
+          <label style="font-size:11px;color:#6b7280;">Speech Speed (Rate)</label>
+          <input id="voiceRate" type="range" min="0.7" max="1.4" step="0.05" value="1.0" onchange="saveVoicePrefs()" />
+        </div>
+        <div>
+          <label style="font-size:11px;color:#6b7280;">Voice Pitch</label>
+          <input id="voicePitch" type="range" min="0.7" max="1.4" step="0.05" value="1.05" onchange="saveVoicePrefs()" />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <button class="pill-btn primary" onclick="speak('Hello! This is your selected Juhu tutor voice.')">Test Voice</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PROGRESS -->
+  <section class="page-view" id="view-progress">
+    <div class="page-topbar">
+      <div class="page-nav-left">
+        <button class="pill-btn" onclick="goBack()">← Back</button>
+        <button class="pill-btn primary" onclick="navigateTo('home')">🏠 Home</button>
+        <span class="page-title">7. Progress by Subject & Chapter</span>
+      </div>
+    </div>
+    <div class="card" id="progressBreakdown"></div>
+  </section>
+
+  <!-- API KEY MODAL -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h2 style="font-size:16px;">Gemini API Key</h2>
@@ -236,14 +617,207 @@
 
   <script>
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
+    const STATE_KEY = "whiteboard_juhu_student_state_v1";
     const MODEL_NAME = "gemini-3.5-flash-lite";
+
+    const SUBJECT_CHAPTERS = {
+      "Maths": ["Linear Equations", "Triangles & Geometry", "Coordinate Graphs", "Fractions & Ratios"],
+      "Science": ["Force & Motion", "Chemical Reactions", "Light & Reflection", "Cells & Life"],
+      "English": ["Reading Comprehension", "Grammar & Tenses", "Essay & Letter Writing", "Literature Themes"],
+      "Social": ["History Timelines", "Geography & Maps", "Civics & Constitution", "Economics Basics"],
+      "Hindi": ["गद्य पाठ (Prose)", "काव्य पाठ (Poetry)", "व्याकरण (Grammar)", "लेखन कौशल (Writing)"]
+    };
+
+    let appState = {
+      name: "Student",
+      grade: "CBSE / Senior Secondary",
+      selectedSubject: "Maths",
+      avatar: "👩‍🏫",
+      avatarName: "Juhu",
+      liveSlotLabel: "Live Feed Ready",
+      rate: 1.0,
+      pitch: 1.05,
+      completed: {}
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+        if (saved) appState = { ...appState, ...saved };
+      } catch (e) {}
+    }
+    function persistState() {
+      localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+    }
+    loadState();
+
+    // Navigation with Back & Home support
+    let navHistory = ["home"];
+    function navigateTo(view) {
+      document.getElementById("mainDropdown").classList.remove("open");
+      document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
+      if (view !== "home") {
+        const target = document.getElementById("view-" + view);
+        if (target) target.classList.add("active");
+      }
+      if (navHistory[navHistory.length - 1] !== view) {
+        navHistory.push(view);
+      }
+      document.getElementById("activeSubBanner").textContent =
+        view === "home" ? `Home • ${appState.selectedSubject}` : `${view.toUpperCase()} • ${appState.selectedSubject}`;
+      renderAllViews();
+      if (view === "home") setTimeout(syncCanvasSize, 40);
+    }
+
+    function goBack() {
+      if (navHistory.length > 1) {
+        navHistory.pop();
+        const prev = navHistory[navHistory.length - 1];
+        document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
+        if (prev !== "home") {
+          const target = document.getElementById("view-" + prev);
+          if (target) target.classList.add("active");
+        }
+        document.getElementById("activeSubBanner").textContent =
+          prev === "home" ? `Home • ${appState.selectedSubject}` : `${prev.toUpperCase()} • ${appState.selectedSubject}`;
+        if (prev === "home") setTimeout(syncCanvasSize, 40);
+      } else {
+        navigateTo("home");
+      }
+    }
+
+    function toggleDropdown(e) {
+      e.stopPropagation();
+      document.getElementById("mainDropdown").classList.toggle("open");
+    }
+    document.addEventListener("click", () => {
+      const dd = document.getElementById("mainDropdown");
+      if (dd) dd.classList.remove("open");
+    });
+
+    function getSubjectPct(subj) {
+      const list = SUBJECT_CHAPTERS[subj] || [];
+      if (!list.length) return 0;
+      const done = list.filter((ch) => !!appState.completed[`${subj}::${ch}`]).length;
+      return Math.round((done / list.length) * 100);
+    }
+
+    function renderAllViews() {
+      document.getElementById("profName").value = appState.name;
+      document.getElementById("profGrade").value = appState.grade;
+      document.getElementById("tutorAvatar").textContent = appState.avatar;
+      document.getElementById("tutorNameLabel").textContent = appState.avatarName;
+      document.getElementById("liveSlotBadge").textContent = appState.liveSlotLabel;
+      document.getElementById("liveSlotInput").value = appState.liveSlotLabel;
+      document.getElementById("voiceRate").value = appState.rate;
+      document.getElementById("voicePitch").value = appState.pitch;
+
+      const subjects = Object.keys(SUBJECT_CHAPTERS);
+
+      // 1. Dashboard Wheels
+      document.getElementById("dashboardWheels").innerHTML = subjects.map((s) => {
+        const pct = getSubjectPct(s);
+        return `
+          <div class="wheel-wrap">
+            <div class="wheel-ring" style="--pct:${pct};">
+              <div class="wheel-inner">${pct}%</div>
+            </div>
+            <div style="font-size:12px;font-weight:700;">${s}</div>
+          </div>`;
+      }).join("");
+
+      // 2. Subjects
+      document.getElementById("subjectsList").innerHTML = subjects.map((s) => {
+        const active = appState.selectedSubject === s;
+        return `
+          <button class="pill-btn ${active ? "primary" : ""}" style="padding:12px;text-align:left;display:flex;justify-content:space-between;" onclick="selectSubject('${s}')">
+            <span>${s}</span>
+            <span>${getSubjectPct(s)}%</span>
+          </button>`;
+      }).join("");
+
+      // 3. Chapters
+      const curSubj = appState.selectedSubject;
+      document.getElementById("chaptersTitle").textContent = `3. Chapters — ${curSubj}`;
+      const chList = SUBJECT_CHAPTERS[curSubj] || [];
+      document.getElementById("chaptersList").innerHTML = chList.map((ch) => {
+        const key = `${curSubj}::${ch}`;
+        const done = !!appState.completed[key];
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eef2f6;gap:8px;">
+            <div>
+              <div style="font-size:13px;font-weight:600;">${ch}</div>
+              <div style="font-size:11px;color:#6b7280;">${done ? "Completed" : "In Progress"}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="pill-btn" onclick="toggleChapterDone('${curSubj}', '${ch}')">${done ? "✓ Done" : "Mark Done"}</button>
+              <button class="pill-btn primary" onclick="practiceChapterOnBoard('${curSubj}', '${ch}')">Practice</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      // 7. Progress
+      document.getElementById("progressBreakdown").innerHTML = subjects.map((s) => {
+        const pct = getSubjectPct(s);
+        const items = (SUBJECT_CHAPTERS[s] || []).map((ch) => {
+          const done = !!appState.completed[`${s}::${ch}`];
+          return `<li style="margin-left:18px;font-size:12px;padding:3px 0;">${ch} — <strong>${done ? "Completed" : "Pending"}</strong></li>`;
+        }).join("");
+        return `
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+              <span>${s}</span>
+              <span>${pct}%</span>
+            </div>
+            <ul>${items}</ul>
+          </div>`;
+      }).join("");
+    }
+
+    function saveProfile() {
+      appState.name = document.getElementById("profName").value.trim() || "Student";
+      appState.grade = document.getElementById("profGrade").value.trim() || "School";
+      persistState();
+    }
+    function selectSubject(s) {
+      appState.selectedSubject = s;
+      persistState();
+      renderAllViews();
+    }
+    function toggleChapterDone(s, ch) {
+      const k = `${s}::${ch}`;
+      appState.completed[k] = !appState.completed[k];
+      persistState();
+      renderAllViews();
+    }
+    function practiceChapterOnBoard(s, ch) {
+      navigateTo("home");
+      document.getElementById("promptInput").value = `Teach me ${ch} in ${s} step by step on the whiteboard.`;
+    }
+    function setTutorAvatar(emoji, label) {
+      appState.avatar = emoji;
+      appState.avatarName = label;
+      persistState();
+      renderAllViews();
+    }
+    function updateLiveSlotLabel() {
+      appState.liveSlotLabel = document.getElementById("liveSlotInput").value.trim() || "Live Feed Ready";
+      persistState();
+      renderAllViews();
+    }
+    function saveVoicePrefs() {
+      appState.rate = Number(document.getElementById("voiceRate").value) || 1.0;
+      appState.pitch = Number(document.getElementById("voicePitch").value) || 1.05;
+      persistState();
+    }
+
+    // Canvas & Voice & Gemini AI
     const canvas = document.getElementById("board");
     const ctx = canvas.getContext("2d");
     let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 190;
+    let hwBase64 = "", hwMime = "";
 
-    function sleep(ms) {
-      return new Promise((resolve) => setTimeout(resolve, ms));
-    }
+    function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
     function syncCanvasSize() {
       const rect = canvas.getBoundingClientRect();
@@ -253,7 +827,6 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
     }
-
     window.addEventListener("resize", syncCanvasSize);
     setTimeout(syncCanvasSize, 50);
     setTimeout(syncCanvasSize, 300);
@@ -265,6 +838,7 @@
       else { b.textContent = "No API Key"; b.classList.remove("connected"); }
     }
     updateBadge();
+    renderAllViews();
 
     function openSettings() {
       document.getElementById("apiKeyInput").value = getApiKey();
@@ -278,6 +852,16 @@
       closeSettings();
     }
 
+    function toggleTutorPanel() {
+      const panel = document.getElementById("tutorPanel");
+      if (window.innerWidth <= 767) {
+        panel.classList.toggle("hidden-mobile");
+      } else {
+        panel.style.display = panel.style.display === "none" ? "flex" : "none";
+        setTimeout(syncCanvasSize, 40);
+      }
+    }
+
     function toggleVoice() {
       voiceOn = !voiceOn;
       document.getElementById("voiceToggleBtn").textContent = voiceOn ? "🔊 Voice" : "🔇 Muted";
@@ -285,7 +869,10 @@
     function speak(t) {
       if (!voiceOn || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(new SpeechSynthesisUtterance(t.replace(/\$/g, "")));
+      const u = new SpeechSynthesisUtterance(t.replace(/\$/g, ""));
+      u.rate = appState.rate;
+      u.pitch = appState.pitch;
+      window.speechSynthesis.speak(u);
     }
     function startListening() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -331,220 +918,56 @@
       noteY = 190;
     }
 
-    async function animateSegment(x1, y1, x2, y2, strokeColor = "#1d4ed8", width = 3, steps = 18) {
+    async function writeHandwrittenNote(text) {
+      const lines = text.replace(/\$/g, "").split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 4);
+      if (!lines.length) return;
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.strokeStyle = strokeColor;
-      ctx.lineWidth = width;
-      for (let i = 1; i <= steps; i++) {
-        const t1 = (i - 1) / steps;
-        const t2 = i / steps;
-        ctx.beginPath();
-        ctx.moveTo(x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1);
-        ctx.lineTo(x1 + (x2 - x1) * t2, y1 + (y2 - y1) * t2);
-        ctx.stroke();
-        await sleep(16);
+      ctx.font = "bold 26px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
+      for (let l = 0; l < lines.length; l++) {
+        const line = lines[l].slice(0, 46);
+        ctx.fillStyle = l === lines.length - 1 ? "#047857" : "#1d4ed8";
+        let x = 40;
+        for (let i = 0; i < line.length; i++) {
+          ctx.fillText(line[i], x, noteY);
+          x += ctx.measureText(line[i]).width;
+          await sleep(24);
+        }
+        noteY += 36;
       }
       ctx.restore();
     }
 
-    async function drawShapeCommand(cmdLine) {
-      const trimmed = cmdLine.trim();
-      const upper = trimmed.toUpperCase();
-      const startX = 90;
-      const baseY = Math.min(noteY + 60, canvas.height - 140);
-
-      if (upper.startsWith("TRIANGLE")) {
-        const baseMatch = trimmed.match(/base\s*=\s*(\d+)/i);
-        const heightMatch = trimmed.match(/height\s*=\s*(\d+)/i);
-        const labelMatch = trimmed.match(/label\s*=\s*([A-Za-z0-9_]+)/i);
-        const b = Math.min(Math.max(baseMatch ? Number(baseMatch[1]) : 140, 70), 260);
-        const h = Math.min(Math.max(heightMatch ? Number(heightMatch[1]) : 110, 60), 220);
-
-        const pA = { x: startX, y: baseY + h };
-        const pB = { x: startX + b, y: baseY + h };
-        const pC = { x: startX + b * 0.45, y: baseY };
-
-        await animateSegment(pA.x, pA.y, pB.x, pB.y, "#1d4ed8", 3);
-        await animateSegment(pB.x, pB.y, pC.x, pC.y, "#1d4ed8", 3);
-        await animateSegment(pC.x, pC.y, pA.x, pA.y, "#1d4ed8", 3);
-
-        ctx.save();
-        ctx.font = "bold 20px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
-        ctx.fillStyle = "#047857";
-        const lbl = labelMatch ? labelMatch[1] : "A, B, C";
-        ctx.fillText(lbl, startX + b + 14, baseY + h / 2);
-        ctx.restore();
-        noteY = baseY + h + 45;
-        return true;
-      }
-
-      if (upper.startsWith("CIRCLE")) {
-        const rMatch = trimmed.match(/radius\s*=\s*(\d+)/i);
-        const labelMatch = trimmed.match(/label\s*=\s*([^\n,]+)/i);
-        const r = Math.min(Math.max(rMatch ? Number(rMatch[1]) : 65, 30), 130);
-        const cx = startX + r + 20;
-        const cy = baseY + r;
-        const steps = 36;
-
-        ctx.save();
-        ctx.strokeStyle = "#1d4ed8";
-        ctx.lineWidth = 3;
-        for (let i = 1; i <= steps; i++) {
-          const a1 = ((i - 1) / steps) * Math.PI * 2;
-          const a2 = (i / steps) * Math.PI * 2;
-          ctx.beginPath();
-          ctx.moveTo(cx + r * Math.cos(a1), cy + r * Math.sin(a1));
-          ctx.lineTo(cx + r * Math.cos(a2), cy + r * Math.sin(a2));
-          ctx.stroke();
-          await sleep(14);
-        }
-        ctx.font = "bold 20px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
-        ctx.fillStyle = "#047857";
-        ctx.fillText(labelMatch ? labelMatch[1].trim() : `r = ${r}`, cx + r + 16, cy);
-        ctx.restore();
-        noteY = cy + r + 40;
-        return true;
-      }
-
-      if (upper.startsWith("NUMBERLINE")) {
-        const startMatch = trimmed.match(/start\s*=\s*(-?\d+)/i);
-        const endMatch = trimmed.match(/end\s*=\s*(-?\d+)/i);
-        const markMatch = trimmed.match(/mark\s*=\s*(-?\d+)/i);
-        const sVal = startMatch ? Number(startMatch[1]) : -4;
-        const eVal = endMatch ? Number(endMatch[1]) : 4;
-        const span = Math.max(1, eVal - sVal);
-        const lineLen = Math.min(360, canvas.width - startX - 100);
-        const y = baseY + 35;
-
-        await animateSegment(startX, y, startX + lineLen, y, "#111827", 2.5);
-
-        ctx.save();
-        ctx.font = "bold 16px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
-        ctx.fillStyle = "#111827";
-        for (let val = sVal; val <= eVal; val++) {
-          const tx = startX + ((val - sVal) / span) * lineLen;
-          ctx.beginPath();
-          ctx.moveTo(tx, y - 7);
-          ctx.lineTo(tx, y + 7);
-          ctx.stroke();
-          ctx.fillText(String(val), tx - 6, y + 24);
-        }
-        if (markMatch) {
-          const mVal = Number(markMatch[1]);
-          const mx = startX + ((mVal - sVal) / span) * lineLen;
-          ctx.fillStyle = "#dc2626";
-          ctx.beginPath();
-          ctx.arc(mx, y, 6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-        noteY = y + 50;
-        return true;
-      }
-
-      if (upper.startsWith("GRAPH") || upper.startsWith("AXES")) {
-        const slopeMatch = trimmed.match(/slope\s*=\s*(-?\d+(?:\.\d+)?)/i);
-        const intMatch = trimmed.match(/intercept\s*=\s*(-?\d+(?:\.\d+)?)/i);
-        const m = slopeMatch ? Number(slopeMatch[1]) : 1;
-        const b = intMatch ? Number(intMatch[1]) : 0;
-        const size = 160;
-        const ox = startX + size / 2;
-        const oy = baseY + size / 2;
-        const scale = 20;
-
-        await animateSegment(ox - size / 2, oy, ox + size / 2, oy, "#374151", 2);
-        await animateSegment(ox, oy - size / 2, ox, oy + size / 2, "#374151", 2);
-
-        if (upper.startsWith("GRAPH")) {
-          const x1 = -3.5;
-          const x2 = 3.5;
-          const y1 = m * x1 + b;
-          const y2 = m * x2 + b;
-          await animateSegment(
-            ox + x1 * scale,
-            oy - y1 * scale,
-            ox + x2 * scale,
-            oy - y2 * scale,
-            "#2563eb",
-            3
-          );
-        }
-
-        ctx.save();
-        ctx.font = "bold 18px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
-        ctx.fillStyle = "#047857";
-        ctx.fillText(upper.startsWith("GRAPH") ? `y = ${m}x + ${b}` : "x / y axes", ox + size / 2 + 14, oy - 20);
-        ctx.restore();
-        noteY = oy + size / 2 + 40;
-        return true;
-      }
-
-      return false;
-    }
-
-    async function writeHandwrittenNote(text) {
-      const lines = text
-        .replace(/\$/g, "")
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .slice(0, 5);
-
-      if (!lines.length) return;
-
-      for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
-        const line = lines[lineIdx];
-        const drewShape = await drawShapeCommand(line);
-        if (drewShape) continue;
-
-        const startX = 60;
-        ctx.save();
-        ctx.globalCompositeOperation = "source-over";
-        ctx.font = "bold 28px 'Patrick Hand', 'Caveat', 'Comic Sans MS', cursive, sans-serif";
-        ctx.fillStyle = lineIdx === lines.length - 1 ? "#047857" : "#1d4ed8";
-        let cursorX = startX;
-        const typedLine = line.slice(0, 46);
-
-        for (let i = 0; i < typedLine.length; i++) {
-          const ch = typedLine[i];
-          ctx.fillText(ch, cursorX, noteY);
-          cursorX += ctx.measureText(ch).width;
-          await sleep(25);
-        }
-
-        noteY += 38;
-        ctx.restore();
-      }
+    async function callGemini(parts, systemText) {
+      const apiKey = getApiKey();
+      if (!apiKey) { openSettings(); throw new Error("Please save your Gemini API key first."); }
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents: [{ role: "user", parts }]
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || "API error");
+      return (data.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/\$/g, "");
     }
 
     async function sendMessage(e) {
       e.preventDefault();
-      const apiKey = getApiKey();
-      if (!apiKey) { openSettings(); return; }
       const inp = document.getElementById("promptInput");
       const text = inp.value.trim();
       if (!text) return;
       addMsg(text, "user");
       inp.value = "";
       document.getElementById("tutorState").textContent = "● Thinking...";
-      const b64 = canvas.toDataURL("image/png").split(",")[1];
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{
-                text: "You are Juhu, a helpful whiteboard math/science tutor. Do not use $ signs. Keep spoken/chat replies concise and end with BOARD_NOTE: followed by 1-4 lines. When a visual shape, triangle, circle, number line, or graph helps, include one of these exact lines in BOARD_NOTE: TRIANGLE: base=140, height=110, label=ABC | CIRCLE: radius=65, label=r=65 | NUMBERLINE: start=-4, end=4, mark=2 | GRAPH: slope=2, intercept=1"
-              }]
-            },
-            contents: [{ role: "user", parts: [{ text }, { inlineData: { mimeType: "image/png", data: b64 } }] }]
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || "API error");
-        const full = (data.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/\$/g, "");
+        const b64 = canvas.toDataURL("image/png").split(",")[1];
+        const full = await callGemini(
+          [{ text }, { inlineData: { mimeType: "image/png", data: b64 } }],
+          `You are ${appState.avatarName}, a friendly whiteboard tutor for ${appState.grade} (${appState.selectedSubject}). Do not use $ signs. Keep replies concise and end with BOARD_NOTE: followed by 1-3 short lines.`
+        );
         const idx = full.indexOf("BOARD_NOTE:");
         const chatText = idx >= 0 ? full.slice(0, idx).trim() : full;
         const boardText = idx >= 0 ? full.slice(idx + 11).trim() : "";
@@ -555,6 +978,51 @@
         addMsg("Error: " + err.message, "ai");
       } finally {
         document.getElementById("tutorState").textContent = "● Ready";
+      }
+    }
+
+    function handleHwFile(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      hwMime = f.type || "image/jpeg";
+      document.getElementById("hwFileStatus").textContent = `Selected: ${f.name}`;
+      const reader = new FileReader();
+      reader.onload = () => {
+        hwBase64 = String(reader.result).split(",")[1] || "";
+      };
+      reader.readAsDataURL(f);
+    }
+
+    async function askHomeworkAI() {
+      const out = document.getElementById("hwResult");
+      out.style.display = "block";
+      out.textContent = "Analyzing homework...";
+      const note = document.getElementById("hwPrompt").value.trim() || "Help me solve this homework step by step.";
+      const parts = [{ text: note }];
+      if (hwBase64) parts.push({ inlineData: { mimeType: hwMime, data: hwBase64 } });
+      try {
+        const reply = await callGemini(parts, "You are Juhu, a patient homework tutor. Explain concepts and steps clearly without using $ signs.");
+        out.textContent = reply;
+        speak(reply);
+      } catch (err) {
+        out.textContent = "Error: " + err.message;
+      }
+    }
+
+    async function runExamAnalysis() {
+      const out = document.getElementById("examResult");
+      out.style.display = "block";
+      out.textContent = "Reviewing 5–10 year curriculum patterns and building a practice paper...";
+      const curr = document.getElementById("examCurriculum").value.trim();
+      const subj = document.getElementById("examSubject").value;
+      try {
+        const reply = await callGemini(
+          [{ text: `For ${curr}, subject ${subj}, summarize frequently tested topics over 5-10 year exam patterns, ask me how I want to prepare, and provide a short practice sample paper. Always remind me that sample papers are for practice and not guaranteed 100% in the final exam.` }],
+          "You are Juhu in Exams Mode. Never claim any sample paper or topic is 100% certain to appear in the final exam. Do not use $ signs."
+        );
+        out.textContent = reply;
+      } catch (err) {
+        out.textContent = "Error: " + err.message;
       }
     }
 
