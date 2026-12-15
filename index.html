@@ -437,7 +437,7 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Tap "Teach & Write" to hear Juhu explain Q1, then give a short answer using 🎤 voice or text so Juhu sees your thinking!</div>
+        <div class="msg ai">Tap "Teach & Write" to hear Juhu explain Q1 and draw the triangle on the board, then give a short answer using 🎤 voice or text!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" type="button" onclick="startListening()">🎤</button>
@@ -447,7 +447,6 @@
     </section>
   </main>
 
-  <!-- SUBJECTS & CHAPTERS WITH 5 SECTIONS UNDER EACH CHAPTER -->
   <section class="page-view" id="view-chapters">
     <div class="page-topbar">
       <div class="page-nav-left">
@@ -462,7 +461,6 @@
     </div>
   </section>
 
-  <!-- THINKING LOG VIEW -->
   <section class="page-view" id="view-thinking-log">
     <div class="page-topbar">
       <div class="page-nav-left">
@@ -537,6 +535,7 @@
         boardLine1: "3 non-collinear crossings -> Triangle",
         boardLine2: "Example: A, B, C -> Triangle ABC",
         boardLine3: "Brief answer: X, Y, Z -> Triangle XYZ",
+        drawKind: "triangle",
         checkKeywords: ["triangle", "x", "y", "z"]
       },
       "Science": {
@@ -547,6 +546,7 @@
         boardLine1: "Closed loop -> Current flows",
         boardLine2: "Open/broken wire -> Path stops",
         boardLine3: "Brief answer: Bulb stays off (open path)",
+        drawKind: "circuit",
         checkKeywords: ["off", "not glow", "open", "break", "broken", "path", "current"]
       },
       "Social": {
@@ -557,6 +557,7 @@
         boardLine1: "Market = buyers + sellers meet",
         boardLine2: "Example: Local haat / weekly market",
         boardLine3: "Brief answer: Buy/sell daily needs",
+        drawKind: "box",
         checkKeywords: ["buy", "sell", "goods", "need", "exchange", "market", "shop"]
       },
       "English": {
@@ -567,6 +568,7 @@
         boardLine1: "Read action clues in the sentence",
         boardLine2: "Example: Smiled & waved -> cheerful",
         boardLine3: "Brief answer: Prepared / careful",
+        drawKind: "box",
         checkKeywords: ["prepared", "careful", "ready", "organized", "excited", "plan"]
       },
       "Hindi": {
@@ -577,6 +579,7 @@
         boardLine1: "प्रकृति का भाव सरल शब्दों में समझें",
         boardLine2: "उदाहरण: धूप -> नई ऊर्जा व ताज़गी",
         boardLine3: "Brief answer: पेड़ों की रक्षा / लाभ",
+        drawKind: "box",
         checkKeywords: ["छाया", "हवा", "रक्षा", "बचाना", "tree", "shade", "air", "care", "protect"]
       }
     };
@@ -874,6 +877,74 @@
       ctx.restore();
     }
 
+    async function animateLineSegment(x1, y1, x2, y2, strokeColor, lineWidth) {
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = strokeColor || "#047857";
+      ctx.lineWidth = lineWidth || 3;
+      const steps = 16;
+      for (let i = 1; i <= steps; i++) {
+        const t1 = (i - 1) / steps;
+        const t2 = i / steps;
+        ctx.beginPath();
+        ctx.moveTo(x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1);
+        ctx.lineTo(x1 + (x2 - x1) * t2, y1 + (y2 - y1) * t2);
+        ctx.stroke();
+        await sleep(16);
+      }
+      ctx.restore();
+    }
+
+    async function drawLessonDiagram(kind) {
+      const startX = 65;
+      const topY = noteY + 25;
+
+      if (kind === "triangle") {
+        // Draw three crossing lines forming triangle ABC
+        const a = { x: startX, y: topY + 110 };
+        const b = { x: startX + 170, y: topY + 110 };
+        const c = { x: startX + 80, y: topY + 15 };
+
+        await animateLineSegment(a.x - 25, a.y, b.x + 25, b.y, "#1d4ed8", 3);
+        await animateLineSegment(b.x + 15, b.y + 15, c.x - 10, c.y - 20, "#047857", 3);
+        await animateLineSegment(c.x + 10, c.y - 20, a.x - 15, a.y + 15, "#dc2626", 3);
+
+        ctx.save();
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillStyle = "#111827";
+        ctx.fillText("A", a.x - 18, a.y + 6);
+        ctx.fillText("B", b.x + 8, b.y + 6);
+        ctx.fillText("C", c.x - 6, c.y - 24);
+        ctx.fillStyle = "#047857";
+        ctx.fillText("Triangle ABC (3 crossing lines)", startX + 200, topY + 65);
+        ctx.restore();
+        noteY = topY + 145;
+        return;
+      }
+
+      if (kind === "circuit") {
+        const w = 150, h = 85;
+        await animateLineSegment(startX, topY, startX + w, topY, "#1d4ed8", 3);
+        await animateLineSegment(startX + w, topY, startX + w, topY + h, "#1d4ed8", 3);
+        await animateLineSegment(startX + w, topY + h, startX, topY + h, "#1d4ed8", 3);
+        await animateLineSegment(startX, topY + h, startX, topY + 25, "#dc2626", 3);
+
+        ctx.save();
+        ctx.font = "bold 16px sans-serif";
+        ctx.fillStyle = "#dc2626";
+        ctx.fillText("Gap / Break -> Bulb Off", startX + w + 18, topY + 45);
+        ctx.restore();
+        noteY = topY + h + 30;
+        return;
+      }
+
+      await animateLineSegment(startX, topY, startX + 160, topY, "#1d4ed8", 3);
+      await animateLineSegment(startX + 160, topY, startX + 160, topY + 65, "#1d4ed8", 3);
+      await animateLineSegment(startX + 160, topY + 65, startX, topY + 65, "#1d4ed8", 3);
+      await animateLineSegment(startX, topY + 65, startX, topY, "#1d4ed8", 3);
+      noteY = topY + 95;
+    }
+
     async function playCurrentTest() {
       const cfg = getPromptConfig();
       clearBoard();
@@ -883,6 +954,7 @@
       await typeLine(cfg.boardLine1, "#1d4ed8");
       await typeLine(cfg.boardLine2, "#047857");
       await typeLine(cfg.boardLine3, "#dc2626");
+      await drawLessonDiagram(cfg.drawKind);
     }
 
     function giveCurrentHint() {
