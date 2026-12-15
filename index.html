@@ -324,14 +324,17 @@
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
+      min-height: 0;
     }
     .chat-header {
       padding: 9px 12px; border-bottom: 1px solid var(--border);
       font-size: 12px; font-weight: 700; display: flex; justify-content: space-between;
+      flex-shrink: 0;
     }
     .messages {
       flex: 1; padding: 9px; overflow-y: auto;
       display: flex; flex-direction: column; gap: 7px; font-size: 12px;
+      min-height: 0;
     }
     .msg {
       padding: 8px 10px; border-radius: 12px; max-width: 94%;
@@ -341,6 +344,7 @@
     .msg.user { background: #f3f4f6; color: #111827; align-self: flex-end; }
     .chat-input {
       border-top: 1px solid var(--border); padding: 7px; display: flex; gap: 5px;
+      flex-shrink: 0; background: var(--surface);
     }
     .chat-input input {
       flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 12px; min-width: 0;
@@ -361,7 +365,7 @@
       }
       .chat-panel {
         width: 100%;
-        height: 180px;
+        height: 185px;
         border-left: none;
         border-top: 1px solid var(--border);
       }
@@ -414,7 +418,7 @@
       <div class="lesson-box" id="lessonCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
           <div class="lesson-tag" id="lessonTag">MATHS • CH 7 • EXPLORER</div>
-          <span class="step-pill" id="lessonProgressPill">Step 0 / 5</span>
+          <span class="step-pill" id="lessonProgressPill">Step 0 / 4</span>
         </div>
         <div id="lessonBody"></div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
@@ -447,8 +451,8 @@
         <div class="msg ai">Tap "Start Slow Lesson". You can interrupt anytime by speaking (🎤) or typing a doubt—Juhu will answer politely and then continue right from where we paused!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
-        <button class="pill-btn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="Ask a doubt anytime or give short answer..." required />
+        <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
+        <input id="promptInput" type="text" placeholder="Speak with 🎤 or type a question/answer..." required />
         <button class="send-btn" type="submit">Send</button>
       </form>
     </section>
@@ -563,7 +567,7 @@
           {
             title: "Step 4: Your Short Question",
             speakText: "Now your turn. Three lines p, q, and r cross at three separate points X, Y, and Z not on one line. Do they form a triangle, and what are its vertices? Give a short answer by voice or typing.",
-            boardText: "4. Your Turn: X, Y, Z -> What shape & vertices?",
+            boardText: "4. Your Turn: X, Y, Z -> Shape & vertices?",
             color: "#dc2626"
           }
         ],
@@ -598,7 +602,7 @@
           {
             title: "Step 4: Your Short Question",
             speakText: "Your turn. If a wire in a torch circuit is loose, what happens to the bulb and why? Give a short answer.",
-            boardText: "4. Your Turn: Loose wire -> What happens to bulb?",
+            boardText: "4. Your Turn: Loose wire -> Bulb status?",
             color: "#dc2626"
           }
         ],
@@ -627,7 +631,7 @@
           {
             title: "Step 3: Your Short Question",
             speakText: "Your turn. Why do people visit a local market or haat? Give a brief answer.",
-            boardText: "3. Your Turn: Why do people visit a market?",
+            boardText: "3. Your Turn: Why visit a local market?",
             color: "#dc2626"
           }
         ],
@@ -717,7 +721,6 @@
       return TEST_PROMPTS[flowState.selectedSubject] || TEST_PROMPTS["Maths"];
     }
 
-    // Lesson queue & interruption state
     let lessonRunId = 0;
     let isLessonPlaying = false;
     let lessonStepIndex = 0;
@@ -899,6 +902,7 @@
     const canvas = document.getElementById("board");
     const ctx = canvas.getContext("2d");
     let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 85;
+    let activeRecognition = null;
 
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
@@ -951,7 +955,7 @@
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = flowState.selectedSubject === "Hindi" ? "hi-IN" : "en-IN";
-        u.rate = 0.88; // Slow, calm pace for young learners
+        u.rate = 0.88;
         u.onend = function () { resolve(); };
         u.onerror = function () { resolve(); };
         window.speechSynthesis.speak(u);
@@ -984,20 +988,49 @@
     }
 
     function startListening() {
-      // Immediately pause/interrupt ongoing explanation so student can ask by voice
       interruptLessonIfActive();
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        addMsg("Voice input is not supported in this browser—please type your question or short answer.", "ai");
+        document.getElementById("tutorState").textContent = "● No mic API";
+        addMsg("Voice recognition isn't supported in this browser—please type your question or short answer.", "ai");
         return;
       }
+      try {
+        if (activeRecognition) { activeRecognition.abort(); }
+      } catch (e) {}
+
       const rec = new SR();
+      activeRecognition = rec;
       rec.lang = flowState.selectedSubject === "Hindi" ? "hi-IN" : "en-IN";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      document.getElementById("tutorState").textContent = "● Listening...";
+
       rec.onresult = function (e) {
-        document.getElementById("promptInput").value = e.results[0][0].transcript;
-        sendMessage(new Event("submit"));
+        const spokenText = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript) || "";
+        document.getElementById("tutorState").textContent = "● Ready";
+        if (spokenText.trim()) {
+          document.getElementById("promptInput").value = spokenText.trim();
+          sendMessage(new Event("submit"));
+        }
       };
-      rec.start();
+      rec.onerror = function (ev) {
+        document.getElementById("tutorState").textContent = "● Mic issue";
+        const errCode = (ev && ev.error) || "unknown";
+        addMsg("Could not hear voice (" + errCode + "). Check site microphone permission or type your question/answer below.", "ai");
+      };
+      rec.onend = function () {
+        if (document.getElementById("tutorState").textContent === "● Listening...") {
+          document.getElementById("tutorState").textContent = "● Ready";
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (err) {
+        document.getElementById("tutorState").textContent = "● Mic blocked";
+        addMsg("Microphone could not start. Please allow microphone access in browser settings or type below.", "ai");
+      }
     }
 
     function pos(e) {
@@ -1038,14 +1071,14 @@
       ctx.font = "bold 19px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
       ctx.fillStyle = fillColor || "#1d4ed8";
       let x = 32;
-      const clipped = line.slice(0, 48);
+      const clipped = String(line || "").slice(0, 52);
       for (let i = 0; i < clipped.length; i++) {
         if (myRunId !== lessonRunId) { ctx.restore(); return; }
         ctx.fillText(clipped[i], x, noteY);
         x += ctx.measureText(clipped[i]).width;
-        await sleep(24);
+        await sleep(22);
       }
-      noteY += 28;
+      noteY += 30;
       ctx.restore();
     }
 
@@ -1063,21 +1096,21 @@
         ctx.moveTo(x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1);
         ctx.lineTo(x1 + (x2 - x1) * t2, y1 + (y2 - y1) * t2);
         ctx.stroke();
-        await sleep(18);
+        await sleep(16);
       }
       ctx.restore();
     }
 
     async function drawLessonDiagram(kind, myRunId) {
       const startX = 65;
-      const topY = noteY + 20;
+      const topY = noteY + 18;
 
       if (kind === "triangle") {
-        const a = { x: startX, y: topY + 105 };
-        const b = { x: startX + 165, y: topY + 105 };
-        const c = { x: startX + 80, y: topY + 12 };
+        const a = { x: startX, y: topY + 100 };
+        const b = { x: startX + 160, y: topY + 100 };
+        const c = { x: startX + 80, y: topY + 10 };
 
-        await animateLineSegment(a.x - 24, a.y, b.x + 24, b.y, "#1d4ed8", 3, myRunId);
+        await animateLineSegment(a.x - 22, a.y, b.x + 22, b.y, "#1d4ed8", 3, myRunId);
         await animateLineSegment(b.x + 14, b.y + 14, c.x - 10, c.y - 18, "#047857", 3, myRunId);
         await animateLineSegment(c.x + 10, c.y - 18, a.x - 14, a.y + 14, "#dc2626", 3, myRunId);
         if (myRunId !== lessonRunId) return;
@@ -1089,34 +1122,34 @@
         ctx.fillText("B", b.x + 8, b.y + 6);
         ctx.fillText("C", c.x - 6, c.y - 22);
         ctx.fillStyle = "#047857";
-        ctx.fillText("Triangle ABC (3 crossing lines)", startX + 195, topY + 60);
+        ctx.fillText("Triangle ABC (3 crossing lines)", startX + 190, topY + 55);
         ctx.restore();
-        noteY = topY + 135;
+        noteY = topY + 132;
         return;
       }
 
       if (kind === "circuit") {
-        const w = 145, h = 80;
+        const w = 145, h = 75;
         await animateLineSegment(startX, topY, startX + w, topY, "#1d4ed8", 3, myRunId);
         await animateLineSegment(startX + w, topY, startX + w, topY + h, "#1d4ed8", 3, myRunId);
         await animateLineSegment(startX + w, topY + h, startX, topY + h, "#1d4ed8", 3, myRunId);
-        await animateLineSegment(startX, topY + h, startX, topY + 24, "#dc2626", 3, myRunId);
+        await animateLineSegment(startX, topY + h, startX, topY + 22, "#dc2626", 3, myRunId);
         if (myRunId !== lessonRunId) return;
 
         ctx.save();
         ctx.font = "bold 15px sans-serif";
         ctx.fillStyle = "#dc2626";
-        ctx.fillText("Gap / Break -> Bulb Off", startX + w + 16, topY + 42);
+        ctx.fillText("Gap / Break -> Bulb Off", startX + w + 16, topY + 40);
         ctx.restore();
-        noteY = topY + h + 26;
+        noteY = topY + h + 28;
         return;
       }
 
-      await animateLineSegment(startX, topY, startX + 155, topY, "#1d4ed8", 3, myRunId);
-      await animateLineSegment(startX + 155, topY, startX + 155, topY + 60, "#1d4ed8", 3, myRunId);
-      await animateLineSegment(startX + 155, topY + 60, startX, topY + 60, "#1d4ed8", 3, myRunId);
-      await animateLineSegment(startX, topY + 60, startX, topY, "#1d4ed8", 3, myRunId);
-      noteY = topY + 88;
+      await animateLineSegment(startX, topY, startX + 150, topY, "#1d4ed8", 3, myRunId);
+      await animateLineSegment(startX + 150, topY, startX + 150, topY + 55, "#1d4ed8", 3, myRunId);
+      await animateLineSegment(startX + 150, topY + 55, startX, topY + 55, "#1d4ed8", 3, myRunId);
+      await animateLineSegment(startX, topY + 55, startX, topY, "#1d4ed8", 3, myRunId);
+      noteY = topY + 86;
     }
 
     async function runLessonFromCurrentStep() {
@@ -1237,7 +1270,6 @@
         return;
       }
 
-      // If the student interrupted mid-lesson with a question/doubt
       if (wasMidLesson || looksLikeStudentDoubt(text)) {
         const resumeTitle = (cfg.steps[lessonStepIndex] && cfg.steps[lessonStepIndex].title) || "our next step";
         const apiKey = getApiKey();
@@ -1282,7 +1314,6 @@
         return;
       }
 
-      // Otherwise treat as student's brief answer
       const solved = recordThinkingAndUnlockIfSolved(text);
       const apiKey = getApiKey();
       if (!apiKey) {
