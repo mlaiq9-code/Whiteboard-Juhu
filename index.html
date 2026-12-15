@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Chapter Sections Test</title>
+  <title>Whiteboard-Juhu — All Subjects Chapter Flow</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -13,6 +13,7 @@
       --accent: #2563eb;
       --text: #1f2937;
       --muted: #6b7280;
+      --ok: #047857;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -68,7 +69,7 @@
     .brand h1 { font-size: 13px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
     .brand span {
       font-size: 10px; color: var(--muted); display: block;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 125px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px;
     }
 
     .header-actions {
@@ -94,6 +95,11 @@
       color: #fff;
       border-color: var(--primary);
     }
+    .pill-btn.locked {
+      opacity: 0.55;
+      background: #f3f4f6;
+      color: #6b7280;
+    }
 
     .status-badge {
       background: #fef3c7;
@@ -107,7 +113,7 @@
     }
     .status-badge.connected {
       background: #ecfdf5;
-      color: #047857;
+      color: var(--ok);
       border-color: #a7f3d0;
     }
 
@@ -144,33 +150,6 @@
       align-items: center;
     }
     .dropdown-item:hover { background: #eff6ff; color: var(--accent); }
-
-    .section-strip {
-      background: #eef3f9;
-      border-bottom: 1px solid var(--border);
-      padding: 5px 8px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      overflow-x: auto;
-      flex-shrink: 0;
-    }
-    .sec-chip {
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #1f2937;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .sec-chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
 
     .page-view {
       position: fixed;
@@ -209,6 +188,44 @@
       padding: 14px;
       margin-bottom: 12px;
     }
+    .subj-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .chapter-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      background: #fafbfd;
+    }
+    .chapter-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .sections-under-chapter {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      gap: 8px;
+    }
 
     .workspace {
       flex: 1;
@@ -220,7 +237,7 @@
     }
 
     .tutor-panel {
-      width: 245px;
+      width: 255px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 10px;
@@ -246,7 +263,6 @@
       font-weight: 700;
       color: var(--primary);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
     }
 
     .board-area {
@@ -293,7 +309,7 @@
     }
 
     .chat-panel {
-      width: 305px;
+      width: 315px;
       background: var(--surface);
       border-left: 1px solid var(--border);
       display: flex;
@@ -366,7 +382,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Class 7 Maths • Ch 7</span>
+        <span id="subBanner">Maths • Ch 7 • Explorer</span>
       </div>
     </div>
 
@@ -380,36 +396,25 @@
 
   <div class="dropdown-menu" id="mainDropdown">
     <button class="dropdown-item" type="button" onclick="navigateTo('home')"><span>🏠 Whiteboard Home</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="navigateTo('sections-info')"><span>📚 Chapter Sections (5 Parts)</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="selectSection('Explorer')"><span>1. Explorer (Test Q1 Ready)</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="selectSection('Builder')"><span>2. Builder (Next Phase)</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="selectSection('Challenger')"><span>3. Challenger (Next Phase)</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="selectSection('Practice')"><span>4. Practice (Next Phase)</span><span>→</span></button>
-    <button class="dropdown-item" type="button" onclick="selectSection('Mastery')"><span>5. Mastery 100M (Next Phase)</span><span>→</span></button>
-  </div>
-
-  <div class="section-strip" id="sectionStrip">
-    <button class="sec-chip active" id="chip-Explorer" type="button" onclick="selectSection('Explorer')">1. Explorer</button>
-    <button class="sec-chip" id="chip-Builder" type="button" onclick="selectSection('Builder')">2. Builder</button>
-    <button class="sec-chip" id="chip-Challenger" type="button" onclick="selectSection('Challenger')">3. Challenger</button>
-    <button class="sec-chip" id="chip-Practice" type="button" onclick="selectSection('Practice')">4. Practice</button>
-    <button class="sec-chip" id="chip-Mastery" type="button" onclick="selectSection('Mastery')">5. Mastery (100M)</button>
+    <button class="dropdown-item" type="button" onclick="navigateTo('chapters')"><span>📖 Subjects & Chapter Sections</span><span>→</span></button>
+    <button class="dropdown-item" type="button" onclick="navigateTo('thinking-log')"><span>🧠 Child Thinking Log</span><span>→</span></button>
   </div>
 
   <main class="workspace" id="homeView">
     <aside class="tutor-panel">
       <div class="lesson-box" id="lessonCard">
-        <div class="lesson-tag" id="lessonTag">EXPLORER • QUESTION 1 OF 1</div>
+        <div class="lesson-tag" id="lessonTag">MATHS • CH 7 • EXPLORER • Q1</div>
         <div id="lessonBody">
-          <strong>How to Solve:</strong> Check if three crossing lines meet at 3 separate corners not all on one straight line.
+          <strong>How to Solve:</strong> Check if 3 lines meet at 3 separate corners not all on one straight line.
           <br /><br />
-          <strong>Example:</strong> Lines meet at A, B, C (non-collinear) → forms triangle ABC.
+          <strong>Example:</strong> Lines meet at A, B, C (non-collinear) → Triangle ABC.
           <br /><br />
-          <strong>Your Question:</strong> Lines p, q, r cross at 3 distinct non-collinear points X, Y, Z. Do they form a triangle, and what are its 3 vertices?
+          <strong>Brief Answer Needed:</strong> Lines p, q, r cross at 3 non-collinear points X, Y, Z. Do they form a triangle, and what are its vertices? (Short answer via voice 🎤 or text.)
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
-          <button class="pill-btn primary" type="button" onclick="playExplorerTest()">▶ Teach & Write</button>
-          <button class="pill-btn" type="button" onclick="giveExplorerHint()">💡 Hint Only</button>
+          <button class="pill-btn primary" type="button" onclick="playCurrentTest()">▶ Teach & Write</button>
+          <button class="pill-btn" type="button" onclick="giveCurrentHint()">💡 Hint Only</button>
+          <button class="pill-btn" type="button" onclick="navigateTo('chapters')">Chapters</button>
         </div>
       </div>
     </aside>
@@ -428,37 +433,45 @@
 
     <section class="chat-panel">
       <div class="chat-header">
-        <span>Juhu Tutor</span>
+        <span>Brief Answer & Thinking</span>
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Tap "Teach & Write" to hear Juhu explain Question 1 and write/draw on the board, then type your answer or tap "Hint Only".</div>
+        <div class="msg ai">Tap "Teach & Write" to hear Juhu explain Q1, then give a short answer using 🎤 voice or text so Juhu sees your thinking!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="Type your answer or ask for a hint..." required />
+        <input id="promptInput" type="text" placeholder="Short answer or 'help'..." required />
         <button class="send-btn" type="submit">Send</button>
       </form>
     </section>
   </main>
 
-  <section class="page-view" id="view-sections-info">
+  <!-- SUBJECTS & CHAPTERS WITH 5 SECTIONS UNDER EACH CHAPTER -->
+  <section class="page-view" id="view-chapters">
     <div class="page-topbar">
       <div class="page-nav-left">
         <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
         <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">Chapter Sections Blueprint (Test Mode)</span>
+        <span class="page-title" id="subjChaptersTitle">Maths — Tap a Chapter to Open Sections</span>
       </div>
     </div>
     <div class="card">
-      <p style="font-size:13px;line-height:1.55;">
-        1. <strong>Explorer:</strong> 10 questions per chapter; explains how to solve first, shows an example, gives a practice question, and gives method reminders (without solving) when asked for help.<br />
-        2. <strong>Builder:</strong> Extra questions on the same Explorer topics with changed numbers or names.<br />
-        3. <strong>Challenger:</strong> Slightly harder questions on the same topic with a method reminder before solving.<br />
-        4. <strong>Practice:</strong> 10 questions per topic using book questions plus generated ones if fewer than 10 exist.<br />
-        5. <strong>Mastery (100 Marks):</strong> 30 chapter questions (5 MCQs × 2m = 10, 10 small × 3m = 30, 15 challenging × 4m = 60).
-      </p>
+      <div class="subj-bar" id="subjectSelectorBar"></div>
+      <div id="chaptersContainer"></div>
     </div>
+  </section>
+
+  <!-- THINKING LOG VIEW -->
+  <section class="page-view" id="view-thinking-log">
+    <div class="page-topbar">
+      <div class="page-nav-left">
+        <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
+        <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
+        <span class="page-title">Child Thinking Process & Future Teaching Notes</span>
+      </div>
+    </div>
+    <div class="card" id="thinkingLogContainer"></div>
   </section>
 
   <div class="modal-backdrop" id="settingsModal">
@@ -482,18 +495,131 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
+    const PROGRESS_KEY = "whiteboard_juhu_all_subj_flow_v1";
     const MODEL_NAME = "gemini-3.5-flash-lite";
 
-    const EXPLORER_Q1 = {
-      howToSolve: "When three straight lines cross one another, check if they meet at three separate points that do not all lie on one straight line. Three distinct non-collinear crossing points close into a triangle.",
-      example: "Example: If lines cross at three distinct non-collinear points A, B, and C, they close into triangle ABC with vertices A, B, and C.",
-      question: "Your Question: Three lines p, q, and r cross at three distinct points X, Y, and Z not on one line. Do they form a triangle, and what are its 3 vertices?",
-      hint: "Remember our earlier example where three lines crossed at A, B, and C to close a shape? Look at the three crossing points X, Y, and Z here—check if they are three separate corners not on one straight line, then name the shape and its three vertices."
+    const SUBJECT_CHAPTERS = {
+      "Maths": [
+        "Chapter 7: A Tale of Three Intersecting Lines",
+        "Chapter 1: Large Numbers Around Us",
+        "Chapter 2: Arithmetic Expressions"
+      ],
+      "Science": [
+        "Chapter 1: The Ever-Evolving World of Science",
+        "Chapter 2: Exploring Substances",
+        "Chapter 3: Electricity & Circuits"
+      ],
+      "Social": [
+        "Chapter 1: Geographical Diversity of India",
+        "Chapter 2: Understanding Markets",
+        "Chapter 3: Democracy & Representation"
+      ],
+      "English": [
+        "Unit 1: Learning Together",
+        "Unit 2: Wit & Wisdom",
+        "Unit 3: Journeys & Discovery"
+      ],
+      "Hindi": [
+        "पाठ 1: मातृभूमि",
+        "पाठ 2: चिड़िया की बच्ची",
+        "पाठ 3: हिमालय की बेटियाँ"
+      ]
     };
 
-    let currentSection = "Explorer";
-    let navHistory = ["home"];
+    const SECTIONS = ["Explorer", "Builder", "Challenger", "Practice", "Mastery"];
 
+    const TEST_PROMPTS = {
+      "Maths": {
+        howToSolve: "Check if 3 straight lines cross at 3 separate corners not all on one line. Three non-collinear crossings close into a triangle.",
+        example: "Example: Lines meeting at non-collinear points A, B, C form triangle ABC.",
+        question: "Brief Answer Needed: Lines p, q, r cross at 3 non-collinear points X, Y, Z. Do they form a triangle, and what are its vertices?",
+        hint: "Recall our A, B, C example—three separate corners not on one line close a triangle. Look at X, Y, Z and give a brief answer on the shape and vertices.",
+        boardLine1: "3 non-collinear crossings -> Triangle",
+        boardLine2: "Example: A, B, C -> Triangle ABC",
+        boardLine3: "Brief answer: X, Y, Z -> Triangle XYZ",
+        checkKeywords: ["triangle", "x", "y", "z"]
+      },
+      "Science": {
+        howToSolve: "Compare what happens when a path is complete (closed) versus broken (open).",
+        example: "Example: A closed loop with a working cell and bulb lets current flow so the bulb glows.",
+        question: "Brief Answer Needed: If a wire in a simple torch circuit is loose or disconnected, what happens to the bulb and why in one short line?",
+        hint: "Think of our closed-loop example—when the path has a break, can current complete the loop? Give a short answer.",
+        boardLine1: "Closed loop -> Current flows",
+        boardLine2: "Open/broken wire -> Path stops",
+        boardLine3: "Brief answer: Bulb stays off (open path)",
+        checkKeywords: ["off", "not glow", "open", "break", "broken", "path", "current"]
+      },
+      "Social": {
+        howToSolve: "Connect how buyers and sellers meet a need or exchange goods/services.",
+        example: "Example: A weekly local market lets farmers sell fresh produce directly to nearby families.",
+        question: "Brief Answer Needed: Why do people visit a local market or haat? Give a short answer in your own words.",
+        hint: "Think about our local market example—what do buyers and sellers do there? Share a brief thought.",
+        boardLine1: "Market = buyers + sellers meet",
+        boardLine2: "Example: Local haat / weekly market",
+        boardLine3: "Brief answer: Buy/sell daily needs",
+        checkKeywords: ["buy", "sell", "goods", "need", "exchange", "market", "shop"]
+      },
+      "English": {
+        howToSolve: "Spot the action or feeling clue in the sentence and state it briefly.",
+        example: "Example: 'Riya smiled and waved before boarding the train' shows a cheerful, warm mood.",
+        question: "Brief Answer Needed: In 'Arjun packed his bag early and checked his map twice', what does that tell you about Arjun in a few words?",
+        hint: "Look at the clues 'early' and 'checked twice'—how is Arjun acting? Give a short answer.",
+        boardLine1: "Read action clues in the sentence",
+        boardLine2: "Example: Smiled & waved -> cheerful",
+        boardLine3: "Brief answer: Prepared / careful",
+        checkKeywords: ["prepared", "careful", "ready", "organized", "excited", "plan"]
+      },
+      "Hindi": {
+        howToSolve: "प्रकृति या पाठ के भाव को छोटे और सरल शब्दों में पहचानें।",
+        example: "उदाहरण: सुबह की पहली धूप नई ऊर्जा और ताज़गी का संदेश देती है।",
+        question: "Brief Answer Needed: 'पेड़ हमें छाया और ताज़ी हवा देते हैं' — इससे हमें क्या सीख मिलती है? (छोटा उत्तर दें)",
+        hint: "उदाहरण की तरह सोचें कि पेड़ हमारी कैसे मदद करते हैं और हमें उनका ध्यान क्यों रखना चाहिए। संक्षेप में लिखें या बोलें।",
+        boardLine1: "प्रकृति का भाव सरल शब्दों में समझें",
+        boardLine2: "उदाहरण: धूप -> नई ऊर्जा व ताज़गी",
+        boardLine3: "Brief answer: पेड़ों की रक्षा / लाभ",
+        checkKeywords: ["छाया", "हवा", "रक्षा", "बचाना", "tree", "shade", "air", "care", "protect"]
+      }
+    };
+
+    let flowState = {
+      selectedSubject: "Maths",
+      selectedChapter: SUBJECT_CHAPTERS["Maths"][0],
+      expandedChapter: SUBJECT_CHAPTERS["Maths"][0],
+      activeSection: "Explorer",
+      explorerSolved: {},
+      thinkingLog: []
+    };
+
+    function loadFlowState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+        if (s) flowState = Object.assign({}, flowState, s);
+      } catch (e) {}
+    }
+    function saveFlowState() {
+      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(flowState)); } catch (e) {}
+    }
+    loadFlowState();
+
+    function getPromptConfig() {
+      return TEST_PROMPTS[flowState.selectedSubject] || TEST_PROMPTS["Maths"];
+    }
+
+    function syncLessonCard() {
+      const cfg = getPromptConfig();
+      const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
+      document.getElementById("subBanner").textContent =
+        flowState.selectedSubject + " • " + chShort + " • " + flowState.activeSection;
+      document.getElementById("lessonTag").textContent =
+        flowState.selectedSubject.toUpperCase() + " • " + chShort + " • " + flowState.activeSection.toUpperCase() + " • Q1";
+      document.getElementById("lessonBody").innerHTML =
+        "<strong>How to Solve:</strong> " + cfg.howToSolve + "<br /><br />" +
+        "<strong>" + cfg.example + "</strong><br /><br />" +
+        "<strong>" + cfg.question + "</strong>";
+    }
+    syncLessonCard();
+
+    let navHistory = ["home"];
     function navigateTo(view) {
       document.getElementById("mainDropdown").classList.remove("open");
       document.querySelectorAll(".page-view").forEach(function (el) { el.classList.remove("active"); });
@@ -502,6 +628,8 @@
         if (target) target.classList.add("active");
       }
       if (navHistory[navHistory.length - 1] !== view) navHistory.push(view);
+      if (view === "chapters") renderSubjectAndChapters();
+      if (view === "thinking-log") renderThinkingLog();
       if (view === "home") setTimeout(syncCanvasSize, 40);
     }
 
@@ -532,27 +660,103 @@
       }
     });
 
-    function selectSection(sec) {
-      currentSection = sec;
-      document.getElementById("mainDropdown").classList.remove("open");
-      navigateTo("home");
-      document.querySelectorAll(".sec-chip").forEach(function (c) { c.classList.remove("active"); });
-      const chip = document.getElementById("chip-" + sec);
-      if (chip) chip.classList.add("active");
-      document.getElementById("subBanner").textContent = "Class 7 Maths • " + sec;
+    function selectSubjectInChapters(subj) {
+      flowState.selectedSubject = subj;
+      const list = SUBJECT_CHAPTERS[subj] || [];
+      flowState.selectedChapter = list[0] || "";
+      flowState.expandedChapter = list[0] || "";
+      saveFlowState();
+      renderSubjectAndChapters();
+    }
 
-      const tag = document.getElementById("lessonTag");
-      const body = document.getElementById("lessonBody");
-      if (sec === "Explorer") {
-        tag.textContent = "EXPLORER • QUESTION 1 OF 1 (TEST)";
-        body.innerHTML =
-          "<strong>How to Solve:</strong> " + EXPLORER_Q1.howToSolve + "<br /><br />" +
-          "<strong>" + EXPLORER_Q1.example + "</strong><br /><br />" +
-          "<strong>" + EXPLORER_Q1.question + "</strong>";
-      } else {
-        tag.textContent = sec.toUpperCase() + " • NEXT PHASE";
-        body.innerHTML = "This section (" + sec + ") is ready in the structure and will be filled after we finish testing Explorer Question 1.";
+    function toggleChapterExpand(ch) {
+      flowState.expandedChapter = (flowState.expandedChapter === ch) ? "" : ch;
+      flowState.selectedChapter = ch;
+      saveFlowState();
+      renderSubjectAndChapters();
+    }
+
+    function openSectionUnderChapter(ch, sec) {
+      const key = flowState.selectedSubject + "::" + ch;
+      const unlocked = (sec === "Explorer") || !!flowState.explorerSolved[key];
+      if (!unlocked) {
+        alert("Solve Explorer for this chapter first to unlock " + sec + ".");
+        return;
       }
+      flowState.selectedChapter = ch;
+      flowState.activeSection = sec;
+      saveFlowState();
+      syncLessonCard();
+      navigateTo("home");
+    }
+
+    function renderSubjectAndChapters() {
+      const subj = flowState.selectedSubject;
+      document.getElementById("subjChaptersTitle").textContent = subj + " — Tap a Chapter to Open Sections";
+
+      const subjects = Object.keys(SUBJECT_CHAPTERS);
+      document.getElementById("subjectSelectorBar").innerHTML = subjects.map(function (s) {
+        const active = s === subj;
+        return '<button class="pill-btn ' + (active ? "primary" : "") + '" type="button" onclick="selectSubjectInChapters(\'' + s + '\')">' + s + '</button>';
+      }).join("");
+
+      const chapters = SUBJECT_CHAPTERS[subj] || [];
+      document.getElementById("chaptersContainer").innerHTML = chapters.map(function (ch, cIdx) {
+        const isOpen = flowState.expandedChapter === ch;
+        const expDone = !!flowState.explorerSolved[subj + "::" + ch];
+        const secHtml = isOpen ? (
+          '<div class="sections-under-chapter">' +
+          SECTIONS.map(function (sec) {
+            const unlocked = (sec === "Explorer") || expDone;
+            const label = sec === "Mastery" ? "Mastery (30 Qs • 100 Marks)" : sec;
+            return '<div class="section-row">' +
+              '<div>' +
+              '<strong style="font-size:12px;">' + (unlocked ? "🔓 " : "🔒 ") + label + '</strong>' +
+              '<div style="font-size:10px;color:#6b7280;">' + (unlocked ? "Ready" : "Solve Explorer first") + '</div>' +
+              '</div>' +
+              '<button class="pill-btn ' + (unlocked ? "primary" : "locked") + '" type="button" onclick="openSectionUnderChapterByIndex(' + cIdx + ', \'' + sec + '\')">' +
+              (unlocked ? "Open" : "Locked") +
+              '</button>' +
+              '</div>';
+          }).join("") +
+          '</div>'
+        ) : "";
+
+        return '<div class="chapter-item">' +
+          '<div class="chapter-header-row" onclick="toggleChapterExpandByIndex(' + cIdx + ')">' +
+          '<div>' +
+          '<div style="font-size:13px;font-weight:700;color:#1e3a5f;">' + ch + '</div>' +
+          '<div style="font-size:11px;color:#6b7280;">' + (expDone ? "Explorer Solved • All Sections Unlocked" : "Tap to view 5 sections (Explorer first)") + '</div>' +
+          '</div>' +
+          '<span style="font-size:12px;font-weight:700;">' + (isOpen ? "▾" : "▸") + '</span>' +
+          '</div>' +
+          secHtml +
+          '</div>';
+      }).join("");
+    }
+
+    function toggleChapterExpandByIndex(cIdx) {
+      const ch = (SUBJECT_CHAPTERS[flowState.selectedSubject] || [])[cIdx];
+      if (ch) toggleChapterExpand(ch);
+    }
+    function openSectionUnderChapterByIndex(cIdx, sec) {
+      const ch = (SUBJECT_CHAPTERS[flowState.selectedSubject] || [])[cIdx];
+      if (ch) openSectionUnderChapter(ch, sec);
+    }
+
+    function renderThinkingLog() {
+      const box = document.getElementById("thinkingLogContainer");
+      if (!flowState.thinkingLog.length) {
+        box.innerHTML = "<p style='font-size:12px;color:#6b7280;'>No brief answers recorded yet. Give a short answer via voice or text on Explorer Q1.</p>";
+        return;
+      }
+      box.innerHTML = flowState.thinkingLog.map(function (item) {
+        return '<div style="padding:8px 0;border-bottom:1px solid #eef2f6;font-size:12px;">' +
+          '<strong>' + item.subject + ' • ' + item.chapter + ' (' + item.section + ')</strong><br />' +
+          '<span>Child brief answer: "' + item.answer + '"</span><br />' +
+          '<span style="color:#047857;">Future teaching insight: ' + item.insight + '</span>' +
+          '</div>';
+      }).join("");
     }
 
     const canvas = document.getElementById("board");
@@ -602,13 +806,19 @@
     function speak(t) {
       if (!voiceOn || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+      const u = new SpeechSynthesisUtterance(t);
+      if (flowState.selectedSubject === "Hindi") u.lang = "hi-IN";
+      else u.lang = "en-IN";
+      window.speechSynthesis.speak(u);
     }
     function startListening() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return;
+      if (!SR) {
+        addMsg("Voice input is not supported in this browser—please type a short answer.", "ai");
+        return;
+      }
       const rec = new SR();
-      rec.lang = "en-US";
+      rec.lang = flowState.selectedSubject === "Hindi" ? "hi-IN" : "en-IN";
       rec.onresult = function (e) {
         document.getElementById("promptInput").value = e.results[0][0].transcript;
         sendMessage(new Event("submit"));
@@ -651,53 +861,59 @@
     async function typeLine(line, fillColor) {
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.font = "bold 22px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
+      ctx.font = "bold 20px 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif";
       ctx.fillStyle = fillColor || "#1d4ed8";
-      let x = 36;
+      let x = 34;
       const clipped = line.slice(0, 46);
       for (let i = 0; i < clipped.length; i++) {
         ctx.fillText(clipped[i], x, noteY);
         x += ctx.measureText(clipped[i]).width;
-        await sleep(24);
+        await sleep(22);
       }
-      noteY += 32;
+      noteY += 30;
       ctx.restore();
     }
 
-    async function drawSampleTriangle() {
-      const bx = 60, by = noteY + 85;
-      ctx.save();
-      ctx.strokeStyle = "#047857";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(bx, by);
-      ctx.lineTo(bx + 130, by);
-      ctx.lineTo(bx + 60, by - 75);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.font = "bold 18px sans-serif";
-      ctx.fillStyle = "#047857";
-      ctx.fillText("A", bx - 16, by + 5);
-      ctx.fillText("B", bx + 136, by + 5);
-      ctx.fillText("C", bx + 54, by - 82);
-      ctx.restore();
-      noteY = by + 35;
-    }
-
-    async function playExplorerTest() {
+    async function playCurrentTest() {
+      const cfg = getPromptConfig();
       clearBoard();
-      const spoken = EXPLORER_Q1.howToSolve + " " + EXPLORER_Q1.example + " Now try this: " + EXPLORER_Q1.question;
-      addMsg(EXPLORER_Q1.howToSolve + "\n\n" + EXPLORER_Q1.example + "\n\n" + EXPLORER_Q1.question, "ai");
+      const spoken = cfg.howToSolve + " " + cfg.example + " " + cfg.question;
+      addMsg(cfg.howToSolve + "\n\n" + cfg.example + "\n\n" + cfg.question, "ai");
       speak(spoken);
-      await typeLine("1. Check 3 non-collinear crossing points", "#1d4ed8");
-      await typeLine("Example: A, B, C -> Triangle ABC", "#047857");
-      await drawSampleTriangle();
-      await typeLine("Try: Lines p, q, r cross at X, Y, Z!", "#dc2626");
+      await typeLine(cfg.boardLine1, "#1d4ed8");
+      await typeLine(cfg.boardLine2, "#047857");
+      await typeLine(cfg.boardLine3, "#dc2626");
     }
 
-    function giveExplorerHint() {
-      addMsg(EXPLORER_Q1.hint, "ai");
-      speak(EXPLORER_Q1.hint);
+    function giveCurrentHint() {
+      const cfg = getPromptConfig();
+      addMsg(cfg.hint, "ai");
+      speak(cfg.hint);
+    }
+
+    function recordThinkingAndUnlockIfSolved(answerText) {
+      const cfg = getPromptConfig();
+      const clean = answerText.toLowerCase();
+      const matched = cfg.checkKeywords.some(function (kw) { return clean.includes(kw.toLowerCase()); });
+      const solved = matched && answerText.trim().length >= 2;
+
+      const insight = solved
+        ? "Gives concise, relevant reasoning—can progress with light prompts in future chapters."
+        : "Brief response needs a clear link to the core idea—use short step reminders in future chapters.";
+
+      flowState.thinkingLog.unshift({
+        subject: flowState.selectedSubject,
+        chapter: flowState.selectedChapter,
+        section: flowState.activeSection,
+        answer: answerText,
+        insight: insight
+      });
+
+      if (flowState.activeSection === "Explorer" && solved) {
+        flowState.explorerSolved[flowState.selectedSubject + "::" + flowState.selectedChapter] = true;
+      }
+      saveFlowState();
+      return solved;
     }
 
     async function sendMessage(e) {
@@ -710,24 +926,29 @@
 
       const lower = text.toLowerCase();
       if (lower.includes("help") || lower.includes("hint") || lower.includes("how to solve") || lower.includes("stuck")) {
-        giveExplorerHint();
+        giveCurrentHint();
         return;
       }
 
+      const solved = recordThinkingAndUnlockIfSolved(text);
       const apiKey = getApiKey();
       if (!apiKey) {
-        addMsg("No API key saved yet—tap Key at top right for AI grading, or tap Hint Only for a method reminder.", "ai");
+        const msg = solved
+          ? "Great brief thinking! Explorer is now unlocked for next sections in " + flowState.selectedSubject + "."
+          : "Thanks for sharing your brief thinking! Try giving a short answer connected to the key idea (or tap Hint Only).";
+        addMsg(msg, "ai");
+        speak(msg);
         return;
       }
 
-      document.getElementById("tutorState").textContent = "● Checking...";
+      document.getElementById("tutorState").textContent = "● Analyzing...";
       try {
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME + ":generateContent", {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
             systemInstruction: {
-              parts: [{ text: "You are Juhu tutoring Class 7 Maths Chapter 7 Explorer Q1 (lines p, q, r crossing at non-collinear X, Y, Z form triangle XYZ with vertices X, Y, Z). If the student asks for help, remind them of the previous example method without giving the final answer directly. If they answer, give brief encouraging feedback." }]
+              parts: [{ text: "You are Juhu tutoring " + flowState.selectedSubject + " (" + flowState.selectedChapter + ") in " + flowState.activeSection + ". The student gave a brief answer showing their thinking process. Praise their effort warmly in 2 short sentences, never give the final answer if they need help, and note how to guide them in future chapters." }]
             },
             contents: [{ role: "user", parts: [{ text: text }] }]
           })
