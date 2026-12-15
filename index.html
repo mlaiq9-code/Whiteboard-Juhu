@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Slow Intro & Interrupt-Safe Tutor</title>
+  <title>Whiteboard-Juhu — Grade 4 & Grade 7 Tutor</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -77,6 +77,43 @@
       align-items: center;
       gap: 4px;
       flex-shrink: 0;
+    }
+
+    .grade-strip {
+      background: #eef3f9;
+      border-bottom: 1px solid var(--border);
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    .grade-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .grade-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .grade-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grade-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     .pill-btn {
@@ -358,14 +395,14 @@
       .workspace { flex-direction: column; }
       .tutor-panel {
         width: 100%;
-        max-height: 155px;
+        max-height: 150px;
         border-right: none;
         border-bottom: 1px solid var(--border);
         padding: 6px 8px;
       }
       .chat-panel {
         width: 100%;
-        height: 185px;
+        height: 180px;
         border-left: none;
         border-top: 1px solid var(--border);
       }
@@ -395,7 +432,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Maths • Ch 7 • Explorer</span>
+        <span id="subBanner">Grade 7 • Maths • Ch 7 • Explorer</span>
       </div>
     </div>
 
@@ -407,6 +444,15 @@
     </div>
   </header>
 
+  <div class="grade-strip" id="gradeStrip">
+    <div class="grade-group">
+      <span class="grade-label">Grade:</span>
+      <button class="grade-btn" id="gradeBtn-4" type="button" onclick="selectGrade('4')">Grade 4</button>
+      <button class="grade-btn active" id="gradeBtn-7" type="button" onclick="selectGrade('7')">Grade 7</button>
+    </div>
+    <span style="font-size:10px;color:#4b5563;font-weight:600;" id="gradeChapterHint">Ch 7: Intersecting Lines</span>
+  </div>
+
   <div class="dropdown-menu" id="mainDropdown">
     <button class="dropdown-item" type="button" onclick="navigateTo('home')"><span>🏠 Whiteboard Home</span><span>→</span></button>
     <button class="dropdown-item" type="button" onclick="navigateTo('chapters')"><span>📖 Subjects & Chapter Sections</span><span>→</span></button>
@@ -417,7 +463,7 @@
     <aside class="tutor-panel">
       <div class="lesson-box" id="lessonCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
-          <div class="lesson-tag" id="lessonTag">MATHS • CH 7 • EXPLORER</div>
+          <div class="lesson-tag" id="lessonTag">GRADE 7 • MATHS • CH 7 • EXPLORER</div>
           <span class="step-pill" id="lessonProgressPill">Step 0 / 4</span>
         </div>
         <div id="lessonBody"></div>
@@ -448,7 +494,7 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Tap "Start Slow Lesson". You can interrupt anytime by speaking (🎤) or typing a doubt—Juhu will answer politely and then continue right from where we paused!</div>
+        <div class="msg ai">Switch Grade 4 or Grade 7 above, tap "Start Slow Lesson", and interrupt anytime with 🎤 voice or chat!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
@@ -463,7 +509,7 @@
       <div class="page-nav-left">
         <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
         <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title" id="subjChaptersTitle">Maths — Tap a Chapter to Open Sections</span>
+        <span class="page-title" id="subjChaptersTitle">Grade 7 • Maths — Chapters & Sections</span>
       </div>
     </div>
     <div class="card">
@@ -504,203 +550,167 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_all_subj_flow_v2";
+    const PROGRESS_KEY = "whiteboard_juhu_grade4_grade7_v1";
     const MODEL_NAME = "gemini-3.5-flash-lite";
 
-    const SUBJECT_CHAPTERS = {
-      "Maths": [
-        "Chapter 7: A Tale of Three Intersecting Lines",
-        "Chapter 1: Large Numbers Around Us",
-        "Chapter 2: Arithmetic Expressions"
-      ],
-      "Science": [
-        "Chapter 1: The Ever-Evolving World of Science",
-        "Chapter 2: Exploring Substances",
-        "Chapter 3: Electricity & Circuits"
-      ],
-      "Social": [
-        "Chapter 1: Geographical Diversity of India",
-        "Chapter 2: Understanding Markets",
-        "Chapter 3: Democracy & Representation"
-      ],
-      "English": [
-        "Unit 1: Learning Together",
-        "Unit 2: Wit & Wisdom",
-        "Unit 3: Journeys & Discovery"
-      ],
-      "Hindi": [
-        "पाठ 1: मातृभूमि",
-        "पाठ 2: चिड़िया की बच्ची",
-        "पाठ 3: हिमालय की बेटियाँ"
-      ]
+    const GRADE_SUBJECT_CHAPTERS = {
+      "4": {
+        "Maths": [
+          "Chapter 1: Shapes Around Us",
+          "Chapter 2: Fun with Numbers",
+          "Chapter 3: Patterns"
+        ],
+        "Science": ["Chapter 1: Living & Non-Living", "Chapter 2: Plants Around Us"],
+        "Social": ["Chapter 1: My Family & Neighbourhood", "Chapter 2: Maps & Directions"],
+        "English": ["Unit 1: Little Explorers", "Unit 2: Kindness & Courage"],
+        "Hindi": ["पाठ 1: हमारी दुनिया", "पाठ 2: समझदारी की बात"]
+      },
+      "7": {
+        "Maths": [
+          "Chapter 7: A Tale of Three Intersecting Lines",
+          "Chapter 1: Large Numbers Around Us",
+          "Chapter 2: Arithmetic Expressions"
+        ],
+        "Science": [
+          "Chapter 1: The Ever-Evolving World of Science",
+          "Chapter 2: Exploring Substances",
+          "Chapter 3: Electricity & Circuits"
+        ],
+        "Social": [
+          "Chapter 1: Geographical Diversity of India",
+          "Chapter 2: Understanding Markets",
+          "Chapter 3: Democracy & Representation"
+        ],
+        "English": [
+          "Unit 1: Learning Together",
+          "Unit 2: Wit & Wisdom",
+          "Unit 3: Journeys & Discovery"
+        ],
+        "Hindi": [
+          "पाठ 1: मातृभूमि",
+          "पाठ 2: चिड़िया की बच्ची",
+          "पाठ 3: हिमालय की बेटियाँ"
+        ]
+      }
     };
 
     const SECTIONS = ["Explorer", "Builder", "Challenger", "Practice", "Mastery"];
 
-    const TEST_PROMPTS = {
-      "Maths": {
-        wordsMeaning: "Words Meaning: 'Intersecting lines' are straight lines that cross each other. 'Vertices' are the sharp corner points where two sides meet.",
-        symbolAndUse: "Symbol & How to Use: We write a triangle with the small triangle symbol △ followed by its 3 corner letters, like △ABC, when 3 crossing lines meet at 3 separate corners not on one straight line.",
-        example: "Solved Example: Lines cross at three separate corners A, B, and C (not in one straight line), enclosing △ABC.",
-        question: "Your Turn (Short Answer): Lines p, q, and r cross at three distinct points X, Y, and Z not on one straight line. Do they form a triangle, and what are its vertices?",
-        hint: "Remember our word breakdown: three separate corner points not on one straight line close into a triangle. Look at corners X, Y, and Z and give a brief answer.",
-        steps: [
-          {
-            title: "Step 1: Key Words",
-            speakText: "First, let us understand the words slowly. Intersecting lines are straight lines that cross each other. Vertices are the corner points where lines meet.",
-            boardText: "1. Words: Intersecting = crossing | Vertex = corner",
-            color: "#1d4ed8"
-          },
-          {
-            title: "Step 2: Symbol & How to Use",
-            speakText: "Next, look at the symbol. We name a triangle using its three corner letters, like triangle A B C, whenever three lines cross at three separate corners not on one straight line.",
-            boardText: "2. Symbol: Triangle ABC (3 non-collinear corners)",
-            color: "#1d4ed8"
-          },
-          {
-            title: "Step 3: Solved Example & Drawing",
-            speakText: "Let us see an example on the board. Three lines cross at corners A, B, and C, closing into triangle A B C.",
-            boardText: "3. Example: Corners A, B, C -> Triangle ABC",
-            color: "#047857",
-            drawKind: "triangle"
-          },
-          {
-            title: "Step 4: Your Short Question",
-            speakText: "Now your turn. Three lines p, q, and r cross at three separate points X, Y, and Z not on one line. Do they form a triangle, and what are its vertices? Give a short answer by voice or typing.",
-            boardText: "4. Your Turn: X, Y, Z -> Shape & vertices?",
-            color: "#dc2626"
-          }
-        ],
-        checkKeywords: ["triangle", "x", "y", "z"]
+    const GRADE_PROMPTS = {
+      "4": {
+        "Maths": {
+          hintSummary: "Ch 1: Shapes Around Us",
+          wordsMeaning: "Words Meaning: A 'corner' is where two straight edges or straws meet. An 'angle' is the opening or turn between those two meeting lines.",
+          symbolAndUse: "Symbol & How to Use: When two lines meet at a corner, we mark the small turn at the corner point. A 3-sided triangle holds its shape firmly when pushed.",
+          example: "Solved Example: Two straws meeting at a point form a corner/angle, and three straws joined into a triangle keep their shape when pushed.",
+          question: "Your Turn (Short Answer): If you make a triangle with straws and gently push one side, does its shape change or stay firm? Give a short answer.",
+          hint: "Think about our straw and shape example—when three sides form a triangle and you push one side, does it change shape easily or stay firm? Give a brief answer.",
+          steps: [
+            {
+              title: "Step 1: Corners & Angles",
+              speakText: "Let us start slowly for Grade 4. When two straight lines or straws meet at a point, they form a corner, and the opening between them is an angle.",
+              boardText: "1. Words: 2 meeting lines -> Corner & Angle",
+              color: "#1d4ed8"
+            },
+            {
+              title: "Step 2: Shape & Rigidity",
+              speakText: "In Shapes Around Us, a triangle has 3 sides and 3 corners. Unlike a 4-sided rectangle that can tilt, a triangle keeps its shape firmly when pushed.",
+              boardText: "2. Rule: Triangle stays firm when pushed",
+              color: "#1d4ed8"
+            },
+            {
+              title: "Step 3: Drawn Example",
+              speakText: "Look at the triangle drawn on the board with its 3 corners.",
+              boardText: "3. Example: Triangle (3 corners, firm shape)",
+              color: "#047857",
+              drawKind: "triangle"
+            },
+            {
+              title: "Step 4: Your Short Question",
+              speakText: "Your turn. If you make a triangle with straws and gently push one side, does its shape stay firm or change? Give a short answer.",
+              boardText: "4. Your Turn: Push triangle -> Firm or change?",
+              color: "#dc2626"
+            }
+          ],
+          checkKeywords: ["firm", "same", "not change", "doesn't change", "does not change", "rigid", "strong", "no"]
+        }
       },
-      "Science": {
-        wordsMeaning: "Words Meaning: A 'circuit' is a complete path for electricity. 'Closed' means connected with no gap; 'open' means there is a break or gap.",
-        symbolAndUse: "Symbol & How to Use: In diagrams, a solid line is a wire, and a gap in the line shows an open switch where electricity stops.",
-        example: "Solved Example: When a cell, wire, and bulb form a closed loop with no gap, current flows and the bulb glows.",
-        question: "Your Turn (Short Answer): If a wire in a torch circuit is loose or disconnected, what happens to the bulb and why?",
-        hint: "Think of our words 'closed' and 'open'—when a wire is loose, is the path complete or broken? Give a short answer.",
-        steps: [
-          {
-            title: "Step 1: Key Words",
-            speakText: "Let us learn the words slowly. A circuit is a path for electricity. Closed means connected; open means there is a break or gap.",
-            boardText: "1. Words: Closed = complete | Open = gap/break",
-            color: "#1d4ed8"
-          },
-          {
-            title: "Step 2: How It Works",
-            speakText: "Electricity only travels around a complete, unbroken loop from the cell through the bulb and back.",
-            boardText: "2. Rule: Current needs a complete closed loop",
-            color: "#1d4ed8"
-          },
-          {
-            title: "Step 3: Diagram Example",
-            speakText: "Look at the board. When there is a gap in the wire, the loop is open so electricity cannot cross.",
-            boardText: "3. Example: Break in wire -> Open circuit",
-            color: "#047857",
-            drawKind: "circuit"
-          },
-          {
-            title: "Step 4: Your Short Question",
-            speakText: "Your turn. If a wire in a torch circuit is loose, what happens to the bulb and why? Give a short answer.",
-            boardText: "4. Your Turn: Loose wire -> Bulb status?",
-            color: "#dc2626"
-          }
-        ],
-        checkKeywords: ["off", "not glow", "open", "break", "broken", "path", "current"]
-      },
-      "Social": {
-        wordsMeaning: "Words Meaning: A 'market' or 'haat' is a place where buyers and sellers meet to exchange goods or services.",
-        symbolAndUse: "How to Use: We look at who brings goods (sellers/farmers) and who needs them (buyers/families).",
-        example: "Solved Example: In a weekly village haat, farmers sell vegetables and families buy daily food items.",
-        question: "Your Turn (Short Answer): Why do people visit a local market or haat? Answer briefly in your own words.",
-        hint: "Think of the two groups in our word meaning—buyers and sellers—and what they do at a market.",
-        steps: [
-          {
-            title: "Step 1: Key Words",
-            speakText: "Let us start slowly. A market or haat is a place where buyers and sellers meet to exchange goods.",
-            boardText: "1. Words: Market = buyers + sellers meet",
-            color: "#1d4ed8"
-          },
-          {
-            title: "Step 2: Solved Example",
-            speakText: "For example, in a weekly local haat, farmers bring fresh crops and families buy what they need for the week.",
-            boardText: "2. Example: Weekly haat -> fresh crops & needs",
-            color: "#047857",
-            drawKind: "box"
-          },
-          {
-            title: "Step 3: Your Short Question",
-            speakText: "Your turn. Why do people visit a local market or haat? Give a brief answer.",
-            boardText: "3. Your Turn: Why visit a local market?",
-            color: "#dc2626"
-          }
-        ],
-        checkKeywords: ["buy", "sell", "goods", "need", "exchange", "market", "shop"]
-      },
-      "English": {
-        wordsMeaning: "Words Meaning: 'Clue words' are action or feeling words in a sentence that show what a character is like.",
-        symbolAndUse: "How to Use: Underline the action verbs and adverbs (like 'early' or 'twice') to infer the character's trait.",
-        example: "Solved Example: 'Riya smiled and waved' gives action clues showing she is friendly and cheerful.",
-        question: "Your Turn (Short Answer): In 'Arjun packed his bag early and checked his map twice', what does that show about Arjun?",
-        hint: "Look at the two clue phrases 'packed early' and 'checked twice'—what quality do they show?",
-        steps: [
-          {
-            title: "Step 1: Key Words",
-            speakText: "Let us read slowly. Clue words are action words in a sentence that show how someone feels or behaves.",
-            boardText: "1. Words: Clue words = actions showing traits",
-            color: "#1d4ed8"
-          },
-          {
-            title: "Step 2: Solved Example",
-            speakText: "For example, if Riya smiled and waved, those actions tell us she is friendly.",
-            boardText: "2. Example: Smiled & waved -> friendly",
-            color: "#047857",
-            drawKind: "box"
-          },
-          {
-            title: "Step 3: Your Short Question",
-            speakText: "Your turn. Arjun packed his bag early and checked his map twice. What does that show about Arjun in a few words?",
-            boardText: "3. Your Turn: Packed early & checked twice -> ?",
-            color: "#dc2626"
-          }
-        ],
-        checkKeywords: ["prepared", "careful", "ready", "organized", "excited", "plan"]
-      },
-      "Hindi": {
-        wordsMeaning: "शब्दार्थ: 'भाव' का अर्थ है किसी वाक्य या कविता का मुख्य संदेश या भावना।",
-        symbolAndUse: "कैसे समझें: वाक्य के मुख्य शब्दों को धीरे-धीरे पढ़ें और देखें कि वे किस गुण या सीख की बात कर रहे हैं।",
-        example: "उदाहरण: 'सुबह की धूप नई ऊर्जा देती है' — इसका भाव ताज़गी और उत्साह है।",
-        question: "आपकी बारी (छोटा उत्तर): 'पेड़ हमें छाया और ताज़ी हवा देते हैं' — इससे हमें क्या सीख मिलती है?",
-        hint: "उदाहरण की तरह देखें कि पेड़ हमें क्या देते हैं और हमें उनके साथ कैसा व्यवहार करना चाहिए।",
-        steps: [
-          {
-            title: "चरण 1: शब्दार्थ",
-            speakText: "आइए धीरे-धीरे शब्दों को समझें। भाव का अर्थ है वाक्य का मुख्य संदेश या सीख।",
-            boardText: "1. शब्दार्थ: भाव = मुख्य संदेश या सीख",
-            color: "#1d4ed8"
-          },
-          {
-            title: "चरण 2: उदाहरण",
-            speakText: "उदाहरण के लिए, सुबह की पहली धूप हमें नई ऊर्जा और ताज़गी का संदेश देती है।",
-            boardText: "2. उदाहरण: धूप -> नई ऊर्जा व ताज़गी",
-            color: "#047857",
-            drawKind: "box"
-          },
-          {
-            title: "चरण 3: आपकी बारी",
-            speakText: "अब आपकी बारी। पेड़ हमें छाया और ताज़ी हवा देते हैं। इससे हमें क्या सीख मिलती है? छोटा उत्तर दें।",
-            boardText: "3. आपकी बारी: पेड़ों से हमें क्या सीख मिलती है?",
-            color: "#dc2626"
-          }
-        ],
-        checkKeywords: ["छाया", "हवा", "रक्षा", "बचाना", "tree", "shade", "air", "care", "protect"]
+      "7": {
+        "Maths": {
+          hintSummary: "Ch 7: Intersecting Lines",
+          wordsMeaning: "Words Meaning: 'Intersecting lines' are straight lines that cross each other. 'Vertices' are the sharp corner points where two sides meet.",
+          symbolAndUse: "Symbol & How to Use: We write a triangle with its 3 corner letters, like Triangle ABC, when 3 crossing lines meet at 3 separate corners not on one straight line.",
+          example: "Solved Example: Lines cross at three separate corners A, B, and C (not in one straight line), enclosing Triangle ABC.",
+          question: "Your Turn (Short Answer): Lines p, q, and r cross at three distinct points X, Y, and Z not on one straight line. Do they form a triangle, and what are its vertices?",
+          hint: "Remember our word breakdown: three separate corner points not on one straight line close into a triangle. Look at corners X, Y, and Z and give a brief answer.",
+          steps: [
+            {
+              title: "Step 1: Key Words",
+              speakText: "First, let us understand the words slowly. Intersecting lines are straight lines that cross each other. Vertices are the corner points where lines meet.",
+              boardText: "1. Words: Intersecting = crossing | Vertex = corner",
+              color: "#1d4ed8"
+            },
+            {
+              title: "Step 2: Symbol & How to Use",
+              speakText: "Next, look at how we name it. We name a triangle using its three corner letters, like Triangle A B C, whenever three lines cross at three separate corners not on one straight line.",
+              boardText: "2. Name: Triangle ABC (3 non-collinear corners)",
+              color: "#1d4ed8"
+            },
+            {
+              title: "Step 3: Solved Example & Drawing",
+              speakText: "Let us see an example on the board. Three lines cross at corners A, B, and C, closing into Triangle A B C.",
+              boardText: "3. Example: Corners A, B, C -> Triangle ABC",
+              color: "#047857",
+              drawKind: "triangle"
+            },
+            {
+              title: "Step 4: Your Short Question",
+              speakText: "Now your turn. Three lines p, q, and r cross at three separate points X, Y, and Z not on one line. Do they form a triangle, and what are its vertices? Give a short answer by voice or typing.",
+              boardText: "4. Your Turn: X, Y, Z -> Shape & vertices?",
+              color: "#dc2626"
+            }
+          ],
+          checkKeywords: ["triangle", "x", "y", "z"]
+        }
       }
     };
 
+    const FALLBACK_PROMPT = {
+      hintSummary: "Explorer Concept",
+      wordsMeaning: "Words Meaning: Break the topic into key terms and see how each part connects.",
+      symbolAndUse: "How to Use: Follow the example step by step, then share a brief answer.",
+      example: "Solved Example: Start from the given clue and connect it to the main idea.",
+      question: "Your Turn (Short Answer): Share one short point about this topic in your own words.",
+      hint: "Look back at the example and give a brief answer in your own words.",
+      steps: [
+        {
+          title: "Step 1: Key Idea",
+          speakText: "Let us start slowly and look at the main idea of this lesson.",
+          boardText: "1. Key Idea: Understand the main concept",
+          color: "#1d4ed8"
+        },
+        {
+          title: "Step 2: Example",
+          speakText: "Here is a simple example to see how it works.",
+          boardText: "2. Example: Connect clue to answer",
+          color: "#047857",
+          drawKind: "box"
+        },
+        {
+          title: "Step 3: Your Turn",
+          speakText: "Now share a short answer in your own words.",
+          boardText: "3. Your Turn: Give a short answer",
+          color: "#dc2626"
+        }
+      ],
+      checkKeywords: ["yes", "because", "answer", "think", "idea"]
+    };
+
     let flowState = {
+      selectedGrade: "7",
       selectedSubject: "Maths",
-      selectedChapter: SUBJECT_CHAPTERS["Maths"][0],
-      expandedChapter: SUBJECT_CHAPTERS["Maths"][0],
+      selectedChapter: GRADE_SUBJECT_CHAPTERS["7"]["Maths"][0],
+      expandedChapter: GRADE_SUBJECT_CHAPTERS["7"]["Maths"][0],
       activeSection: "Explorer",
       explorerSolved: {},
       thinkingLog: []
@@ -718,13 +728,13 @@
     loadFlowState();
 
     function getPromptConfig() {
-      return TEST_PROMPTS[flowState.selectedSubject] || TEST_PROMPTS["Maths"];
+      const gMap = GRADE_PROMPTS[flowState.selectedGrade] || {};
+      return gMap[flowState.selectedSubject] || FALLBACK_PROMPT;
     }
 
     let lessonRunId = 0;
     let isLessonPlaying = false;
     let lessonStepIndex = 0;
-    let lessonPausedAtTitle = "";
 
     function updateLessonProgressUI() {
       const cfg = getPromptConfig();
@@ -739,13 +749,18 @@
       }
     }
 
-    function syncLessonCard() {
+    function syncGradeButtonsAndLesson() {
+      document.getElementById("gradeBtn-4").classList.toggle("active", flowState.selectedGrade === "4");
+      document.getElementById("gradeBtn-7").classList.toggle("active", flowState.selectedGrade === "7");
+
       const cfg = getPromptConfig();
+      document.getElementById("gradeChapterHint").textContent = "Grade " + flowState.selectedGrade + " • " + cfg.hintSummary;
+
       const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
       document.getElementById("subBanner").textContent =
-        flowState.selectedSubject + " • " + chShort + " • " + flowState.activeSection;
+        "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort;
       document.getElementById("lessonTag").textContent =
-        flowState.selectedSubject.toUpperCase() + " • " + chShort + " • " + flowState.activeSection.toUpperCase();
+        "GRADE " + flowState.selectedGrade + " • " + flowState.selectedSubject.toUpperCase() + " • " + chShort;
       document.getElementById("lessonBody").innerHTML =
         "<strong>" + cfg.wordsMeaning + "</strong><br /><br />" +
         "<strong>" + cfg.symbolAndUse + "</strong><br /><br />" +
@@ -753,7 +768,29 @@
         "<strong>" + cfg.question + "</strong>";
       updateLessonProgressUI();
     }
-    syncLessonCard();
+    syncGradeButtonsAndLesson();
+
+    function selectGrade(grade) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      lessonRunId++;
+      isLessonPlaying = false;
+      lessonStepIndex = 0;
+
+      flowState.selectedGrade = grade;
+      flowState.selectedSubject = "Maths";
+      const chapters = (GRADE_SUBJECT_CHAPTERS[grade] && GRADE_SUBJECT_CHAPTERS[grade]["Maths"]) || [];
+      flowState.selectedChapter = chapters[0] || "";
+      flowState.expandedChapter = chapters[0] || "";
+      flowState.activeSection = "Explorer";
+      saveFlowState();
+
+      clearBoard();
+      syncGradeButtonsAndLesson();
+      if (document.getElementById("view-chapters").classList.contains("active")) {
+        renderSubjectAndChapters();
+      }
+      addMsg("Switched to Grade " + grade + " (" + flowState.selectedChapter + "). Tap 'Start Slow Lesson' for Grade " + grade + " questions.", "ai");
+    }
 
     let navHistory = ["home"];
     function navigateTo(view) {
@@ -796,13 +833,17 @@
       }
     });
 
+    function getChaptersForCurrent() {
+      const gMap = GRADE_SUBJECT_CHAPTERS[flowState.selectedGrade] || GRADE_SUBJECT_CHAPTERS["7"];
+      return gMap[flowState.selectedSubject] || gMap["Maths"] || [];
+    }
+
     function selectSubjectInChapters(subj) {
       flowState.selectedSubject = subj;
-      const list = SUBJECT_CHAPTERS[subj] || [];
+      const list = getChaptersForCurrent();
       flowState.selectedChapter = list[0] || "";
       flowState.expandedChapter = list[0] || "";
       lessonStepIndex = 0;
-      lessonPausedAtTitle = "";
       saveFlowState();
       renderSubjectAndChapters();
     }
@@ -815,7 +856,7 @@
     }
 
     function openSectionUnderChapter(ch, sec) {
-      const key = flowState.selectedSubject + "::" + ch;
+      const key = "G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + ch;
       const unlocked = (sec === "Explorer") || !!flowState.explorerSolved[key];
       if (!unlocked) {
         alert("Solve Explorer for this chapter first to unlock " + sec + ".");
@@ -824,26 +865,26 @@
       flowState.selectedChapter = ch;
       flowState.activeSection = sec;
       lessonStepIndex = 0;
-      lessonPausedAtTitle = "";
       saveFlowState();
-      syncLessonCard();
+      syncGradeButtonsAndLesson();
       navigateTo("home");
     }
 
     function renderSubjectAndChapters() {
+      const g = flowState.selectedGrade;
       const subj = flowState.selectedSubject;
-      document.getElementById("subjChaptersTitle").textContent = subj + " — Tap a Chapter to Open Sections";
+      document.getElementById("subjChaptersTitle").textContent = "Grade " + g + " • " + subj + " — Chapters & Sections";
 
-      const subjects = Object.keys(SUBJECT_CHAPTERS);
+      const subjects = Object.keys(GRADE_SUBJECT_CHAPTERS[g] || GRADE_SUBJECT_CHAPTERS["7"]);
       document.getElementById("subjectSelectorBar").innerHTML = subjects.map(function (s) {
         const active = s === subj;
         return '<button class="pill-btn ' + (active ? "primary" : "") + '" type="button" onclick="selectSubjectInChapters(\'' + s + '\')">' + s + '</button>';
       }).join("");
 
-      const chapters = SUBJECT_CHAPTERS[subj] || [];
+      const chapters = getChaptersForCurrent();
       document.getElementById("chaptersContainer").innerHTML = chapters.map(function (ch, cIdx) {
         const isOpen = flowState.expandedChapter === ch;
-        const expDone = !!flowState.explorerSolved[subj + "::" + ch];
+        const expDone = !!flowState.explorerSolved["G" + g + "::" + subj + "::" + ch];
         const secHtml = isOpen ? (
           '<div class="sections-under-chapter">' +
           SECTIONS.map(function (sec) {
@@ -876,23 +917,23 @@
     }
 
     function toggleChapterExpandByIndex(cIdx) {
-      const ch = (SUBJECT_CHAPTERS[flowState.selectedSubject] || [])[cIdx];
+      const ch = getChaptersForCurrent()[cIdx];
       if (ch) toggleChapterExpand(ch);
     }
     function openSectionUnderChapterByIndex(cIdx, sec) {
-      const ch = (SUBJECT_CHAPTERS[flowState.selectedSubject] || [])[cIdx];
+      const ch = getChaptersForCurrent()[cIdx];
       if (ch) openSectionUnderChapter(ch, sec);
     }
 
     function renderThinkingLog() {
       const box = document.getElementById("thinkingLogContainer");
       if (!flowState.thinkingLog.length) {
-        box.innerHTML = "<p style='font-size:12px;color:#6b7280;'>No brief answers recorded yet. Give a short answer via voice or text on Explorer Q1.</p>";
+        box.innerHTML = "<p style='font-size:12px;color:#6b7280;'>No brief answers recorded yet. Give a short answer via voice or text.</p>";
         return;
       }
       box.innerHTML = flowState.thinkingLog.map(function (item) {
         return '<div style="padding:8px 0;border-bottom:1px solid #eef2f6;font-size:12px;">' +
-          '<strong>' + item.subject + ' • ' + item.chapter + ' (' + item.section + ')</strong><br />' +
+          '<strong>Grade ' + item.grade + ' • ' + item.subject + ' • ' + item.chapter + '</strong><br />' +
           '<span>Child brief answer: "' + item.answer + '"</span><br />' +
           '<span style="color:#047857;">Future teaching insight: ' + item.insight + '</span>' +
           '</div>';
@@ -976,8 +1017,6 @@
     function interruptLessonIfActive() {
       const cfg = getPromptConfig();
       if (isLessonPlaying || (lessonStepIndex > 0 && lessonStepIndex < cfg.steps.length)) {
-        const pausedStep = cfg.steps[lessonStepIndex];
-        lessonPausedAtTitle = pausedStep ? pausedStep.title : "";
         lessonRunId++;
         isLessonPlaying = false;
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -995,9 +1034,7 @@
         addMsg("Voice recognition isn't supported in this browser—please type your question or short answer.", "ai");
         return;
       }
-      try {
-        if (activeRecognition) { activeRecognition.abort(); }
-      } catch (e) {}
+      try { if (activeRecognition) { activeRecognition.abort(); } } catch (e) {}
 
       const rec = new SR();
       activeRecognition = rec;
@@ -1016,8 +1053,7 @@
       };
       rec.onerror = function (ev) {
         document.getElementById("tutorState").textContent = "● Mic issue";
-        const errCode = (ev && ev.error) || "unknown";
-        addMsg("Could not hear voice (" + errCode + "). Check site microphone permission or type your question/answer below.", "ai");
+        addMsg("Could not hear voice (" + ((ev && ev.error) || "unknown") + "). Please check mic permission or type below.", "ai");
       };
       rec.onend = function () {
         if (document.getElementById("tutorState").textContent === "● Listening...") {
@@ -1025,11 +1061,9 @@
         }
       };
 
-      try {
-        rec.start();
-      } catch (err) {
+      try { rec.start(); } catch (err) {
         document.getElementById("tutorState").textContent = "● Mic blocked";
-        addMsg("Microphone could not start. Please allow microphone access in browser settings or type below.", "ai");
+        addMsg("Microphone could not start. Please allow microphone access or type below.", "ai");
       }
     }
 
@@ -1118,30 +1152,13 @@
         ctx.save();
         ctx.font = "bold 17px sans-serif";
         ctx.fillStyle = "#111827";
-        ctx.fillText("A", a.x - 18, a.y + 6);
-        ctx.fillText("B", b.x + 8, b.y + 6);
-        ctx.fillText("C", c.x - 6, c.y - 22);
+        ctx.fillText("Corner 1", a.x - 24, a.y + 20);
+        ctx.fillText("Corner 2", b.x - 10, b.y + 20);
+        ctx.fillText("Corner 3", c.x - 14, c.y - 24);
         ctx.fillStyle = "#047857";
-        ctx.fillText("Triangle ABC (3 crossing lines)", startX + 190, topY + 55);
+        ctx.fillText("Grade " + flowState.selectedGrade + " Triangle Shape", startX + 190, topY + 55);
         ctx.restore();
-        noteY = topY + 132;
-        return;
-      }
-
-      if (kind === "circuit") {
-        const w = 145, h = 75;
-        await animateLineSegment(startX, topY, startX + w, topY, "#1d4ed8", 3, myRunId);
-        await animateLineSegment(startX + w, topY, startX + w, topY + h, "#1d4ed8", 3, myRunId);
-        await animateLineSegment(startX + w, topY + h, startX, topY + h, "#1d4ed8", 3, myRunId);
-        await animateLineSegment(startX, topY + h, startX, topY + 22, "#dc2626", 3, myRunId);
-        if (myRunId !== lessonRunId) return;
-
-        ctx.save();
-        ctx.font = "bold 15px sans-serif";
-        ctx.fillStyle = "#dc2626";
-        ctx.fillText("Gap / Break -> Bulb Off", startX + w + 16, topY + 40);
-        ctx.restore();
-        noteY = topY + h + 28;
+        noteY = topY + 138;
         return;
       }
 
@@ -1161,7 +1178,6 @@
       while (lessonStepIndex < cfg.steps.length) {
         if (myRunId !== lessonRunId) return;
         const step = cfg.steps[lessonStepIndex];
-        lessonPausedAtTitle = step.title;
         updateLessonProgressUI();
 
         addMsg(step.title + ": " + step.speakText, "ai");
@@ -1181,14 +1197,12 @@
       }
 
       isLessonPlaying = false;
-      lessonPausedAtTitle = "";
       updateLessonProgressUI();
     }
 
     function startSlowLesson() {
       clearBoard();
       lessonStepIndex = 0;
-      lessonPausedAtTitle = "";
       runLessonFromCurrentStep();
     }
 
@@ -1196,7 +1210,7 @@
       const cfg = getPromptConfig();
       if (lessonStepIndex >= cfg.steps.length) return;
       const step = cfg.steps[lessonStepIndex];
-      const bridge = "I am continuing our lesson right from where we paused — at " + step.title + ".";
+      const bridge = "I am continuing our Grade " + flowState.selectedGrade + " lesson right from where we paused — at " + step.title + ".";
       addMsg(bridge, "ai");
       const myRunId = ++lessonRunId;
       await speakAndWait(bridge, myRunId);
@@ -1219,10 +1233,11 @@
       const solved = matched && answerText.trim().length >= 2;
 
       const insight = solved
-        ? "Gives concise, relevant reasoning—can progress with light prompts in future chapters."
-        : "Brief response needs a clear link to the core idea—use short step reminders in future chapters.";
+        ? "Gives concise, relevant reasoning for Grade " + flowState.selectedGrade + "—can advance smoothly."
+        : "Brief response needs a clearer link to the Grade " + flowState.selectedGrade + " concept—use short prompts next.";
 
       flowState.thinkingLog.unshift({
+        grade: flowState.selectedGrade,
         subject: flowState.selectedSubject,
         chapter: flowState.selectedChapter,
         section: flowState.activeSection,
@@ -1231,7 +1246,7 @@
       });
 
       if (flowState.activeSection === "Explorer" && solved) {
-        flowState.explorerSolved[flowState.selectedSubject + "::" + flowState.selectedChapter] = true;
+        flowState.explorerSolved["G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + flowState.selectedChapter] = true;
       }
       saveFlowState();
       return solved;
@@ -1276,7 +1291,7 @@
         let answerText = "";
 
         if (!apiKey) {
-          answerText = "That is a great question! In simple words, " + cfg.wordsMeaning + " " + cfg.symbolAndUse;
+          answerText = "That is a great question for Grade " + flowState.selectedGrade + "! " + cfg.wordsMeaning;
         } else {
           document.getElementById("tutorState").textContent = "● Answering doubt...";
           try {
@@ -1285,7 +1300,7 @@
               headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
               body: JSON.stringify({
                 systemInstruction: {
-                  parts: [{ text: "You are Juhu, a very polite, patient Grade 7 tutor for " + flowState.selectedSubject + " (" + flowState.selectedChapter + "). The student paused you in the middle of a lesson to ask a doubt. Answer their question slowly and simply in 2-3 short sentences without solving the final practice question for them." }]
+                  parts: [{ text: "You are Juhu, a polite, patient Grade " + flowState.selectedGrade + " tutor for " + flowState.selectedSubject + " (" + flowState.selectedChapter + "). Answer the student's question in simple age-appropriate words in 2-3 short sentences without giving away the practice answer." }]
                 },
                 contents: [{ role: "user", parts: [{ text: text }] }]
               })
@@ -1301,7 +1316,7 @@
         }
 
         const fullPoliteReply = wasMidLesson
-          ? (answerText + "\n\nNow I am continuing the lesson from where we paused — at " + resumeTitle + ".")
+          ? (answerText + "\n\nNow I am continuing our Grade " + flowState.selectedGrade + " lesson from where we paused — at " + resumeTitle + ".")
           : answerText;
 
         addMsg(fullPoliteReply, "ai");
@@ -1318,8 +1333,8 @@
       const apiKey = getApiKey();
       if (!apiKey) {
         const msg = solved
-          ? "Wonderful brief answer! You explained it clearly, and Explorer is now unlocked for the next sections in " + flowState.selectedSubject + "."
-          : "Thank you for sharing your brief thinking! Try mentioning the key idea from our example (or tap Hint Only for a gentle reminder).";
+          ? "Great brief answer for Grade " + flowState.selectedGrade + "! Explorer is now unlocked for next sections."
+          : "Thanks for sharing your brief thinking! Try a short answer connected to the example or tap Hint Only.";
         addMsg(msg, "ai");
         speakAndWait(msg, lessonRunId);
         return;
@@ -1332,7 +1347,7 @@
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
             systemInstruction: {
-              parts: [{ text: "You are Juhu tutoring " + flowState.selectedSubject + " (" + flowState.selectedChapter + ") in " + flowState.activeSection + ". The student gave a brief answer showing their thinking process. Praise their effort warmly in 2 short sentences, never give the final answer if they are still working on it, and note how to guide them in future chapters." }]
+              parts: [{ text: "You are Juhu tutoring Grade " + flowState.selectedGrade + " " + flowState.selectedSubject + " (" + flowState.selectedChapter + "). The student gave a brief answer showing their thinking process. Praise their effort warmly in 2 short sentences and note how to guide them in future chapters." }]
             },
             contents: [{ role: "user", parts: [{ text: text }] }]
           })
