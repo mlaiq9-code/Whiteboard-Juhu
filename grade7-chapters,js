@@ -16,11 +16,11 @@ window.GRADE_CHAPTERS["7"] = {
 window.GRADE_PROMPTS["7"] = window.GRADE_PROMPTS["7"] || {};
 window.GRADE_PROMPTS["7"]["Maths"] = {
   hintSummary: "Ch 7: Intersecting Lines",
-  wordsMeaning: "Words Meaning: Intersecting lines cross each other; vertices are the corner points where two sides meet.",
-  symbolAndUse: "How to Use: Three straight lines meeting at three non-collinear points form a triangle.",
-  example: "Example: Arrows point to the three corner vertices forming Triangle ABC.",
+  wordsMeaning: "Intersecting lines cross each other; vertices are the corner points where two sides meet.",
+  symbolAndUse: "Three straight lines crossing at three non-collinear points form a closed triangle with three vertices.",
+  example: "Board Study: Lines crossing at three points to form a triangle.",
   question: "Your Turn (Short Answer): Lines p, q, and r cross at three non-collinear points X, Y, and Z. What shape forms and what are its vertices?",
-  hint: "Check the three non-collinear crossing points X, Y, and Z—they enclose a triangle.",
+  hint: "Three non-collinear crossing lines close into a triangle with vertices X, Y, and Z.",
   pageCard: {
     badge: "GRADE 7 • CH 7",
     heading: "Intersecting Lines",
@@ -29,24 +29,27 @@ window.GRADE_PROMPTS["7"]["Maths"] = {
   },
   steps: [
     {
-      title: "Step 1: Key Words",
-      speakText: "Intersecting lines cross each other, and vertices are the corner points where two sides meet.",
-      boardText: "1. Intersecting = crossing | Vertices = corners",
-      color: "#1d4ed8",
+      title: "Intersecting Lines & Vertices",
+      speakText: "Intersecting lines cross each other, and vertices are the corner points where sides meet.",
+      boardText: "Intersecting Lines & Vertices",
+      fontStyle: "title",
+      color: "#1f2937",
       showPage1: true
     },
     {
-      title: "Step 2: Triangle Example with Pointers",
-      speakText: "Arrows point to the three corners where the lines meet to form a triangle.",
-      boardText: "2. Example: 3 corner pointers -> Triangle",
-      color: "#047857",
-      drawKind: "triangle_labeled"
+      title: "Triangle Formation",
+      speakText: "When three lines cross at three separate points not on one straight line, they form a triangle.",
+      boardText: "• 3 crossing lines -> Triangle & 3 vertices",
+      fontStyle: "body",
+      color: "#374151",
+      drawKind: "aha_triangle"
     },
     {
-      title: "Step 3: Your Short Question",
+      title: "Your Short Question",
       speakText: "Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms and what are its vertices?",
-      boardText: "3. Your Turn: X, Y, Z -> Shape & vertices?",
-      color: "#dc2626"
+      boardText: "Your Turn: X, Y, Z — shape & vertices?",
+      fontStyle: "accent",
+      color: "#1d4ed8"
     }
   ],
   checkKeywords: ["triangle", "x", "y", "z"]
