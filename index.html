@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Page 1 Image Test</title>
+  <title>Whiteboard-Juhu — Grade 4 Shapes Around Us (2D, 3D, Prisms & Pyramids)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -274,7 +274,7 @@
     }
 
     .tutor-panel {
-      width: 265px;
+      width: 270px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 10px;
@@ -432,7 +432,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Grade 7 • Maths • Ch 7</span>
+        <span id="subBanner">Grade 4 • Maths • Ch 1</span>
       </div>
     </div>
 
@@ -447,10 +447,10 @@
   <div class="grade-strip" id="gradeStrip">
     <div class="grade-group">
       <span class="grade-label">Grade:</span>
-      <button class="grade-btn" id="gradeBtn-4" type="button" onclick="selectGrade('4')">Grade 4</button>
-      <button class="grade-btn active" id="gradeBtn-7" type="button" onclick="selectGrade('7')">Grade 7</button>
+      <button class="grade-btn active" id="gradeBtn-4" type="button" onclick="selectGrade('4')">Grade 4</button>
+      <button class="grade-btn" id="gradeBtn-7" type="button" onclick="selectGrade('7')">Grade 7</button>
     </div>
-    <span style="font-size:10px;color:#4b5563;font-weight:600;" id="gradeChapterHint">Ch 7: Intersecting Lines</span>
+    <span style="font-size:10px;color:#4b5563;font-weight:600;" id="gradeChapterHint">Ch 1: Shapes Around Us</span>
   </div>
 
   <div class="dropdown-menu" id="mainDropdown">
@@ -463,8 +463,8 @@
     <aside class="tutor-panel">
       <div class="lesson-box" id="lessonCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
-          <div class="lesson-tag" id="lessonTag">GRADE 7 • MATHS • CH 7</div>
-          <span class="step-pill" id="lessonProgressPill">Step 0 / 4</span>
+          <div class="lesson-tag" id="lessonTag">GRADE 4 • MATHS • CH 1</div>
+          <span class="step-pill" id="lessonProgressPill">Step 0 / 5</span>
         </div>
         <div id="lessonBody"></div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
@@ -495,7 +495,7 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Tap "Start Slow Lesson" to see Page 1 on the board and hear a simple question. Toggle "Page 1 Img" anytime to test with or without the page image!</div>
+        <div class="msg ai">Tap "Start Slow Lesson" to see 2D shapes (Square, Rectangle, Triangle, Circle), 3D shapes (Cylinder, Prisms, Pyramids), and the Page 1 sheet on the board!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
@@ -510,7 +510,7 @@
       <div class="page-nav-left">
         <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
         <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title" id="subjChaptersTitle">Grade 7 • Maths — Chapters & Sections</span>
+        <span class="page-title" id="subjChaptersTitle">Grade 4 • Maths — Chapters & Sections</span>
       </div>
     </div>
     <div class="card">
@@ -551,15 +551,15 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_page1_test_v1";
+    const PROGRESS_KEY = "whiteboard_juhu_shapes_2d3d_v24";
     const MODEL_NAME = "gemini-3.5-flash-lite";
 
     const GRADE_SUBJECT_CHAPTERS = {
       "4": {
         "Maths": [
-          "Chapter 1: Shapes Around Us (Pages 1–5)",
-          "Chapter 2: Fun with Numbers (Pages 1–5)",
-          "Chapter 3: Patterns (Pages 1–5)"
+          "Chapter 1: Shapes Around Us",
+          "Chapter 2: Fun with Numbers",
+          "Chapter 3: Patterns"
         ],
         "Science": ["Chapter 1: Living & Non-Living", "Chapter 2: Plants Around Us"],
         "Social": ["Chapter 1: My Family & Neighbourhood", "Chapter 2: Maps & Directions"],
@@ -572,26 +572,10 @@
           "Chapter 1: Large Numbers Around Us",
           "Chapter 2: Arithmetic Expressions"
         ],
-        "Science": [
-          "Chapter 1: The Ever-Evolving World of Science",
-          "Chapter 2: Exploring Substances",
-          "Chapter 3: Electricity & Circuits"
-        ],
-        "Social": [
-          "Chapter 1: Geographical Diversity of India",
-          "Chapter 2: Understanding Markets",
-          "Chapter 3: Democracy & Representation"
-        ],
-        "English": [
-          "Unit 1: Learning Together",
-          "Unit 2: Wit & Wisdom",
-          "Unit 3: Journeys & Discovery"
-        ],
-        "Hindi": [
-          "पाठ 1: मातृभूमि",
-          "पाठ 2: चिड़िया की बच्ची",
-          "पाठ 3: हिमालय की बेटियाँ"
-        ]
+        "Science": ["Chapter 1: The Ever-Evolving World of Science", "Chapter 2: Exploring Substances"],
+        "Social": ["Chapter 1: Geographical Diversity of India", "Chapter 2: Understanding Markets"],
+        "English": ["Unit 1: Learning Together", "Unit 2: Wit & Wisdom"],
+        "Hindi": ["पाठ 1: मातृभूमि", "पाठ 2: चिड़िया की बच्ची"]
       }
     };
 
@@ -600,73 +584,89 @@
     const GRADE_PROMPTS = {
       "4": {
         "Maths": {
-          hintSummary: "Ch 1 • Page 1 of 5 (Straight Sides)",
-          wordsMeaning: "Page 1 Concept: A 'straight edge' is a flat, ruler-straight side without bends.",
-          symbolAndUse: "How to Use: Count each straight side around a book cover or window frame one by one.",
-          example: "Solved Example: A closed notebook cover has 4 straight sides—top, bottom, left, and right.",
-          question: "Simple Question (Page 1): Look at the rectangular window on Page 1. How many straight sides does it have?",
-          hint: "Count the 4 straight lines forming the outer box of the window on Page 1.",
+          hintSummary: "Ch 1: Shapes Around Us (2D, 3D, Prisms & Pyramids)",
+          wordsMeaning: "2D Names & Why: Square = 4 equal straight sides & 4 corners; Rectangle = opposite sides equal & 4 corners; Triangle = 3 sides & 3 corners; Circle = round curved edge, 0 corners.",
+          symbolAndUse: "3D Models & Names: Cylinder has circular ends & curved side; Prisms have matching top/bottom faces with rectangular sides; Pyramids have a base with triangular faces meeting at a top point.",
+          example: "Example on Board: Flat 2D shapes are drawn first, then 3D shapes like a Cylinder and Triangular/Square Prism & Pyramid are shown.",
+          question: "Your Turn (Short Answer): Why is a Square different from a Rectangle, or what do all Pyramids have meeting at the top? Give a short answer.",
+          hint: "Think about equal sides for a Square vs. opposite equal sides for a Rectangle, or how triangular faces meet at the top point of a Pyramid.",
           pageCard: {
-            badge: "PAGE 1 / 5 • CBSE GRADE 4 MATHS",
-            heading: "Shapes Around Us — Straight Edges",
-            caption: "Window frame = 4 straight sides",
-            shape: "window"
+            badge: "PAGE 1 • SHAPES AROUND US",
+            heading: "2D -> 3D (Prism / Pyramid)",
+            caption: "Flat shapes & 3D solids",
+            shape: "g4_shapes"
           },
           steps: [
             {
-              title: "Page 1 • Step 1: Straight Sides",
-              speakText: "Let us look at Page 1 of our 5-page topic. A straight side is a flat, straight line without curves.",
-              boardText: "Page 1: Straight side = ruler-straight edge",
+              title: "Step 1: 2D Shapes & Why Named",
+              speakText: "First, let us see 2D shapes on the board. A square has 4 equal straight sides. A rectangle has opposite sides equal. A triangle has 3 sides, and a circle is round with no corners.",
+              boardText: "1. 2D: Square (4 equal), Rect (opp. equal), Tri (3), Circle",
               color: "#1d4ed8",
-              showPage1: true
+              showPage1: true,
+              drawKind: "2d_set"
             },
             {
-              title: "Page 1 • Step 2: Counting Edges",
-              speakText: "On Page 1, we see a rectangular window with top, bottom, left, and right straight sides.",
-              boardText: "Top + Bottom + Left + Right = 4 straight sides",
+              title: "Step 2: 3D Cylinder",
+              speakText: "Next is a 3D cylinder, like a rolled sheet or tin can, with two circular ends and a curved side.",
+              boardText: "2. 3D Cylinder: 2 circle faces + 1 curved surface",
+              color: "#047857",
+              drawKind: "cylinder"
+            },
+            {
+              title: "Step 3: 3D Prisms & Pyramids",
+              speakText: "Now look at 3D prisms and pyramids. A prism has matching end faces with rectangular sides, while a pyramid has triangular faces meeting at a top point.",
+              boardText: "3. 3D Prisms & Pyramids: F, V, E (Faces, Corners, Edges)",
+              color: "#1e3a5f",
+              drawKind: "prism_pyramid"
+            },
+            {
+              title: "Step 4: Why Names Matter",
+              speakText: "We name each shape by its sides, corners, and faces so we can sort and build models accurately.",
+              boardText: "4. Names tell us sides, corners & 3D structure",
               color: "#047857"
             },
             {
-              title: "Page 1 • Step 3: Simple Question",
-              speakText: "Simple question from Page 1: how many straight sides does the window have? Give a short answer.",
-              boardText: "Q1 (Page 1): How many straight sides? (Short answer)",
+              title: "Step 5: Your Short Question",
+              speakText: "Your turn. Why is a square special compared to a rectangle, or how are pyramids and prisms different? Give a short answer.",
+              boardText: "5. Your Turn: Give a short answer on 2D/3D shapes",
               color: "#dc2626"
             }
           ],
-          checkKeywords: ["4", "four"]
+          checkKeywords: ["equal", "side", "corner", "pyramid", "prism", "cylinder", "square", "rectangle", "triangle", "circle", "face", "point", "top"]
         }
       },
       "7": {
         "Maths": {
           hintSummary: "Ch 7: Intersecting Lines",
-          wordsMeaning: "Words Meaning: 'Intersecting lines' cross each other; 'vertices' are corner points where two sides meet.",
-          symbolAndUse: "How to Use: Name a triangle with 3 corner letters (like Triangle ABC) when 3 lines cross at 3 separate corners.",
-          example: "Solved Example: Lines crossing at corners A, B, and C form Triangle ABC.",
-          question: "Your Turn (Short Answer): Lines p, q, and r cross at three points X, Y, and Z not on one line. What shape is formed and what are its vertices?",
-          hint: "Three non-collinear crossing lines make a triangle with vertices X, Y, and Z.",
+          wordsMeaning: "Words Meaning: Intersecting lines cross each other; vertices are the corner points where lines meet.",
+          symbolAndUse: "How to Use: Three straight lines meeting at three non-collinear points form a triangle.",
+          example: "Example: Lines meeting at A, B, and C form Triangle ABC.",
+          question: "Your Turn (Short Answer): Lines p, q, and r cross at three non-collinear points X, Y, and Z. What shape forms and what are its vertices?",
+          hint: "Check the three non-collinear crossing points X, Y, and Z—they enclose a triangle.",
           pageCard: {
-            badge: "REFERENCE SHEET • GRADE 7 MATHS",
-            heading: "Intersecting Lines & Triangle",
-            caption: "3 crossing lines -> 3 corner vertices",
+            badge: "GRADE 7 • CH 7",
+            heading: "Intersecting Lines",
+            caption: "3 lines -> Triangle",
             shape: "triangle"
           },
           steps: [
             {
               title: "Step 1: Key Words",
               speakText: "Intersecting lines cross each other, and vertices are the corner points where two sides meet.",
-              boardText: "1. Words: Intersecting = crossing | Vertex = corner",
+              boardText: "1. Intersecting = crossing | Vertices = corners",
               color: "#1d4ed8",
               showPage1: true
             },
             {
-              title: "Step 2: Example",
+              title: "Step 2: Triangle Example",
               speakText: "Three lines meeting at corners A, B, and C form Triangle ABC.",
               boardText: "2. Example: Corners A, B, C -> Triangle ABC",
-              color: "#047857"
+              color: "#047857",
+              drawKind: "triangle"
             },
             {
-              title: "Step 3: Your Turn",
-              speakText: "Lines p, q, and r cross at X, Y, and Z not on one line. What shape is formed and what are its vertices?",
+              title: "Step 3: Your Short Question",
+              speakText: "Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms and what are its vertices?",
               boardText: "3. Your Turn: X, Y, Z -> Shape & vertices?",
               color: "#dc2626"
             }
@@ -678,22 +678,22 @@
 
     const FALLBACK_PROMPT = {
       hintSummary: "Explorer Concept",
-      wordsMeaning: "Words Meaning: Read the key term slowly and notice how it works.",
-      symbolAndUse: "How to Use: Follow the example first, then give a brief answer.",
-      example: "Solved Example: Start with the simple clue on the page.",
-      question: "Simple Question: Share a short answer in your own words.",
-      hint: "Look at the example and give a brief answer.",
+      wordsMeaning: "Read the key words slowly and connect them to the example.",
+      symbolAndUse: "Follow the steps on the board and give a brief answer.",
+      example: "Example: Start from the given clue.",
+      question: "Your Turn: Share a short answer in your own words.",
+      hint: "Look at the example and share a short answer.",
       pageCard: {
         badge: "PAGE 1 • EXPLORER",
-        heading: "Lesson Overview",
-        caption: "Observe the main example",
-        shape: "window"
+        heading: "Lesson Sheet",
+        caption: "Observe the example",
+        shape: "g4_shapes"
       },
       steps: [
         {
           title: "Step 1: Key Idea",
-          speakText: "Let us start with a simple idea from Page 1.",
-          boardText: "1. Key Idea: Simple concept check",
+          speakText: "Let us look at the main idea on the board.",
+          boardText: "1. Key Idea: Simple concept",
           color: "#1d4ed8",
           showPage1: true
         },
@@ -704,14 +704,14 @@
           color: "#dc2626"
         }
       ],
-      checkKeywords: ["yes", "4", "four", "triangle"]
+      checkKeywords: ["yes", "square", "triangle", "circle"]
     };
 
     let flowState = {
-      selectedGrade: "7",
+      selectedGrade: "4",
       selectedSubject: "Maths",
-      selectedChapter: GRADE_SUBJECT_CHAPTERS["7"]["Maths"][0],
-      expandedChapter: GRADE_SUBJECT_CHAPTERS["7"]["Maths"][0],
+      selectedChapter: GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0],
+      expandedChapter: GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0],
       activeSection: "Explorer",
       showPage1Image: true,
       explorerSolved: {},
@@ -774,18 +774,18 @@
 
     const canvas = document.getElementById("board");
     const ctx = canvas.getContext("2d");
-    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 48;
+    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 44;
     let activeRecognition = null;
 
     function getBoardRightX() {
-      return flowState.showPage1Image ? 275 : 32;
+      return flowState.showPage1Image ? 235 : 28;
     }
 
     function drawPage1BookCard() {
       if (!flowState.showPage1Image) return;
       const cfg = getPromptConfig();
       const card = cfg.pageCard || FALLBACK_PROMPT.pageCard;
-      const x = 18, y = 20, w = 236, h = 230;
+      const x = 14, y = 16, w = 205, h = 195;
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
@@ -796,42 +796,47 @@
       ctx.strokeRect(x, y, w, h);
 
       ctx.fillStyle = "#dbeafe";
-      ctx.fillRect(x, y, w, 24);
+      ctx.fillRect(x, y, w, 22);
       ctx.fillStyle = "#1e3a5f";
-      ctx.font = "bold 10px sans-serif";
-      ctx.fillText(card.badge, x + 10, y + 15);
+      ctx.font = "bold 9.5px sans-serif";
+      ctx.fillText(card.badge, x + 8, y + 14);
 
       ctx.fillStyle = "#111827";
-      ctx.font = "bold 12px sans-serif";
-      ctx.fillText(card.heading, x + 10, y + 42);
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillText(card.heading, x + 8, y + 38);
 
-      if (card.shape === "window") {
-        ctx.strokeStyle = "#2563eb";
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(x + 56, y + 58, 120, 88);
-        ctx.beginPath();
-        ctx.moveTo(x + 116, y + 58);
-        ctx.lineTo(x + 116, y + 146);
-        ctx.moveTo(x + 56, y + 102);
-        ctx.lineTo(x + 176, y + 102);
-        ctx.stroke();
-      } else {
-        ctx.strokeStyle = "#047857";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(x + 55, y + 142);
-        ctx.lineTo(x + 175, y + 142);
-        ctx.lineTo(x + 115, y + 56);
-        ctx.closePath();
-        ctx.stroke();
-      }
+      // Mini 2D & 3D preview inside the Page 1 sheet
+      ctx.strokeStyle = "#2563eb";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + 14, y + 50, 34, 34); // Square
+      ctx.font = "9px sans-serif";
+      ctx.fillText("Square", x + 14, y + 95);
+
+      ctx.strokeStyle = "#047857";
+      ctx.strokeRect(x + 62, y + 54, 48, 30); // Rectangle
+      ctx.fillText("Rect", x + 62, y + 95);
+
+      ctx.strokeStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.moveTo(x + 124, y + 84);
+      ctx.lineTo(x + 158, y + 84);
+      ctx.lineTo(x + 141, y + 52);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillText("Tri", x + 134, y + 95);
+
+      ctx.strokeStyle = "#7c3aed";
+      ctx.beginPath();
+      ctx.arc(x + 178, y + 68, 15, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillText("Circle", x + 165, y + 95);
 
       ctx.fillStyle = "#374151";
-      ctx.font = "11px sans-serif";
-      ctx.fillText(card.caption, x + 10, y + 174);
+      ctx.font = "10.5px sans-serif";
+      ctx.fillText(card.caption, x + 8, y + 125);
       ctx.fillStyle = "#6b7280";
-      ctx.font = "10px sans-serif";
-      ctx.fillText("Toggle 'Page 1 Img' anytime to test.", x + 10, y + 194);
+      ctx.font = "9.5px sans-serif";
+      ctx.fillText("Toggle 'Page 1 Img' to hide/show.", x + 8, y + 145);
       ctx.restore();
     }
 
@@ -856,6 +861,136 @@
     window.addEventListener("resize", syncCanvasSize);
     setTimeout(syncCanvasSize, 50);
     setTimeout(syncCanvasSize, 300);
+
+    async function animateLineSegment(x1, y1, x2, y2, strokeColor, lineWidth, myRunId) {
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = strokeColor || "#1d4ed8";
+      ctx.lineWidth = lineWidth || 2.5;
+      const steps = 14;
+      for (let i = 1; i <= steps; i++) {
+        if (myRunId !== lessonRunId) { ctx.restore(); return; }
+        const t1 = (i - 1) / steps;
+        const t2 = i / steps;
+        ctx.beginPath();
+        ctx.moveTo(x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1);
+        ctx.lineTo(x1 + (x2 - x1) * t2, y1 + (y2 - y1) * t2);
+        ctx.stroke();
+        await sleep(14);
+      }
+      ctx.restore();
+    }
+
+    async function drawBoardShape(kind, myRunId) {
+      const bx = getBoardRightX();
+      const by = noteY + 12;
+
+      if (kind === "2d_set") {
+        // Square (4 equal sides)
+        await animateLineSegment(bx, by, bx + 54, by, "#2563eb", 2.5, myRunId);
+        await animateLineSegment(bx + 54, by, bx + 54, by + 54, "#2563eb", 2.5, myRunId);
+        await animateLineSegment(bx + 54, by + 54, bx, by + 54, "#2563eb", 2.5, myRunId);
+        await animateLineSegment(bx, by + 54, bx, by, "#2563eb", 2.5, myRunId);
+        if (myRunId !== lessonRunId) return;
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillStyle = "#1e3a5f";
+        ctx.fillText("Square (4 equal)", bx - 2, by + 68);
+
+        // Rectangle (longer width)
+        const rx = bx + 78;
+        await animateLineSegment(rx, by + 6, rx + 76, by + 6, "#047857", 2.5, myRunId);
+        await animateLineSegment(rx + 76, by + 6, rx + 76, by + 48, "#047857", 2.5, myRunId);
+        await animateLineSegment(rx + 76, by + 48, rx, by + 48, "#047857", 2.5, myRunId);
+        await animateLineSegment(rx, by + 48, rx, by + 6, "#047857", 2.5, myRunId);
+        if (myRunId !== lessonRunId) return;
+        ctx.fillText("Rectangle", rx + 6, by + 68);
+
+        // Triangle
+        const tx = bx + 178;
+        await animateLineSegment(tx, by + 54, tx + 56, by + 54, "#dc2626", 2.5, myRunId);
+        await animateLineSegment(tx + 56, by + 54, tx + 28, by + 4, "#dc2626", 2.5, myRunId);
+        await animateLineSegment(tx + 28, by + 4, tx, by + 54, "#dc2626", 2.5, myRunId);
+        if (myRunId !== lessonRunId) return;
+        ctx.fillText("Triangle (3)", tx + 6, by + 68);
+
+        // Circle
+        const cx = bx + 275, cy = by + 28;
+        ctx.save();
+        ctx.strokeStyle = "#7c3aed";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#1e3a5f";
+        ctx.fillText("Circle (0 corner)", cx - 28, by + 68);
+        ctx.restore();
+
+        noteY = by + 84;
+        return;
+      }
+
+      if (kind === "cylinder") {
+        const cx = bx + 48, topY = by + 14, h = 54, r = 26;
+        ctx.save();
+        ctx.strokeStyle = "#047857";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(cx, topY, r, 9, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - r, topY);
+        ctx.lineTo(cx - r, topY + h);
+        ctx.moveTo(cx + r, topY);
+        ctx.lineTo(cx + r, topY + h);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx, topY + h, r, 9, 0, 0, Math.PI);
+        ctx.stroke();
+        ctx.fillStyle = "#047857";
+        ctx.font = "bold 12px sans-serif";
+        ctx.fillText("3D Cylinder (2 circle ends + curved wall)", cx + 42, topY + 30);
+        ctx.restore();
+        noteY = topY + h + 26;
+        return;
+      }
+
+      if (kind === "prism_pyramid") {
+        // Triangular Prism
+        const px = bx + 10, py = by + 14;
+        await animateLineSegment(px, py + 44, px + 46, py + 44, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 46, py + 44, px + 23, py + 6, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 23, py + 6, px, py + 44, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 23, py + 6, px + 65, py - 4, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 46, py + 44, px + 88, py + 34, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 65, py - 4, px + 88, py + 34, "#1d4ed8", 2.2, myRunId);
+        if (myRunId !== lessonRunId) return;
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillStyle = "#1e3a5f";
+        ctx.fillText("Triangular Prism", px, py + 60);
+
+        // Square Pyramid
+        const qx = bx + 135, qy = by + 12;
+        const apex = { x: qx + 42, y: qy - 6 };
+        await animateLineSegment(qx, qy + 42, qx + 56, qy + 42, "#dc2626", 2.2, myRunId);
+        await animateLineSegment(qx + 56, qy + 42, qx + 76, qy + 26, "#dc2626", 2.2, myRunId);
+        await animateLineSegment(apex.x, apex.y, qx, qy + 42, "#dc2626", 2.2, myRunId);
+        await animateLineSegment(apex.x, apex.y, qx + 56, qy + 42, "#dc2626", 2.2, myRunId);
+        await animateLineSegment(apex.x, apex.y, qx + 76, qy + 26, "#dc2626", 2.2, myRunId);
+        if (myRunId !== lessonRunId) return;
+        ctx.fillStyle = "#dc2626";
+        ctx.fillText("Square Pyramid (apex at top)", qx, qy + 60);
+
+        noteY = by + 84;
+        return;
+      }
+
+      if (kind === "triangle") {
+        await animateLineSegment(bx, by + 65, bx + 110, by + 65, "#1d4ed8", 2.5, myRunId);
+        await animateLineSegment(bx + 110, by + 65, bx + 55, by + 5, "#047857", 2.5, myRunId);
+        await animateLineSegment(bx + 55, by + 5, bx, by + 65, "#dc2626", 2.5, myRunId);
+        noteY = by + 85;
+      }
+    }
 
     function selectGrade(grade) {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -919,7 +1054,7 @@
     });
 
     function getChaptersForCurrent() {
-      const gMap = GRADE_SUBJECT_CHAPTERS[flowState.selectedGrade] || GRADE_SUBJECT_CHAPTERS["7"];
+      const gMap = GRADE_SUBJECT_CHAPTERS[flowState.selectedGrade] || GRADE_SUBJECT_CHAPTERS["4"];
       return gMap[flowState.selectedSubject] || gMap["Maths"] || [];
     }
 
@@ -959,7 +1094,7 @@
       const g = flowState.selectedGrade;
       const subj = flowState.selectedSubject;
       document.getElementById("subjChaptersTitle").textContent = "Grade " + g + " • " + subj + " — Chapters & Sections";
-      const subjects = Object.keys(GRADE_SUBJECT_CHAPTERS[g] || GRADE_SUBJECT_CHAPTERS["7"]);
+      const subjects = Object.keys(GRADE_SUBJECT_CHAPTERS[g] || GRADE_SUBJECT_CHAPTERS["4"]);
       document.getElementById("subjectSelectorBar").innerHTML = subjects.map(function (s) {
         const active = s === subj;
         return '<button class="pill-btn ' + (active ? "primary" : "") + '" type="button" onclick="selectSubjectInChapters(\'' + s + '\')">' + s + '</button>';
@@ -1155,24 +1290,24 @@
     function setColor(c) { color = c; setTool("pen"); }
     function clearBoard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      noteY = 48;
+      noteY = 44;
       drawPage1BookCard();
     }
 
     async function typeLine(line, fillColor, myRunId) {
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.font = "bold 16px sans-serif";
+      ctx.font = "bold 14.5px sans-serif";
       ctx.fillStyle = fillColor || "#1d4ed8";
       let x = getBoardRightX();
-      const clipped = String(line || "").slice(0, 48);
+      const clipped = String(line || "").slice(0, 56);
       for (let i = 0; i < clipped.length; i++) {
         if (myRunId !== lessonRunId) { ctx.restore(); return; }
         ctx.fillText(clipped[i], x, noteY);
         x += ctx.measureText(clipped[i]).width;
-        await sleep(20);
+        await sleep(18);
       }
-      noteY += 28;
+      noteY += 24;
       ctx.restore();
     }
 
@@ -1191,6 +1326,10 @@
         addMsg(step.title + ": " + step.speakText, "ai");
         await typeLine(step.boardText, step.color, myRunId);
         if (myRunId !== lessonRunId) return;
+        if (step.drawKind) {
+          await drawBoardShape(step.drawKind, myRunId);
+          if (myRunId !== lessonRunId) return;
+        }
         await speakAndWait(step.speakText, myRunId);
         if (myRunId !== lessonRunId) return;
         lessonStepIndex++;
@@ -1243,7 +1382,7 @@
 
       if (wasMidLesson || looksLikeStudentDoubt(text)) {
         const resumeTitle = (cfg.steps[lessonStepIndex] && cfg.steps[lessonStepIndex].title) || "our next step";
-        const reply = "Good question! " + cfg.wordsMeaning + (wasMidLesson ? "\n\nNow continuing from " + resumeTitle + "." : "");
+        const reply = "Good question! " + cfg.wordsMeaning + " " + cfg.symbolAndUse + (wasMidLesson ? "\n\nNow continuing from " + resumeTitle + "." : "");
         addMsg(reply, "ai");
         const myRunId = ++lessonRunId;
         await speakAndWait(reply, myRunId);
@@ -1258,7 +1397,7 @@
         grade: flowState.selectedGrade,
         subject: flowState.selectedSubject,
         answer: text,
-        insight: matched ? "Matched key idea cleanly." : "Try checking the example and giving a short answer."
+        insight: matched ? "Connected with key shape idea." : "Try linking your short answer to the 2D/3D shape features."
       });
       if (matched) {
         flowState.explorerSolved["G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + flowState.selectedChapter] = true;
@@ -1266,8 +1405,8 @@
       saveFlowState();
 
       const feedback = matched
-        ? "Spot on! You got it right for Grade " + flowState.selectedGrade + "."
-        : "Nice try! Check the hint or Page 1 example and give a quick answer.";
+        ? "Nice thinking! You explained a real feature of the shape clearly."
+        : "Good start! Try sharing a short note on sides, corners, or 3D faces/prisms/pyramids.";
       addMsg(feedback, "ai");
       speakAndWait(feedback, lessonRunId);
     }
