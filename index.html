@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Basic Shapes & Cached AI Tutor (?v=29)</title>
+  <title>Whiteboard-Juhu — Juhu AI Tutor & Shapes (?v=31)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -278,7 +278,7 @@
     }
 
     .tutor-panel {
-      width: 265px;
+      width: 270px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 10px;
@@ -288,6 +288,86 @@
       flex-shrink: 0;
       overflow-y: auto;
     }
+
+    /* Fixed Juhu AI Tutor Portrait Card (future live motion avatar slot) */
+    .avatar-card {
+      border: 1px solid #e2e8f0;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .avatar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .avatar-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .avatar-motion-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .avatar-motion-badge.speaking {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .avatar-motion-badge.thinking {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .avatar-stage {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .avatar-stage.speaking {
+      box-shadow: 0 0 0 2px #3b82f6;
+      animation: tutorPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes tutorPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+    .avatar-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .avatar-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: #475569;
+    }
+    .avatar-stage.missing img { display: none; }
+    .avatar-stage.missing .avatar-fallback { display: flex; }
+
     .lesson-box {
       border: 1px solid #e5e7eb;
       background: #fcfcfd;
@@ -395,11 +475,12 @@
       .workspace { flex-direction: column; }
       .tutor-panel {
         width: 100%;
-        max-height: 150px;
+        max-height: 175px;
         border-right: none;
         border-bottom: 1px solid var(--border);
         padding: 6px 8px;
       }
+      .avatar-stage { height: 110px; }
       .chat-panel {
         width: 100%;
         height: 180px;
@@ -432,7 +513,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Grade 4 • Maths • Ch 1 • v29</span>
+        <span id="subBanner">Grade 4 • Maths • Ch 1 • v31</span>
       </div>
     </div>
 
@@ -461,6 +542,25 @@
 
   <main class="workspace" id="homeView">
     <aside class="tutor-panel">
+      <div class="avatar-card" id="tutorAvatarCard">
+        <div class="avatar-header">
+          <span class="avatar-name">Juhu AI Tutor</span>
+          <span class="avatar-motion-badge" id="avatarMotionBadge">Ready</span>
+        </div>
+        <div class="avatar-stage" id="tutorAvatarStage" data-motion-slot="juhu-live-avatar">
+          <img
+            id="tutorPortraitImg"
+            src="juhu-tutor.png"
+            alt="Juhu AI Tutor"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="avatar-fallback">
+            <strong>Juhu AI Tutor</strong>
+            <span>Add <code>juhu-tutor.png</code> in repo root to display tutor portrait</span>
+          </div>
+        </div>
+      </div>
+
       <div class="lesson-box" id="lessonCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
           <div class="lesson-tag" id="lessonTag">GRADE 4 • MATHS • CH 1</div>
@@ -541,8 +641,8 @@
     </div>
   </div>
 
-  <script src="grade4-chapters.js?v=29"></script>
-  <script src="grade7-chapters.js?v=29"></script>
+  <script src="grade4-chapters.js?v=31"></script>
+  <script src="grade7-chapters.js?v=31"></script>
   <script>
     window.onerror = function (msg, url, line) {
       var b = document.getElementById("errorBanner");
@@ -553,8 +653,27 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v29";
+    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v31";
     const MODEL_NAME = "gemini-2.5-flash";
+
+    // Hook for future live AI motion avatar integration
+    function setTutorMotionState(mode) {
+      const stage = document.getElementById("tutorAvatarStage");
+      const badge = document.getElementById("avatarMotionBadge");
+      if (!stage || !badge) return;
+      stage.dataset.motionState = mode;
+      stage.classList.toggle("speaking", mode === "speaking");
+      badge.classList.remove("speaking", "thinking");
+      if (mode === "speaking") {
+        badge.textContent = "Speaking";
+        badge.classList.add("speaking");
+      } else if (mode === "thinking") {
+        badge.textContent = "Thinking";
+        badge.classList.add("thinking");
+      } else {
+        badge.textContent = "Ready";
+      }
+    }
 
     const BUILTIN_CHAPTERS = {
       "4": {
@@ -579,15 +698,15 @@
           hintSummary: "Ch 1: Basic Shapes (Square, Rectangle, Triangle, Circle)",
           wordsMeaning: "Basic 2D Shapes & Why Named: Square = 4 equal sides; Rectangle = opposite sides equal; Triangle = 3 sides & 3 corners; Circle = round curve, 0 corners.",
           symbolAndUse: "3D Solids: Prism has 2 matching bases; Pyramid has triangular faces meeting at 1 top point (Apex).",
-          example: "Left: Basic shapes & Summary card below. Right: 2D & 3D shapes with plenty of space.",
+          example: "Left: Juhu Tutor & Summary below. Right: 2x2 Basic Shapes grid & 3D solids below.",
           question: "Ask 'teach me about rectangle', 'triangle', or 'circle', or answer: How is a Rectangle different from a Square?",
           hint: "A Rectangle has 4 corners and opposite sides equal (length and breadth), while a Square has all 4 sides equal.",
           pageCard: { badge: "PAGE 1 • SHAPES AROUND US", heading: "Basic & 3D Shapes", caption: "Square, Rect, Tri, Circle" },
           steps: [
-            { title: "Basic Shapes", speakText: "Let us start with basic 2D shapes: Square has 4 equal sides, Rectangle has opposite sides equal.", boardText: "Basic Shapes: Square (4 equal), Rectangle (opp. equal)", fontStyle: "title", color: "#1f2937" },
-            { title: "Triangle & Circle", speakText: "A Triangle has 3 sides and 3 corners, while a Circle is round with zero corners.", boardText: "• Triangle: 3 sides, 3 corners | Circle: round, 0 corners", fontStyle: "body", color: "#374151", drawKind: "basic_four_shapes" },
-            { title: "Prism & Pyramid", speakText: "On the right below, a Prism has two matching bases and a Pyramid tapers to one top apex.", boardText: "• Prism: 2 matching bases | Pyramid: 1 top apex", fontStyle: "body", color: "#374151" },
-            { title: "Summary", speakText: "Here is a neat summary right below our explanation.", boardText: "• Always count sides, corners, and matching bases", fontStyle: "body", color: "#374151", drawKind: "aha_summary_card" },
+            { title: "Basic Shapes", speakText: "Hello! I am Juhu. Let us start with basic 2D shapes: Square has 4 equal sides, Rectangle has opposite sides equal.", boardText: "Basic 2D Shapes (Why Named)", fontStyle: "title", color: "#1f2937" },
+            { title: "Square & Rectangle", speakText: "A Square has four equal straight sides, while a Rectangle has opposite sides equal.", boardText: "• Square: 4 equal sides | Rect: opp. equal", fontStyle: "body", color: "#374151", drawKind: "basic_four_shapes" },
+            { title: "Triangle & Circle", speakText: "A Triangle has 3 sides and 3 corners, while a Circle is round with zero corners.", boardText: "• Triangle: 3 sides, 3 corners | Circle: 0 corners", fontStyle: "body", color: "#374151" },
+            { title: "3D Solids", speakText: "Below the 2D shapes, a Prism has two matching bases and a Pyramid tapers to one top apex.", boardText: "• Prism: 2 bases | Pyramid: 1 top apex", fontStyle: "body", color: "#374151", drawKind: "aha_summary_card" },
             { title: "Your Turn", speakText: "Ask me to teach you about rectangle, triangle, circle, or any other shape!", boardText: "Ask: 'Teach me about rectangle / triangle / circle'", fontStyle: "accent", color: "#2563eb" }
           ]
         }
@@ -724,8 +843,8 @@
 
     const GRADE_SUBJECT_CHAPTERS = Object.assign({}, BUILTIN_CHAPTERS, window.GRADE_CHAPTERS || {});
     const GRADE_PROMPTS = {
-      "4": Object.assign({}, BUILTIN_PROMPTS["4"], (window.GRADE_PROMPTS && window.GRADE_PROMPTS["4"]) || {}),
-      "7": Object.assign({}, BUILTIN_PROMPTS["7"], (window.GRADE_PROMPTS && window.GRADE_PROMPTS["7"]) || {})
+      "4": Object.assign({}, (window.GRADE_PROMPTS && window.GRADE_PROMPTS["4"]) || {}, BUILTIN_PROMPTS["4"]),
+      "7": Object.assign({}, (window.GRADE_PROMPTS && window.GRADE_PROMPTS["7"]) || {}, BUILTIN_PROMPTS["7"])
     };
     const SECTIONS = ["Explorer", "Builder", "Challenger", "Practice", "Mastery"];
 
@@ -788,7 +907,7 @@
       const cfg = getPromptConfig();
       document.getElementById("gradeChapterHint").textContent = "Grade " + flowState.selectedGrade + " • " + cfg.hintSummary;
       const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
-      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v29";
+      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v31";
       document.getElementById("lessonTag").textContent = "GRADE " + flowState.selectedGrade + " • " + flowState.selectedSubject.toUpperCase();
       document.getElementById("lessonBody").innerHTML =
         "<strong>" + cfg.wordsMeaning + "</strong><br /><br />" +
@@ -808,7 +927,6 @@
       return flowState.showPage1Image ? 195 : 24;
     }
 
-    // Well-separated right-side drawing column so shapes never touch or hide text on the left
     function getShapesColX() {
       const sx = getTextStartX();
       return Math.max(sx + 345, Math.round(canvas.width * 0.49));
@@ -874,7 +992,6 @@
       ctx.restore();
     }
 
-    // Draws Summary card directly BELOW the explanation notes on the left
     function drawSummaryCardBelowExplanation(atY) {
       const sx = getTextStartX();
       const cardW = 305, cardH = 122;
@@ -882,6 +999,7 @@
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(sx - 2, cardY - 2, cardW + 4, cardH + 4);
       ctx.fillStyle = "#fef9c3";
       ctx.strokeStyle = "#facc15";
       ctx.lineWidth = 1.4;
@@ -899,58 +1017,58 @@
       return cardY + cardH;
     }
 
-    // Draws the 4 basic shapes (Square, Rectangle, Triangle, Circle) + 3D Prism & Pyramid on the right side
     function drawBasicAnd3DShapesInstant() {
       const rx = getShapesColX();
-      const topY = 42;
+      const topY = 38;
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.font = "700 23px 'Caveat', cursive";
+      ctx.clearRect(rx - 8, 10, Math.max(240, canvas.width - rx + 8), canvas.height - 10);
+
+      ctx.font = "700 24px 'Caveat', cursive";
       ctx.fillStyle = "#1f2937";
       ctx.fillText("Basic 2D Shapes (Why Named)", rx, topY);
 
-      // 1. Square (4 equal sides)
-      const s1x = rx, s1y = topY + 14, s1 = 56;
-      drawSegmentInstant(s1x, s1y, s1x + s1, s1y, "#2563eb", 2.3, false);
-      drawSegmentInstant(s1x + s1, s1y, s1x + s1, s1y + s1, "#2563eb", 2.3, false);
-      drawSegmentInstant(s1x + s1, s1y + s1, s1x, s1y + s1, "#2563eb", 2.3, false);
-      drawSegmentInstant(s1x, s1y + s1, s1x, s1y, "#2563eb", 2.3, false);
-      ctx.font = "15px 'Patrick Hand', cursive";
+      const col2X = rx + 175;
+      const row1Y = topY + 14;
+      const row2Y = topY + 106;
+
+      const s1 = 54;
+      drawSegmentInstant(rx, row1Y, rx + s1, row1Y, "#2563eb", 2.3, false);
+      drawSegmentInstant(rx + s1, row1Y, rx + s1, row1Y + s1, "#2563eb", 2.3, false);
+      drawSegmentInstant(rx + s1, row1Y + s1, rx, row1Y + s1, "#2563eb", 2.3, false);
+      drawSegmentInstant(rx, row1Y + s1, rx, row1Y, "#2563eb", 2.3, false);
+      ctx.font = "16px 'Patrick Hand', cursive";
       ctx.fillStyle = "#1f2937";
-      ctx.fillText("Square (4 equal)", s1x - 2, s1y + s1 + 16);
+      ctx.fillText("Square (4 equal sides)", rx, row1Y + s1 + 17);
 
-      // 2. Rectangle (longer width, shorter height)
-      const r2x = rx + 82, r2y = topY + 20, rw = 78, rh = 44;
-      drawSegmentInstant(r2x, r2y, r2x + rw, r2y, "#047857", 2.3, false);
-      drawSegmentInstant(r2x + rw, r2y, r2x + rw, r2y + rh, "#047857", 2.3, false);
-      drawSegmentInstant(r2x + rw, r2y + rh, r2x, r2y + rh, "#047857", 2.3, false);
-      drawSegmentInstant(r2x, r2y + rh, r2x, r2y, "#047857", 2.3, false);
-      ctx.fillText("Rectangle (opp.=)", r2x, r2y + rh + 22);
+      const rw = 88, rh = 46;
+      drawSegmentInstant(col2X, row1Y + 4, col2X + rw, row1Y + 4, "#047857", 2.3, false);
+      drawSegmentInstant(col2X + rw, row1Y + 4, col2X + rw, row1Y + 4 + rh, "#047857", 2.3, false);
+      drawSegmentInstant(col2X + rw, row1Y + 4 + rh, col2X, row1Y + 4 + rh, "#047857", 2.3, false);
+      drawSegmentInstant(col2X, row1Y + 4 + rh, col2X, row1Y + 4, "#047857", 2.3, false);
+      ctx.fillText("Rectangle (opp. equal)", col2X, row1Y + s1 + 17);
 
-      // 3. Triangle (3 sides)
-      const t3x = rx + 184, t3y = topY + 68;
-      drawSegmentInstant(t3x, t3y, t3x + 62, t3y, "#dc2626", 2.3, false);
-      drawSegmentInstant(t3x + 62, t3y, t3x + 31, t3y - 54, "#dc2626", 2.3, false);
-      drawSegmentInstant(t3x + 31, t3y - 54, t3x, t3y, "#dc2626", 2.3, false);
-      ctx.fillText("Triangle (3 sides)", t3x - 2, t3y + 18);
+      const tBaseY = row2Y + 54;
+      drawSegmentInstant(rx, tBaseY, rx + 64, tBaseY, "#dc2626", 2.3, false);
+      drawSegmentInstant(rx + 64, tBaseY, rx + 32, row2Y, "#dc2626", 2.3, false);
+      drawSegmentInstant(rx + 32, row2Y, rx, tBaseY, "#dc2626", 2.3, false);
+      ctx.fillText("Triangle (3 sides)", rx, tBaseY + 17);
 
-      // 4. Circle (round, 0 corners)
-      const c4x = rx + 292, c4y = topY + 42, cr = 29;
+      const cX = col2X + 34, cY = row2Y + 27, cr = 27;
       ctx.strokeStyle = "#6d28d9";
       ctx.lineWidth = 2.3;
       ctx.beginPath();
-      ctx.arc(c4x, c4y, cr, 0, Math.PI * 2);
+      ctx.arc(cX, cY, cr, 0, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = "#1f2937";
-      ctx.fillText("Circle (0 corner)", c4x - 32, c4y + cr + 16);
+      ctx.fillText("Circle (round, 0 corners)", col2X, tBaseY + 17);
 
-      // Lower right: Prism & Pyramid
-      const solidTop = topY + 125;
-      ctx.font = "700 23px 'Caveat', cursive";
+      const solidTop = topY + 216;
+      ctx.font = "700 24px 'Caveat', cursive";
       ctx.fillText("3D Solids: Prism vs Pyramid", rx, solidTop);
 
-      const px = rx + 8, py = solidTop + 34, pw = 88, ph = 76, dx = 26, dy = -20;
+      const px = rx + 6, py = solidTop + 44, pw = 88, ph = 74, dx = 26, dy = -20;
       drawSegmentInstant(px, py, px + pw, py, "#2563eb", 2.2, false);
       drawSegmentInstant(px + pw, py, px + pw, py + ph, "#2563eb", 2.2, false);
       drawSegmentInstant(px + pw, py + ph, px, py + ph, "#2563eb", 2.2, false);
@@ -966,8 +1084,8 @@
       ctx.font = "18px 'Caveat', cursive";
       ctx.fillText("Prism (2 bases)", px + 8, py + ph + 20);
 
-      const qx = rx + 165, qy = solidTop + 92, qw = 94, qd = 28;
-      const apex = { x: qx + qw / 2 + 12, y: solidTop + 10 };
+      const qx = col2X, qy = solidTop + 104, qw = 94, qd = 28;
+      const apex = { x: qx + qw / 2 + 12, y: solidTop + 26 };
       drawSegmentInstant(qx, qy, qx + qw, qy, "#6d28d9", 2.2, false);
       drawSegmentInstant(qx + qw, qy, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.9, false);
       drawSegmentInstant(qx + qd, qy - qd * 0.6, qx + qw + qd, qy - qd * 0.6, "#6b7280", 1.6, true);
@@ -1065,7 +1183,7 @@
       if (kind === "basic_four_shapes") {
         drawBasicAnd3DShapesInstant();
       } else if (kind === "aha_summary_card") {
-        drawSummaryCardBelowExplanation(noteY + 24);
+        drawSummaryCardBelowExplanation(noteY + 34);
       } else if (kind === "aha_triangle") {
         const rightColX = getShapesColX();
         const tx = rightColX + 30, ty = 175;
@@ -1075,7 +1193,6 @@
       }
     }
 
-    // Draws any taught/asked shape cleanly in the right-hand column without hiding explanation text
     function drawTaughtShapeOnRight(shapeKey, titleText, bullets) {
       const rx = getShapesColX();
       const topY = 38;
@@ -1234,6 +1351,7 @@
 
     function selectGrade(grade) {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      setTutorMotionState("idle");
       lessonRunId++;
       isLessonPlaying = false;
       lessonStepIndex = 0;
@@ -1424,29 +1542,36 @@
     function toggleVoice() {
       voiceOn = !voiceOn;
       document.getElementById("voiceToggleBtn").textContent = voiceOn ? "🔊" : "🔇";
-      if (!voiceOn && ("speechSynthesis" in window)) window.speechSynthesis.cancel();
+      if (!voiceOn && ("speechSynthesis" in window)) {
+        window.speechSynthesis.cancel();
+        setTutorMotionState("idle");
+      }
     }
 
     function speakAndWait(text, myRunId) {
       return new Promise(function (resolve) {
         if (!voiceOn || !("speechSynthesis" in window)) {
-          setTimeout(resolve, 500);
+          setTutorMotionState("idle");
+          setTimeout(resolve, 450);
           return;
         }
         window.speechSynthesis.cancel();
+        setTutorMotionState("speaking");
         const u = new SpeechSynthesisUtterance(text);
         u.lang = flowState.selectedSubject === "Hindi" ? "hi-IN" : "en-IN";
         u.rate = 0.9;
-        u.onend = function () { resolve(); };
-        u.onerror = function () { resolve(); };
+        u.onend = function () { setTutorMotionState("idle"); resolve(); };
+        u.onerror = function () { setTutorMotionState("idle"); resolve(); };
         window.speechSynthesis.speak(u);
 
         const guard = setInterval(function () {
           if (myRunId !== lessonRunId) {
             window.speechSynthesis.cancel();
+            setTutorMotionState("idle");
             clearInterval(guard);
             resolve();
           } else if (!window.speechSynthesis.speaking) {
+            setTutorMotionState("idle");
             clearInterval(guard);
             resolve();
           }
@@ -1460,6 +1585,7 @@
         lessonRunId++;
         isLessonPlaying = false;
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        setTutorMotionState("idle");
         updateLessonProgressUI();
         return true;
       }
@@ -1560,11 +1686,12 @@
       }
 
       isLessonPlaying = false;
+      setTutorMotionState("idle");
       updateLessonProgressUI();
     }
 
     function startSlowLesson() {
-      renderStaticBoard();
+      clearBoard();
       lessonStepIndex = 0;
       runLessonFromCurrentStep();
     }
@@ -1620,7 +1747,7 @@
       const key = getApiKey();
       if (!key) return null;
       try {
-        const prompt = "You are a patient Grade " + flowState.selectedGrade + " geometry teacher on Whiteboard-Juhu. A student asked: \"" + userText + "\". Actually TEACH the concept clearly (do not just say 'nice thinking'). Return ONLY JSON: {\"title\":\"Short Heading\",\"bullets\":[\"• key fact 1\",\"• key fact 2\",\"• key fact 3\"],\"speak\":\"2 clear teaching sentences\"}";
+        const prompt = "You are Juhu, a warm Grade " + flowState.selectedGrade + " geometry teacher on Whiteboard-Juhu. A student asked: \"" + userText + "\". Actually TEACH the concept clearly. Return ONLY JSON: {\"title\":\"Short Heading\",\"bullets\":[\"• key fact 1\",\"• key fact 2\",\"• key fact 3\"],\"speak\":\"2 clear teaching sentences\"}";
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME + ":generateContent?key=" + encodeURIComponent(key), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1653,7 +1780,6 @@
       const shapeKey = detectShapeKey(text);
       const cacheLookupKey = shapeKey ? ("shape::" + shapeKey) : ("q::" + normKey);
 
-      // 1. Check stored Q&A cache first so we don't call Gemini API again for known questions/shapes
       if (flowState.qaCache[cacheLookupKey]) {
         const cached = flowState.qaCache[cacheLookupKey];
         if (cached.shapeKey) {
@@ -1668,9 +1794,9 @@
         return;
       }
 
-      // 2. Teach shapes or answer questions properly (never misclassify "teach me about X" as a student quiz answer)
       if (shapeKey || isTeachingOrQuestionIntent(text)) {
         const info = shapeKey ? SHAPE_LIBRARY[shapeKey] : null;
+        setTutorMotionState("thinking");
         document.getElementById("tutorState").textContent = "● Teaching...";
 
         let title = info ? (info.name + " — Teaching") : "Geometry Explanation";
@@ -1681,7 +1807,6 @@
         ];
         let speakMsg = info ? info.speak : (cfg.wordsMeaning + " " + cfg.symbolAndUse);
 
-        // Only call Gemini API if we need extra details or a custom non-library question
         const aiData = await fetchGeminiTeachingAnswer(text, shapeKey);
         if (aiData && aiData.speak) {
           title = aiData.title || title;
@@ -1719,7 +1844,6 @@
         return;
       }
 
-      // 3. Genuine short student answer to a lesson prompt
       const hasShapeWord = /side|corner|equal|base|apex|round|face|edge|line|angle|point/i.test(text);
       flowState.thinkingLog.unshift({
         grade: flowState.selectedGrade,
