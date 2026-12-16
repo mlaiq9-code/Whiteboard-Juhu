@@ -1,0 +1,53 @@
+window.GRADE_CHAPTERS = window.GRADE_CHAPTERS || {};
+window.GRADE_PROMPTS = window.GRADE_PROMPTS || {};
+
+window.GRADE_CHAPTERS["7"] = {
+  "Maths": [
+    "Chapter 7: A Tale of Three Intersecting Lines",
+    "Chapter 1: Large Numbers Around Us",
+    "Chapter 2: Arithmetic Expressions"
+  ],
+  "Science": ["Chapter 1: The Ever-Evolving World of Science", "Chapter 2: Exploring Substances"],
+  "Social": ["Chapter 1: Geographical Diversity of India", "Chapter 2: Understanding Markets"],
+  "English": ["Unit 1: Learning Together", "Unit 2: Wit & Wisdom"],
+  "Hindi": ["पाठ 1: मातृभूमि", "पाठ 2: चिड़िया की बच्ची"]
+};
+
+window.GRADE_PROMPTS["7"] = window.GRADE_PROMPTS["7"] || {};
+window.GRADE_PROMPTS["7"]["Maths"] = {
+  hintSummary: "Ch 7: Intersecting Lines",
+  wordsMeaning: "Words Meaning: Intersecting lines cross each other; vertices are the corner points where two sides meet.",
+  symbolAndUse: "How to Use: Three straight lines meeting at three non-collinear points form a triangle.",
+  example: "Example: Arrows point to the three corner vertices forming Triangle ABC.",
+  question: "Your Turn (Short Answer): Lines p, q, and r cross at three non-collinear points X, Y, and Z. What shape forms and what are its vertices?",
+  hint: "Check the three non-collinear crossing points X, Y, and Z—they enclose a triangle.",
+  pageCard: {
+    badge: "GRADE 7 • CH 7",
+    heading: "Intersecting Lines",
+    caption: "3 lines -> Triangle",
+    shape: "triangle"
+  },
+  steps: [
+    {
+      title: "Step 1: Key Words",
+      speakText: "Intersecting lines cross each other, and vertices are the corner points where two sides meet.",
+      boardText: "1. Intersecting = crossing | Vertices = corners",
+      color: "#1d4ed8",
+      showPage1: true
+    },
+    {
+      title: "Step 2: Triangle Example with Pointers",
+      speakText: "Arrows point to the three corners where the lines meet to form a triangle.",
+      boardText: "2. Example: 3 corner pointers -> Triangle",
+      color: "#047857",
+      drawKind: "triangle_labeled"
+    },
+    {
+      title: "Step 3: Your Short Question",
+      speakText: "Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms and what are its vertices?",
+      boardText: "3. Your Turn: X, Y, Z -> Shape & vertices?",
+      color: "#dc2626"
+    }
+  ],
+  checkKeywords: ["triangle", "x", "y", "z"]
+};
