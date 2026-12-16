@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Specific Answers & Cached AI Tutor (?v=32)</title>
+  <title>Whiteboard-Juhu — Grade-Scoped Tutor Rules (?v=34)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -512,7 +512,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Grade 4 • Maths • Ch 1 • v32</span>
+        <span id="subBanner">Grade 4 • Maths • Ch 1 • v34</span>
       </div>
     </div>
 
@@ -584,21 +584,21 @@
         <div class="color-dot" style="background:#1f2937" onclick="setColor('#1f2937')"></div>
         <div class="color-dot" style="background:#2563eb" onclick="setColor('#2563eb')"></div>
         <div class="color-dot" style="background:#dc2626" onclick="setColor('#dc2626')"></div>
-        <button class="tool-btn" type="button" onclick="clearBoard()">Clear</button>
+        <button class="tool-btn" type="button" onclick="askBeforeClearBoard()">Clear</button>
       </div>
     </section>
 
     <section class="chat-panel">
       <div class="chat-header">
-        <span>Ask Specific Questions</span>
+        <span>In-Class Q&amp;A (Grade-Scoped)</span>
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Ask a specific question like "what is radius?", "what is diameter?", or "teach me about rectangle". Answers stay focused on what you asked and save to memory!</div>
+        <div class="msg ai">Hi! I'm Juhu. Ask questions within your current grade and chapter—like "what is radius?" or "can a triangle's 3 sides be same or different?". Off-scope or inappropriate questions stay outside class scope.</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="What is radius? Teach me about rectangle..." required />
+        <input id="promptInput" type="text" placeholder="Ask a question in your class scope..." required />
         <button class="send-btn" type="submit">Send</button>
       </form>
     </section>
@@ -609,7 +609,7 @@
       <div class="page-nav-left">
         <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
         <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title" id="subjChaptersTitle">Grade 4 • Maths — Chapters & Sections</span>
+        <span class="page-title" id="subjChaptersTitle">Grade 4 • Maths — Chapters &amp; Sections</span>
       </div>
     </div>
     <div class="card">
@@ -623,7 +623,7 @@
       <div class="page-nav-left">
         <button class="pill-btn" type="button" onclick="goBack()">← Back</button>
         <button class="pill-btn primary" type="button" onclick="navigateTo('home')">🏠 Home</button>
-        <span class="page-title">Child Thinking Process & Future Teaching Notes</span>
+        <span class="page-title">Child Thinking Process &amp; Future Teaching Notes</span>
       </div>
     </div>
     <div class="card" id="thinkingLogContainer"></div>
@@ -640,8 +640,8 @@
     </div>
   </div>
 
-  <script src="grade4-chapters.js?v=32"></script>
-  <script src="grade7-chapters.js?v=32"></script>
+  <script src="grade4-chapters.js?v=34"></script>
+  <script src="grade7-chapters.js?v=34"></script>
   <script>
     window.onerror = function (msg, url, line) {
       var b = document.getElementById("errorBanner");
@@ -652,7 +652,7 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v32";
+    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v34";
     const MODEL_NAME = "gemini-2.5-flash";
 
     function setTutorMotionState(mode) {
@@ -693,11 +693,11 @@
     const BUILTIN_PROMPTS = {
       "4": {
         "Maths": {
-          hintSummary: "Ch 1: Basic Shapes (Square, Rectangle, Triangle, Circle)",
+          hintSummary: "Ch 1: Shapes Around Us",
           wordsMeaning: "Basic 2D Shapes & Why Named: Square = 4 equal sides; Rectangle = opposite sides equal; Triangle = 3 sides & 3 corners; Circle = round curve, 0 corners.",
           symbolAndUse: "3D Solids: Prism has 2 matching bases; Pyramid has triangular faces meeting at 1 top point (Apex).",
           example: "Left: Juhu Tutor & Summary below. Right: 2x2 Basic Shapes grid & 3D solids below.",
-          question: "Ask a specific question like 'what is radius?' or 'teach me about rectangle'.",
+          question: "Ask an in-grade question—like 'what is radius?' or 'can a triangle's 3 sides be same or different?'.",
           hint: "A radius is a straight line from the center of a circle to any point on its outer edge.",
           pageCard: { badge: "PAGE 1 • SHAPES AROUND US", heading: "Basic & 3D Shapes", caption: "Square, Rect, Tri, Circle" },
           steps: [
@@ -705,7 +705,7 @@
             { title: "Square & Rectangle", speakText: "A Square has four equal straight sides, while a Rectangle has opposite sides equal.", boardText: "• Square: 4 equal sides | Rect: opp. equal", fontStyle: "body", color: "#374151", drawKind: "basic_four_shapes" },
             { title: "Triangle & Circle", speakText: "A Triangle has 3 sides and 3 corners, while a Circle is round with zero corners.", boardText: "• Triangle: 3 sides, 3 corners | Circle: 0 corners", fontStyle: "body", color: "#374151" },
             { title: "3D Solids", speakText: "Below the 2D shapes, a Prism has two matching bases and a Pyramid tapers to one top apex.", boardText: "• Prism: 2 bases | Pyramid: 1 top apex", fontStyle: "body", color: "#374151", drawKind: "aha_summary_card" },
-            { title: "Your Turn", speakText: "Ask me a specific question like what is radius, or teach me about rectangle!", boardText: "Ask: 'What is radius?' or 'Teach me about rectangle'", fontStyle: "accent", color: "#2563eb" }
+            { title: "Your Turn", speakText: "Ask any question within your class topic—I will pause and answer you right away!", boardText: "Ask a question in your grade scope!", fontStyle: "accent", color: "#2563eb" }
           ]
         }
       },
@@ -715,7 +715,7 @@
           wordsMeaning: "Intersecting lines cross each other; vertices are corner points where two sides meet.",
           symbolAndUse: "Three straight lines crossing at three non-collinear points form a triangle.",
           example: "Left: Key concepts & Summary. Right: Triangle with vertices.",
-          question: "Ask about any shape or answer: Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms?",
+          question: "Ask about your Grade 7 topic or answer: Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms?",
           hint: "Three non-collinear crossing lines form a triangle with vertices X, Y, and Z.",
           pageCard: { badge: "GRADE 7 • CH 7", heading: "Intersecting Lines", caption: "3 lines -> Triangle" },
           steps: [
@@ -728,20 +728,29 @@
       }
     };
 
-    // Specific term answers first (only what the child asked—no unrelated 2D/3D dumps)
-    const TERM_LIBRARY = {
+    const SPECIFIC_QA_LIBRARY = {
+      triangle_sides_same_or_different: {
+        visualKey: "triangle_sides",
+        title: "Can a Triangle's 3 Sides Be Same or Different?",
+        bullets: [
+          "• YES, all 3 sides can be the SAME length (equilateral)",
+          "• YES, they can be DIFFERENT lengths (all 3 different, or 2 same + 1 different)",
+          "• As long as 3 straight sides close at 3 corners, it is a triangle"
+        ],
+        speak: "Yes! A triangle's three sides can all be the same length, or they can be different lengths—either two the same and one different, or all three different. What matters is that three straight sides meet at three corners to form a closed shape."
+      },
       radius: {
-        shapeKey: "radius",
+        visualKey: "radius",
         title: "What is Radius?",
         bullets: [
           "• Straight line from the center of a circle to its edge",
           "• Every radius of the same circle has the exact same length",
           "• Half of the diameter (2 x radius = diameter)"
         ],
-        speak: "A radius is a straight line going from the center of a circle to any point on its outer edge. Every radius in the same circle is equal in length."
+        speak: "A radius is a straight line going from the center of a circle to any point on its outer edge. Every radius in the same circle has the exact same length."
       },
       diameter: {
-        shapeKey: "diameter",
+        visualKey: "diameter",
         title: "What is Diameter?",
         bullets: [
           "• Straight line passing through the center from edge to edge",
@@ -751,22 +760,22 @@
         speak: "A diameter is a straight line that goes all the way across a circle from one edge to the other, passing right through the center."
       },
       perimeter: {
-        shapeKey: "perimeter",
+        visualKey: "perimeter",
         title: "What is Perimeter?",
         bullets: [
           "• Total length around the outside boundary of a flat shape",
           "• Found by adding all outer side lengths together"
         ],
-        speak: "Perimeter is the total distance all the way around the outside edge of a flat shape."
+        speak: "Perimeter is the total length all the way around the outside edge of a flat shape."
       },
       area: {
-        shapeKey: "area",
+        visualKey: "area",
         title: "What is Area?",
         bullets: [
           "• Amount of flat surface covered inside a shape",
           "• Measured in square units (like sq cm)"
         ],
-        speak: "Area is how much flat space is inside a shape's boundary, measured in square units."
+        speak: "Area is how much flat space is covered inside a shape's boundary."
       }
     };
 
@@ -778,7 +787,7 @@
           "• 4 corners (right angles, 90 deg each)",
           "• Example: chessboard square or window pane"
         ],
-        speak: "A square is a flat shape with four straight sides of equal length and four square corners."
+        speak: "A square has four straight sides of equal length and four square corners."
       },
       rectangle: {
         name: "Rectangle",
@@ -884,6 +893,41 @@
     }
     loadFlowState();
 
+    // Teaching Rule: block inappropriate or out-of-grade-scope questions cleanly
+    function evaluateGradeScope(text) {
+      const t = String(text || "").toLowerCase();
+
+      const inappropriatePatterns = [
+        /\b(sex|sexual|nude|naked|porn|xxx|kill|suicide|self.?harm|murder|weapon|gun|bomb|drugs|weed|cocaine|alcohol|beer|cigarette|smoke|vape|hate|slur|stupid|idiot|shut up)\b/i
+      ];
+      if (inappropriatePatterns.some(function (rx) { return rx.test(t); })) {
+        return {
+          allowed: false,
+          reason: "inappropriate",
+          reply: "Let's keep our chat respectful and focused on classwork. Ask a question about your current Grade " + flowState.selectedGrade + " lesson."
+        };
+      }
+
+      const advancedOutOfScope = /\b(calculus|derivative|derivatives|integral|integrals|differentiation|integration|trigonometry|sine|cosine|tangent|matrix|matrices|logarithm|eigenvalue|quantum|stock market|crypto|loan|mortgage|politics|election)\b/i;
+      if (advancedOutOfScope.test(t)) {
+        return {
+          allowed: false,
+          reason: "out_of_grade",
+          reply: "That topic is outside Grade " + flowState.selectedGrade + " scope right now. Let's stay with our Grade " + flowState.selectedGrade + " (" + flowState.selectedChapter + ") topic!"
+        };
+      }
+
+      if (flowState.selectedGrade === "4" && /\b(quadratic|polynomial|algebraic equation|linear equation|pythagoras|integer multiplication|rational number)\b/i.test(t)) {
+        return {
+          allowed: false,
+          reason: "out_of_grade",
+          reply: "That belongs to a higher grade level. Right now we're working in Grade 4 (" + flowState.selectedChapter + ")—ask me a question about shapes or your Grade 4 chapter!"
+        };
+      }
+
+      return { allowed: true };
+    }
+
     function normalizeQuestionKey(q) {
       return String(q || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     }
@@ -896,6 +940,7 @@
     let lessonRunId = 0;
     let isLessonPlaying = false;
     let lessonStepIndex = 0;
+    let pendingClearConfirm = false;
 
     function updateLessonProgressUI() {
       const cfg = getPromptConfig();
@@ -920,7 +965,7 @@
       const cfg = getPromptConfig();
       document.getElementById("gradeChapterHint").textContent = "Grade " + flowState.selectedGrade + " • " + cfg.hintSummary;
       const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
-      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v32";
+      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v34";
       document.getElementById("lessonTag").textContent = "GRADE " + flowState.selectedGrade + " • " + flowState.selectedSubject.toUpperCase();
       document.getElementById("lessonBody").innerHTML =
         "<strong>" + cfg.wordsMeaning + "</strong><br /><br />" +
@@ -1206,164 +1251,100 @@
       }
     }
 
-    function drawSpecificDiagramOnRight(shapeKey, titleText, bullets) {
+    function drawSpecificDiagramOnRight(visualKey, titleText, bullets) {
       const rx = getShapesColX();
       const topY = 38;
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.clearRect(rx - 8, topY - 24, Math.max(200, canvas.width - rx + 8), canvas.height - topY + 24);
 
       ctx.fillStyle = "#1f2937";
-      ctx.font = "700 26px 'Caveat', cursive";
+      ctx.font = "700 25px 'Caveat', cursive";
       ctx.fillText(titleText, rx, topY);
 
-      ctx.font = "19px 'Patrick Hand', cursive";
+      ctx.font = "18px 'Patrick Hand', cursive";
       ctx.fillStyle = "#374151";
       (bullets || []).slice(0, 3).forEach(function (line, i) {
-        ctx.fillText(line.slice(0, 44), rx, topY + 28 + i * 24);
+        ctx.fillText(line.slice(0, 44), rx, topY + 26 + i * 22);
       });
 
-      const cx = rx + 115;
-      const cy = topY + 185;
+      const cy = topY + 188;
       ctx.setLineDash([]);
 
-      if (shapeKey === "radius") {
-        const r = 60;
+      if (visualKey === "triangle_sides") {
+        const x1 = rx + 20, y1 = cy + 36;
+        drawSegmentInstant(x1, y1, x1 + 76, y1, "#2563eb", 2.3, false);
+        drawSegmentInstant(x1 + 76, y1, x1 + 38, y1 - 66, "#2563eb", 2.3, false);
+        drawSegmentInstant(x1 + 38, y1 - 66, x1, y1, "#2563eb", 2.3, false);
+        ctx.font = "17px 'Caveat', cursive";
+        ctx.fillStyle = "#2563eb";
+        ctx.fillText("All 3 same", x1 + 10, y1 + 20);
+
+        const x2 = rx + 145, y2 = cy + 36;
+        drawSegmentInstant(x2, y2, x2 + 96, y2, "#047857", 2.3, false);
+        drawSegmentInstant(x2 + 96, y2, x2 + 28, y2 - 72, "#dc2626", 2.3, false);
+        drawSegmentInstant(x2 + 28, y2 - 72, x2, y2, "#6d28d9", 2.3, false);
+        ctx.fillStyle = "#047857";
+        ctx.fillText("Sides can differ", x2 + 12, y2 + 20);
+      } else if (visualKey === "radius") {
+        const cx = rx + 115, r = 56;
         ctx.strokeStyle = "#2563eb";
         ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
-
-        // Center dot & radius line to right edge
         ctx.fillStyle = "#dc2626";
         ctx.beginPath();
         ctx.arc(cx, cy, 4, 0, Math.PI * 2);
         ctx.fill();
-
         drawSegmentInstant(cx, cy, cx + r, cy, "#dc2626", 2.6, false);
-        ctx.font = "600 20px 'Caveat', cursive";
+        ctx.font = "600 19px 'Caveat', cursive";
         ctx.fillStyle = "#1f2937";
-        ctx.fillText("Center", cx - 22, cy - 10);
+        ctx.fillText("Center", cx - 20, cy - 10);
         ctx.fillStyle = "#dc2626";
-        ctx.fillText("Radius (r)", cx + 6, cy + 22);
-      } else if (shapeKey === "diameter") {
-        const r = 60;
+        ctx.fillText("Radius (r)", cx + 6, cy + 20);
+      } else if (visualKey === "diameter") {
+        const cx = rx + 115, r = 56;
         ctx.strokeStyle = "#2563eb";
         ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
-
         drawSegmentInstant(cx - r, cy, cx + r, cy, "#047857", 2.6, false);
         ctx.fillStyle = "#dc2626";
         ctx.beginPath();
         ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.font = "600 20px 'Caveat', cursive";
+        ctx.font = "600 19px 'Caveat', cursive";
         ctx.fillStyle = "#047857";
-        ctx.fillText("Diameter (d = 2r)", cx - 54, cy - 12);
-      } else if (shapeKey === "square") {
-        const s = 84;
+        ctx.fillText("Diameter (d = 2r)", cx - 52, cy - 12);
+      } else if (visualKey === "square") {
+        const cx = rx + 115, s = 78;
         ctx.strokeStyle = "#2563eb";
         ctx.lineWidth = 2.5;
         ctx.strokeRect(cx - s / 2, cy - s / 2, s, s);
-        ctx.font = "19px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("All 4 sides equal", cx - 48, cy + s / 2 + 22);
-      } else if (shapeKey === "rectangle") {
-        const w = 128, h = 72;
+      } else if (visualKey === "rectangle") {
+        const cx = rx + 115, w = 122, h = 68;
         ctx.strokeStyle = "#047857";
         ctx.lineWidth = 2.5;
         ctx.strokeRect(cx - w / 2, cy - h / 2, w, h);
-        ctx.font = "19px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("Length (opposite sides equal)", cx - 72, cy - h / 2 - 10);
-        ctx.fillText("Breadth", cx + w / 2 + 8, cy + 4);
-      } else if (shapeKey === "triangle") {
+      } else if (visualKey === "triangle") {
+        const cx = rx + 115;
         ctx.strokeStyle = "#dc2626";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(cx, cy - 54);
-        ctx.lineTo(cx - 60, cy + 44);
-        ctx.lineTo(cx + 60, cy + 44);
+        ctx.moveTo(cx, cy - 50);
+        ctx.lineTo(cx - 56, cy + 40);
+        ctx.lineTo(cx + 56, cy + 40);
         ctx.closePath();
         ctx.stroke();
-        ctx.font = "19px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("3 sides & 3 corners", cx - 54, cy + 66);
-      } else if (shapeKey === "circle") {
-        const r = 52;
+      } else if (visualKey === "circle") {
+        const cx = rx + 115, r = 48;
         ctx.strokeStyle = "#6d28d9";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.font = "19px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("Round edge, 0 corners", cx - 58, cy + r + 22);
-      } else if (shapeKey === "cylinder") {
-        const w = 104, h = 94, ry = 16;
-        ctx.strokeStyle = "#2563eb";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy - h / 2, w / 2, ry, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(cx - w / 2, cy - h / 2);
-        ctx.lineTo(cx - w / 2, cy + h / 2);
-        ctx.moveTo(cx + w / 2, cy - h / 2);
-        ctx.lineTo(cx + w / 2, cy + h / 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + h / 2, w / 2, ry, 0, 0, Math.PI);
-        ctx.stroke();
-        ctx.setLineDash([5, 4]);
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + h / 2, w / 2, ry, 0, Math.PI, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      } else if (shapeKey === "cone") {
-        const w = 112, h = 100, ry = 16;
-        ctx.strokeStyle = "#6d28d9";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - h / 2 - 6);
-        ctx.lineTo(cx - w / 2, cy + h / 2 - 6);
-        ctx.moveTo(cx, cy - h / 2 - 6);
-        ctx.lineTo(cx + w / 2, cy + h / 2 - 6);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + h / 2 - 6, w / 2, ry, 0, 0, Math.PI);
-        ctx.stroke();
-      } else if (shapeKey === "sphere") {
-        const r = 52;
-        ctx.strokeStyle = "#047857";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, r, 16, 0, 0, Math.PI);
-        ctx.stroke();
-      } else if (shapeKey === "cube" || shapeKey === "cuboid") {
-        const pw = shapeKey === "cuboid" ? 116 : 84;
-        const ph = shapeKey === "cuboid" ? 68 : 84;
-        const dx = 26, dy = -20;
-        const px = cx - pw / 2 - 10, py = cy - ph / 2 + 8;
-        drawSegmentInstant(px, py, px + pw, py, "#2563eb", 2.3, false);
-        drawSegmentInstant(px + pw, py, px + pw, py + ph, "#2563eb", 2.3, false);
-        drawSegmentInstant(px + pw, py + ph, px, py + ph, "#2563eb", 2.3, false);
-        drawSegmentInstant(px, py + ph, px, py, "#2563eb", 2.3, false);
-        drawSegmentInstant(px + dx, py + dy, px + pw + dx, py + dy, "#2563eb", 1.9, false);
-        drawSegmentInstant(px + pw + dx, py + dy, px + pw + dx, py + ph + dy, "#2563eb", 1.9, false);
-        drawSegmentInstant(px, py, px + dx, py + dy, "#2563eb", 1.9, false);
-        drawSegmentInstant(px + pw, py, px + pw + dx, py + dy, "#2563eb", 1.9, false);
-        drawSegmentInstant(px + pw, py + ph, px + pw + dx, py + ph + dy, "#2563eb", 1.9, false);
-        drawSegmentInstant(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.6, true);
-        drawSegmentInstant(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.6, true);
-        drawSegmentInstant(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.6, true);
       }
       ctx.restore();
     }
@@ -1398,6 +1379,7 @@
       lessonRunId++;
       isLessonPlaying = false;
       lessonStepIndex = 0;
+      pendingClearConfirm = false;
 
       flowState.selectedGrade = grade;
       flowState.selectedSubject = "Maths";
@@ -1697,10 +1679,19 @@
       document.getElementById("eraserBtn").classList.toggle("active", t === "eraser");
     }
     function setColor(c) { color = c; setTool("pen"); }
-    function clearBoard() {
+
+    function clearBoardDirect() {
+      pendingClearConfirm = false;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       noteY = 42;
       drawPage1BookCard();
+    }
+
+    function askBeforeClearBoard() {
+      pendingClearConfirm = true;
+      const promptText = "Do you want me to clear the whiteboard now, or keep what's on it?";
+      addMsg(promptText + "\n(Reply 'yes clear' to wipe the board, or keep reading.)", "ai");
+      speakAndWait(promptText, lessonRunId);
     }
 
     async function runLessonFromCurrentStep() {
@@ -1734,7 +1725,7 @@
     }
 
     function startSlowLesson() {
-      clearBoard();
+      clearBoardDirect();
       lessonStepIndex = 0;
       runLessonFromCurrentStep();
     }
@@ -1743,7 +1734,7 @@
       const cfg = getPromptConfig();
       if (lessonStepIndex >= cfg.steps.length) return;
       const step = cfg.steps[lessonStepIndex];
-      const bridge = "Continuing our lesson from where we paused — at " + step.title + ".";
+      const bridge = "Sure, let's continue our lesson from " + step.title + ".";
       addMsg(bridge, "ai");
       const myRunId = ++lessonRunId;
       await speakAndWait(bridge, myRunId);
@@ -1757,12 +1748,18 @@
       speakAndWait(cfg.hint, lessonRunId);
     }
 
-    function detectTermKey(text) {
+    function detectSpecificQaKey(text) {
       const t = String(text || "").toLowerCase();
       if (t.includes("radius")) return "radius";
       if (t.includes("diameter")) return "diameter";
       if (t.includes("perimeter")) return "perimeter";
       if (t.includes("area")) return "area";
+      if (
+        (t.includes("triangle") || t.includes("3 side") || t.includes("three side") || t.includes("3 size") || t.includes("three size")) &&
+        (t.includes("same") || t.includes("different") || t.includes("equal") || t.includes("size"))
+      ) {
+        return "triangle_sides_same_or_different";
+      }
       return null;
     }
 
@@ -1779,19 +1776,14 @@
       return null;
     }
 
-    function isTeachingOrQuestionIntent(text) {
+    function isQuestionOrTeachRequest(text) {
       const t = String(text || "").trim().toLowerCase();
       return (
-        t.includes("teach") ||
-        t.includes("explain") ||
-        t.includes("what is") ||
-        t.includes("what are") ||
-        t.includes("why is") ||
-        t.includes("how is") ||
-        t.includes("draw") ||
-        t.includes("show") ||
-        t.includes("know") ||
-        t.includes("?")
+        t.includes("?") ||
+        /^(can|could|will|would|do|does|did|is|are|am|what|why|how|which|when|where|teach|explain|show|draw)\b/.test(t) ||
+        t.includes("same") ||
+        t.includes("different") ||
+        t.includes("equal")
       );
     }
 
@@ -1799,13 +1791,13 @@
       const key = getApiKey();
       if (!key) return null;
       try {
-        const prompt = "You are Juhu, a Grade " + flowState.selectedGrade + " tutor on Whiteboard-Juhu. Answer ONLY what the child specifically asked: \"" + userText + "\". Do NOT include unrelated shape lists or extra details not needed for this question. Return ONLY JSON: {\"title\":\"Short Specific Title\",\"bullets\":[\"• direct point 1\",\"• direct point 2\"],\"speak\":\"1 to 2 short sentences answering only the question\"}";
+        const prompt = "You are Juhu, a Grade " + flowState.selectedGrade + " teacher on Whiteboard-Juhu (" + flowState.selectedSubject + ", " + flowState.selectedChapter + "). Answer ONLY if the question is safe, appropriate, and within Grade " + flowState.selectedGrade + " scope. If inappropriate or beyond Grade " + flowState.selectedGrade + ", set \"outOfScope\": true and explain briefly in Grade " + flowState.selectedGrade + " terms. Answer ONLY what was asked. Return ONLY JSON: {\"outOfScope\":false,\"title\":\"Short Specific Title\",\"bullets\":[\"• direct point 1\",\"• direct point 2\"],\"speak\":\"1 to 2 clear sentences\"}";
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME + ":generateContent?key=" + encodeURIComponent(key), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.25 }
+            contents: [{ parts: [{ text: "Student input: \"" + userText + "\"\n\n" + prompt }] }],
+            generationConfig: { responseMimeType: "application/json", temperature: 0.2 }
           })
         });
         if (!res.ok) return null;
@@ -1823,67 +1815,101 @@
       const text = inp.value.trim();
       if (!text) return;
 
-      const cfg = getPromptConfig();
-      const wasMidLesson = interruptLessonIfActive() || (lessonStepIndex > 0 && lessonStepIndex < cfg.steps.length);
+      const wasMidLesson = interruptLessonIfActive();
       addMsg(text, "user");
       inp.value = "";
 
+      const lower = text.toLowerCase();
+      if (pendingClearConfirm && /\b(yes|clear|ok|okay|sure|go ahead)\b/.test(lower)) {
+        clearBoardDirect();
+        const msg = "Okay, I've cleared the board for you. What would you like to look at next?";
+        addMsg(msg, "ai");
+        await speakAndWait(msg, ++lessonRunId);
+        return;
+      }
+      pendingClearConfirm = false;
+
+      if (/\bclear\s*(the\s*)?(board|screen|whiteboard)\b/.test(lower)) {
+        askBeforeClearBoard();
+        return;
+      }
+
+      const scopeCheck = evaluateGradeScope(text);
+      if (!scopeCheck.allowed) {
+        flowState.thinkingLog.unshift({
+          grade: flowState.selectedGrade,
+          subject: flowState.selectedSubject,
+          answer: text,
+          insight: "Blocked (" + scopeCheck.reason + ") — kept within Grade " + flowState.selectedGrade + " scope."
+        });
+        saveFlowState();
+        addMsg(scopeCheck.reply, "ai");
+        await speakAndWait(scopeCheck.reply, ++lessonRunId);
+        return;
+      }
+
       const normKey = normalizeQuestionKey(text);
-      const termKey = detectTermKey(text);
-      const shapeKey = detectShapeKey(text);
-      const visualKey = termKey || shapeKey;
-      const cacheLookupKey = visualKey ? ("topic::" + visualKey) : ("q::" + normKey);
+      const specKey = detectSpecificQaKey(text);
+      const shapeKey = (!specKey && /^(teach|explain|draw|show)\b/.test(lower)) ? detectShapeKey(text) : null;
+      const topicKey = specKey || shapeKey;
+      const cacheLookupKey = topicKey ? ("topic::" + topicKey) : ("q::" + normKey);
+
+      const pauseNote = wasMidLesson ? "Let's pause our lesson for a moment and look at your question first.\n\n" : "";
 
       if (flowState.qaCache[cacheLookupKey]) {
         const cached = flowState.qaCache[cacheLookupKey];
         if (cached.visualKey) {
           drawSpecificDiagramOnRight(cached.visualKey, cached.title, cached.bullets);
         }
-        addMsg(cached.reply + "\n(Loaded from saved Q&A memory)", "ai");
+        addMsg(pauseNote + cached.reply + "\n(From memory — board kept for you)", "ai");
         const myRunId = ++lessonRunId;
-        await speakAndWait(cached.speak, myRunId);
-        if (wasMidLesson && myRunId === lessonRunId && lessonStepIndex < cfg.steps.length) {
-          runLessonFromCurrentStep();
-        }
+        await speakAndWait((wasMidLesson ? "Let's pause the lesson for a moment. " : "") + cached.speak, myRunId);
         return;
       }
 
-      if (visualKey || isTeachingOrQuestionIntent(text)) {
-        const termInfo = termKey ? TERM_LIBRARY[termKey] : null;
-        const shapeInfo = (!termInfo && shapeKey) ? SHAPE_LIBRARY[shapeKey] : null;
+      if (topicKey || isQuestionOrTeachRequest(text)) {
+        const specInfo = specKey ? SPECIFIC_QA_LIBRARY[specKey] : null;
+        const shapeInfo = (!specInfo && shapeKey) ? SHAPE_LIBRARY[shapeKey] : null;
 
         setTutorMotionState("thinking");
-        document.getElementById("tutorState").textContent = "● Answering...";
+        document.getElementById("tutorState").textContent = "● Explaining...";
 
-        let title = termInfo ? termInfo.title : (shapeInfo ? (shapeInfo.name + " — Properties") : "Specific Answer");
-        let bullets = termInfo ? termInfo.bullets : (shapeInfo ? shapeInfo.bullets : ["• Direct answer to your question"]);
-        let speakMsg = termInfo ? termInfo.speak : (shapeInfo ? shapeInfo.speak : "");
+        let title = specInfo ? specInfo.title : (shapeInfo ? (shapeInfo.name + " — Quick Look") : "Specific Answer");
+        let bullets = specInfo ? specInfo.bullets : (shapeInfo ? shapeInfo.bullets : ["• Direct answer to your question"]);
+        let speakMsg = specInfo ? specInfo.speak : (shapeInfo ? shapeInfo.speak : "");
 
-        // Call Gemini only when not already in our specific term/shape library
-        if (!termInfo && !shapeInfo) {
+        if (!specInfo && !shapeInfo) {
           const aiData = await fetchGeminiSpecificAnswer(text);
+          if (aiData && aiData.outOfScope) {
+            setTutorMotionState("idle");
+            document.getElementById("tutorState").textContent = "● Ready";
+            const outMsg = aiData.speak || ("That question isn't within Grade " + flowState.selectedGrade + " scope. Let's stick to your Grade " + flowState.selectedGrade + " topic.");
+            addMsg(outMsg, "ai");
+            await speakAndWait(outMsg, ++lessonRunId);
+            return;
+          }
           if (aiData && aiData.speak) {
             title = aiData.title || title;
             bullets = (Array.isArray(aiData.bullets) && aiData.bullets.length) ? aiData.bullets : bullets;
             speakMsg = aiData.speak;
           } else {
-            speakMsg = "Please add a Gemini API key in Key settings or ask about a shape or term like radius, diameter, square, rectangle, triangle, or circle.";
-            bullets = ["• Add a Gemini key for custom questions", "• Or ask about radius, diameter, square, rectangle, triangle, circle"];
+            speakMsg = "Please add a Gemini API key in Key settings, or ask a Grade " + flowState.selectedGrade + " question like what is radius or can a triangle's 3 sides be same or different.";
+            bullets = ["• Add a Gemini key for custom in-grade questions", "• Or ask about radius, diameter, or triangle sides"];
           }
         }
 
-        if (visualKey) {
-          drawSpecificDiagramOnRight(visualKey, title, bullets);
+        if (topicKey) {
+          drawSpecificDiagramOnRight(topicKey, title, bullets);
         }
         document.getElementById("tutorState").textContent = "● Ready";
 
-        const reply = title + "\n" + bullets.join("\n") + (speakMsg ? ("\n\n" + speakMsg) : "");
+        const reply = pauseNote + title + "\n" + bullets.join("\n") + (speakMsg ? ("\n\n" + speakMsg) : "");
         flowState.qaCache[cacheLookupKey] = {
-          visualKey: visualKey || null,
+          visualKey: topicKey || null,
           title: title,
           bullets: bullets,
           speak: speakMsg,
-          reply: reply
+          reply: title + "\n" + bullets.join("\n") + (speakMsg ? ("\n\n" + speakMsg) : "")
         };
         flowState.thinkingLog.unshift({
           grade: flowState.selectedGrade,
@@ -1895,14 +1921,11 @@
 
         addMsg(reply, "ai");
         const myRunId = ++lessonRunId;
-        await speakAndWait(speakMsg, myRunId);
-        if (wasMidLesson && myRunId === lessonRunId && lessonStepIndex < cfg.steps.length) {
-          runLessonFromCurrentStep();
-        }
+        await speakAndWait((wasMidLesson ? "Let's pause the lesson for a moment. " : "") + speakMsg, myRunId);
         return;
       }
 
-      const hasShapeWord = /side|corner|equal|base|apex|round|face|edge|line|angle|point|radius|diameter/i.test(text);
+      const hasShapeWord = /side|corner|equal|base|apex|round|face|edge|line|angle|point|radius|diameter|same|different/i.test(text);
       flowState.thinkingLog.unshift({
         grade: flowState.selectedGrade,
         subject: flowState.selectedSubject,
@@ -1914,11 +1937,11 @@
       }
       saveFlowState();
 
-      const feedback = hasShapeWord
-        ? "Good point! Ask a question like 'what is radius?' if you want a diagram and explanation."
-        : "Ask a specific question like 'what is radius?' or 'teach me about rectangle'.";
+      const feedback = pauseNote + (hasShapeWord
+        ? "That's a great observation for your class! Ask any specific question if you'd like an explanation or drawing."
+        : "I'm listening! Ask a question within your Grade " + flowState.selectedGrade + " topic—like 'what is radius?' or 'can a triangle's 3 sides be same or different?'.");
       addMsg(feedback, "ai");
-      speakAndWait(feedback, lessonRunId);
+      speakAndWait(feedback, ++lessonRunId);
     }
 
     function addMsg(t, who) {
