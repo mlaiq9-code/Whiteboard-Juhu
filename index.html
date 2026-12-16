@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Juhu AI Tutor & Shapes (?v=31)</title>
+  <title>Whiteboard-Juhu — Specific Answers & Cached AI Tutor (?v=32)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -289,7 +289,6 @@
       overflow-y: auto;
     }
 
-    /* Fixed Juhu AI Tutor Portrait Card (future live motion avatar slot) */
     .avatar-card {
       border: 1px solid #e2e8f0;
       background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
@@ -513,7 +512,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Grade 4 • Maths • Ch 1 • v31</span>
+        <span id="subBanner">Grade 4 • Maths • Ch 1 • v32</span>
       </div>
     </div>
 
@@ -591,15 +590,15 @@
 
     <section class="chat-panel">
       <div class="chat-header">
-        <span>Ask & Learn Any Shape</span>
+        <span>Ask Specific Questions</span>
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Ask "teach me about rectangle", "explain triangle", "draw a circle", or ask about cylinder, cone, or cube. Answers are saved automatically so repeats don't re-call the API!</div>
+        <div class="msg ai">Ask a specific question like "what is radius?", "what is diameter?", or "teach me about rectangle". Answers stay focused on what you asked and save to memory!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="Teach me about rectangle, triangle, circle..." required />
+        <input id="promptInput" type="text" placeholder="What is radius? Teach me about rectangle..." required />
         <button class="send-btn" type="submit">Send</button>
       </form>
     </section>
@@ -641,8 +640,8 @@
     </div>
   </div>
 
-  <script src="grade4-chapters.js?v=31"></script>
-  <script src="grade7-chapters.js?v=31"></script>
+  <script src="grade4-chapters.js?v=32"></script>
+  <script src="grade7-chapters.js?v=32"></script>
   <script>
     window.onerror = function (msg, url, line) {
       var b = document.getElementById("errorBanner");
@@ -653,10 +652,9 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v31";
+    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v32";
     const MODEL_NAME = "gemini-2.5-flash";
 
-    // Hook for future live AI motion avatar integration
     function setTutorMotionState(mode) {
       const stage = document.getElementById("tutorAvatarStage");
       const badge = document.getElementById("avatarMotionBadge");
@@ -699,15 +697,15 @@
           wordsMeaning: "Basic 2D Shapes & Why Named: Square = 4 equal sides; Rectangle = opposite sides equal; Triangle = 3 sides & 3 corners; Circle = round curve, 0 corners.",
           symbolAndUse: "3D Solids: Prism has 2 matching bases; Pyramid has triangular faces meeting at 1 top point (Apex).",
           example: "Left: Juhu Tutor & Summary below. Right: 2x2 Basic Shapes grid & 3D solids below.",
-          question: "Ask 'teach me about rectangle', 'triangle', or 'circle', or answer: How is a Rectangle different from a Square?",
-          hint: "A Rectangle has 4 corners and opposite sides equal (length and breadth), while a Square has all 4 sides equal.",
+          question: "Ask a specific question like 'what is radius?' or 'teach me about rectangle'.",
+          hint: "A radius is a straight line from the center of a circle to any point on its outer edge.",
           pageCard: { badge: "PAGE 1 • SHAPES AROUND US", heading: "Basic & 3D Shapes", caption: "Square, Rect, Tri, Circle" },
           steps: [
             { title: "Basic Shapes", speakText: "Hello! I am Juhu. Let us start with basic 2D shapes: Square has 4 equal sides, Rectangle has opposite sides equal.", boardText: "Basic 2D Shapes (Why Named)", fontStyle: "title", color: "#1f2937" },
             { title: "Square & Rectangle", speakText: "A Square has four equal straight sides, while a Rectangle has opposite sides equal.", boardText: "• Square: 4 equal sides | Rect: opp. equal", fontStyle: "body", color: "#374151", drawKind: "basic_four_shapes" },
             { title: "Triangle & Circle", speakText: "A Triangle has 3 sides and 3 corners, while a Circle is round with zero corners.", boardText: "• Triangle: 3 sides, 3 corners | Circle: 0 corners", fontStyle: "body", color: "#374151" },
             { title: "3D Solids", speakText: "Below the 2D shapes, a Prism has two matching bases and a Pyramid tapers to one top apex.", boardText: "• Prism: 2 bases | Pyramid: 1 top apex", fontStyle: "body", color: "#374151", drawKind: "aha_summary_card" },
-            { title: "Your Turn", speakText: "Ask me to teach you about rectangle, triangle, circle, or any other shape!", boardText: "Ask: 'Teach me about rectangle / triangle / circle'", fontStyle: "accent", color: "#2563eb" }
+            { title: "Your Turn", speakText: "Ask me a specific question like what is radius, or teach me about rectangle!", boardText: "Ask: 'What is radius?' or 'Teach me about rectangle'", fontStyle: "accent", color: "#2563eb" }
           ]
         }
       },
@@ -730,6 +728,48 @@
       }
     };
 
+    // Specific term answers first (only what the child asked—no unrelated 2D/3D dumps)
+    const TERM_LIBRARY = {
+      radius: {
+        shapeKey: "radius",
+        title: "What is Radius?",
+        bullets: [
+          "• Straight line from the center of a circle to its edge",
+          "• Every radius of the same circle has the exact same length",
+          "• Half of the diameter (2 x radius = diameter)"
+        ],
+        speak: "A radius is a straight line going from the center of a circle to any point on its outer edge. Every radius in the same circle is equal in length."
+      },
+      diameter: {
+        shapeKey: "diameter",
+        title: "What is Diameter?",
+        bullets: [
+          "• Straight line passing through the center from edge to edge",
+          "• Longest straight line across a circle",
+          "• Equals two radii (2 x radius)"
+        ],
+        speak: "A diameter is a straight line that goes all the way across a circle from one edge to the other, passing right through the center."
+      },
+      perimeter: {
+        shapeKey: "perimeter",
+        title: "What is Perimeter?",
+        bullets: [
+          "• Total length around the outside boundary of a flat shape",
+          "• Found by adding all outer side lengths together"
+        ],
+        speak: "Perimeter is the total distance all the way around the outside edge of a flat shape."
+      },
+      area: {
+        shapeKey: "area",
+        title: "What is Area?",
+        bullets: [
+          "• Amount of flat surface covered inside a shape",
+          "• Measured in square units (like sq cm)"
+        ],
+        speak: "Area is how much flat space is inside a shape's boundary, measured in square units."
+      }
+    };
+
     const SHAPE_LIBRARY = {
       square: {
         name: "Square",
@@ -738,7 +778,7 @@
           "• 4 corners (right angles, 90 deg each)",
           "• Example: chessboard square or window pane"
         ],
-        speak: "A square is a flat shape with four straight sides of equal length and four square corners. Every side is the exact same length."
+        speak: "A square is a flat shape with four straight sides of equal length and four square corners."
       },
       rectangle: {
         name: "Rectangle",
@@ -756,7 +796,7 @@
           "• 3 corners (vertices) & 3 angles",
           "• Example: slice of pizza or road yield sign"
         ],
-        speak: "A triangle is a flat shape made of three straight sides meeting at three corners. 'Tri' means three."
+        speak: "A triangle is a flat shape made of three straight sides meeting at three corners."
       },
       circle: {
         name: "Circle",
@@ -774,7 +814,7 @@
           "• 1 curved surface wrapping around",
           "• 0 corners (vertices), like a tin can"
         ],
-        speak: "A cylinder has two flat circular ends at the top and bottom joined by one curved surface, with zero corners."
+        speak: "A cylinder has two flat circular ends at the top and bottom joined by one curved surface."
       },
       cone: {
         name: "Cone",
@@ -783,7 +823,7 @@
           "• 1 curved surface tapering to 1 top Apex",
           "• Example: ice-cream cone or party hat"
         ],
-        speak: "A cone has one flat circular base and a curved side that narrows to a single point at the top called the apex."
+        speak: "A cone has one flat circular base and a curved side that tapers to a single top point called the apex."
       },
       sphere: {
         name: "Sphere",
@@ -792,7 +832,7 @@
           "• 0 flat faces, 0 edges, 0 corners",
           "• Example: football or marble"
         ],
-        speak: "A sphere is a completely round three-dimensional shape like a ball, with no flat faces, edges, or corners."
+        speak: "A sphere is a completely round three-dimensional shape like a ball, with no flat faces or corners."
       },
       cube: {
         name: "Cube",
@@ -801,7 +841,7 @@
           "• 12 equal edges & 8 corners",
           "• Example: dice or Rubik's cube"
         ],
-        speak: "A cube is a solid box with six equal square faces, twelve equal edges, and eight corners."
+        speak: "A cube is a solid with six equal square faces, twelve equal edges, and eight corners."
       },
       cuboid: {
         name: "Cuboid",
@@ -810,34 +850,7 @@
           "• 12 edges & 8 right-angle corners",
           "• Example: shoebox or brick"
         ],
-        speak: "A cuboid is a box shape with six rectangular faces where opposite faces match, plus twelve edges and eight corners."
-      },
-      pentagon: {
-        name: "Pentagon",
-        bullets: [
-          "• Flat 2D shape with 5 straight sides",
-          "• 5 corners (vertices)",
-          "• 'Penta' means five"
-        ],
-        speak: "A pentagon is a flat shape with five straight sides and five corners."
-      },
-      hexagon: {
-        name: "Hexagon",
-        bullets: [
-          "• Flat 2D shape with 6 straight sides",
-          "• 6 corners (vertices)",
-          "• Seen in honeycombs"
-        ],
-        speak: "A hexagon is a flat shape with six straight sides and six corners, like a honeycomb cell."
-      },
-      octagon: {
-        name: "Octagon",
-        bullets: [
-          "• Flat 2D shape with 8 straight sides",
-          "• 8 corners (vertices)",
-          "• Example: stop sign"
-        ],
-        speak: "An octagon has eight straight sides and eight corners."
+        speak: "A cuboid is a box shape with six rectangular faces where opposite faces match."
       }
     };
 
@@ -907,7 +920,7 @@
       const cfg = getPromptConfig();
       document.getElementById("gradeChapterHint").textContent = "Grade " + flowState.selectedGrade + " • " + cfg.hintSummary;
       const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
-      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v31";
+      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v32";
       document.getElementById("lessonTag").textContent = "GRADE " + flowState.selectedGrade + " • " + flowState.selectedSubject.toUpperCase();
       document.getElementById("lessonBody").innerHTML =
         "<strong>" + cfg.wordsMeaning + "</strong><br /><br />" +
@@ -1193,7 +1206,7 @@
       }
     }
 
-    function drawTaughtShapeOnRight(shapeKey, titleText, bullets) {
+    function drawSpecificDiagramOnRight(shapeKey, titleText, bullets) {
       const rx = getShapesColX();
       const topY = 38;
 
@@ -1208,17 +1221,53 @@
       ctx.font = "19px 'Patrick Hand', cursive";
       ctx.fillStyle = "#374151";
       (bullets || []).slice(0, 3).forEach(function (line, i) {
-        ctx.fillText(line.slice(0, 42), rx, topY + 28 + i * 24);
+        ctx.fillText(line.slice(0, 44), rx, topY + 28 + i * 24);
       });
 
       const cx = rx + 115;
-      const cy = topY + 175;
-      ctx.strokeStyle = "#2563eb";
-      ctx.lineWidth = 2.5;
+      const cy = topY + 185;
       ctx.setLineDash([]);
 
-      if (shapeKey === "square") {
+      if (shapeKey === "radius") {
+        const r = 60;
+        ctx.strokeStyle = "#2563eb";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Center dot & radius line to right edge
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawSegmentInstant(cx, cy, cx + r, cy, "#dc2626", 2.6, false);
+        ctx.font = "600 20px 'Caveat', cursive";
+        ctx.fillStyle = "#1f2937";
+        ctx.fillText("Center", cx - 22, cy - 10);
+        ctx.fillStyle = "#dc2626";
+        ctx.fillText("Radius (r)", cx + 6, cy + 22);
+      } else if (shapeKey === "diameter") {
+        const r = 60;
+        ctx.strokeStyle = "#2563eb";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        drawSegmentInstant(cx - r, cy, cx + r, cy, "#047857", 2.6, false);
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = "600 20px 'Caveat', cursive";
+        ctx.fillStyle = "#047857";
+        ctx.fillText("Diameter (d = 2r)", cx - 54, cy - 12);
+      } else if (shapeKey === "square") {
         const s = 84;
+        ctx.strokeStyle = "#2563eb";
+        ctx.lineWidth = 2.5;
         ctx.strokeRect(cx - s / 2, cy - s / 2, s, s);
         ctx.font = "19px 'Caveat', cursive";
         ctx.fillStyle = "#1f2937";
@@ -1226,6 +1275,7 @@
       } else if (shapeKey === "rectangle") {
         const w = 128, h = 72;
         ctx.strokeStyle = "#047857";
+        ctx.lineWidth = 2.5;
         ctx.strokeRect(cx - w / 2, cy - h / 2, w, h);
         ctx.font = "19px 'Caveat', cursive";
         ctx.fillStyle = "#1f2937";
@@ -1233,6 +1283,7 @@
         ctx.fillText("Breadth", cx + w / 2 + 8, cy + 4);
       } else if (shapeKey === "triangle") {
         ctx.strokeStyle = "#dc2626";
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo(cx, cy - 54);
         ctx.lineTo(cx - 60, cy + 44);
@@ -1245,6 +1296,7 @@
       } else if (shapeKey === "circle") {
         const r = 52;
         ctx.strokeStyle = "#6d28d9";
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
@@ -1253,6 +1305,8 @@
         ctx.fillText("Round edge, 0 corners", cx - 58, cy + r + 22);
       } else if (shapeKey === "cylinder") {
         const w = 104, h = 94, ry = 16;
+        ctx.strokeStyle = "#2563eb";
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.ellipse(cx, cy - h / 2, w / 2, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
@@ -1273,6 +1327,7 @@
       } else if (shapeKey === "cone") {
         const w = 112, h = 100, ry = 16;
         ctx.strokeStyle = "#6d28d9";
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo(cx, cy - h / 2 - 6);
         ctx.lineTo(cx - w / 2, cy + h / 2 - 6);
@@ -1285,6 +1340,7 @@
       } else if (shapeKey === "sphere") {
         const r = 52;
         ctx.strokeStyle = "#047857";
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
@@ -1308,19 +1364,6 @@
         drawSegmentInstant(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.6, true);
         drawSegmentInstant(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.6, true);
         drawSegmentInstant(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.6, true);
-      } else {
-        const sides = shapeKey === "pentagon" ? 5 : shapeKey === "octagon" ? 8 : 6;
-        const r = 52;
-        ctx.beginPath();
-        for (let i = 0; i < sides; i++) {
-          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
-          const vx = cx + r * Math.cos(ang);
-          const vy = cy + r * Math.sin(ang);
-          if (i === 0) ctx.moveTo(vx, vy);
-          else ctx.lineTo(vx, vy);
-        }
-        ctx.closePath();
-        ctx.stroke();
       }
       ctx.restore();
     }
@@ -1714,6 +1757,15 @@
       speakAndWait(cfg.hint, lessonRunId);
     }
 
+    function detectTermKey(text) {
+      const t = String(text || "").toLowerCase();
+      if (t.includes("radius")) return "radius";
+      if (t.includes("diameter")) return "diameter";
+      if (t.includes("perimeter")) return "perimeter";
+      if (t.includes("area")) return "area";
+      return null;
+    }
+
     function detectShapeKey(text) {
       const t = String(text || "").toLowerCase();
       const keys = Object.keys(SHAPE_LIBRARY);
@@ -1743,17 +1795,17 @@
       );
     }
 
-    async function fetchGeminiTeachingAnswer(userText, shapeKey) {
+    async function fetchGeminiSpecificAnswer(userText) {
       const key = getApiKey();
       if (!key) return null;
       try {
-        const prompt = "You are Juhu, a warm Grade " + flowState.selectedGrade + " geometry teacher on Whiteboard-Juhu. A student asked: \"" + userText + "\". Actually TEACH the concept clearly. Return ONLY JSON: {\"title\":\"Short Heading\",\"bullets\":[\"• key fact 1\",\"• key fact 2\",\"• key fact 3\"],\"speak\":\"2 clear teaching sentences\"}";
+        const prompt = "You are Juhu, a Grade " + flowState.selectedGrade + " tutor on Whiteboard-Juhu. Answer ONLY what the child specifically asked: \"" + userText + "\". Do NOT include unrelated shape lists or extra details not needed for this question. Return ONLY JSON: {\"title\":\"Short Specific Title\",\"bullets\":[\"• direct point 1\",\"• direct point 2\"],\"speak\":\"1 to 2 short sentences answering only the question\"}";
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME + ":generateContent?key=" + encodeURIComponent(key), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.35 }
+            generationConfig: { responseMimeType: "application/json", temperature: 0.25 }
           })
         });
         if (!res.ok) return null;
@@ -1777,13 +1829,15 @@
       inp.value = "";
 
       const normKey = normalizeQuestionKey(text);
+      const termKey = detectTermKey(text);
       const shapeKey = detectShapeKey(text);
-      const cacheLookupKey = shapeKey ? ("shape::" + shapeKey) : ("q::" + normKey);
+      const visualKey = termKey || shapeKey;
+      const cacheLookupKey = visualKey ? ("topic::" + visualKey) : ("q::" + normKey);
 
       if (flowState.qaCache[cacheLookupKey]) {
         const cached = flowState.qaCache[cacheLookupKey];
-        if (cached.shapeKey) {
-          drawTaughtShapeOnRight(cached.shapeKey, cached.title, cached.bullets);
+        if (cached.visualKey) {
+          drawSpecificDiagramOnRight(cached.visualKey, cached.title, cached.bullets);
         }
         addMsg(cached.reply + "\n(Loaded from saved Q&A memory)", "ai");
         const myRunId = ++lessonRunId;
@@ -1794,34 +1848,38 @@
         return;
       }
 
-      if (shapeKey || isTeachingOrQuestionIntent(text)) {
-        const info = shapeKey ? SHAPE_LIBRARY[shapeKey] : null;
+      if (visualKey || isTeachingOrQuestionIntent(text)) {
+        const termInfo = termKey ? TERM_LIBRARY[termKey] : null;
+        const shapeInfo = (!termInfo && shapeKey) ? SHAPE_LIBRARY[shapeKey] : null;
+
         setTutorMotionState("thinking");
-        document.getElementById("tutorState").textContent = "● Teaching...";
+        document.getElementById("tutorState").textContent = "● Answering...";
 
-        let title = info ? (info.name + " — Teaching") : "Geometry Explanation";
-        let bullets = info ? info.bullets : [
-          "• Shapes are named by sides, corners & faces",
-          "• 2D shapes are flat; 3D solids have depth",
-          "• Try asking about square, rectangle, triangle, circle"
-        ];
-        let speakMsg = info ? info.speak : (cfg.wordsMeaning + " " + cfg.symbolAndUse);
+        let title = termInfo ? termInfo.title : (shapeInfo ? (shapeInfo.name + " — Properties") : "Specific Answer");
+        let bullets = termInfo ? termInfo.bullets : (shapeInfo ? shapeInfo.bullets : ["• Direct answer to your question"]);
+        let speakMsg = termInfo ? termInfo.speak : (shapeInfo ? shapeInfo.speak : "");
 
-        const aiData = await fetchGeminiTeachingAnswer(text, shapeKey);
-        if (aiData && aiData.speak) {
-          title = aiData.title || title;
-          bullets = (Array.isArray(aiData.bullets) && aiData.bullets.length) ? aiData.bullets : bullets;
-          speakMsg = aiData.speak;
+        // Call Gemini only when not already in our specific term/shape library
+        if (!termInfo && !shapeInfo) {
+          const aiData = await fetchGeminiSpecificAnswer(text);
+          if (aiData && aiData.speak) {
+            title = aiData.title || title;
+            bullets = (Array.isArray(aiData.bullets) && aiData.bullets.length) ? aiData.bullets : bullets;
+            speakMsg = aiData.speak;
+          } else {
+            speakMsg = "Please add a Gemini API key in Key settings or ask about a shape or term like radius, diameter, square, rectangle, triangle, or circle.";
+            bullets = ["• Add a Gemini key for custom questions", "• Or ask about radius, diameter, square, rectangle, triangle, circle"];
+          }
         }
 
-        if (shapeKey) {
-          drawTaughtShapeOnRight(shapeKey, title, bullets);
+        if (visualKey) {
+          drawSpecificDiagramOnRight(visualKey, title, bullets);
         }
         document.getElementById("tutorState").textContent = "● Ready";
 
-        const reply = title + "\n" + bullets.join("\n") + "\n\n" + speakMsg;
+        const reply = title + "\n" + bullets.join("\n") + (speakMsg ? ("\n\n" + speakMsg) : "");
         flowState.qaCache[cacheLookupKey] = {
-          shapeKey: shapeKey || null,
+          visualKey: visualKey || null,
           title: title,
           bullets: bullets,
           speak: speakMsg,
@@ -1831,7 +1889,7 @@
           grade: flowState.selectedGrade,
           subject: flowState.selectedSubject,
           answer: text,
-          insight: "Taught & cached: " + title
+          insight: "Answered & cached: " + title
         });
         saveFlowState();
 
@@ -1844,12 +1902,12 @@
         return;
       }
 
-      const hasShapeWord = /side|corner|equal|base|apex|round|face|edge|line|angle|point/i.test(text);
+      const hasShapeWord = /side|corner|equal|base|apex|round|face|edge|line|angle|point|radius|diameter/i.test(text);
       flowState.thinkingLog.unshift({
         grade: flowState.selectedGrade,
         subject: flowState.selectedSubject,
         answer: text,
-        insight: hasShapeWord ? "Used a real shape property." : "Short note recorded."
+        insight: hasShapeWord ? "Used a real geometry property." : "Short note recorded."
       });
       if (hasShapeWord) {
         flowState.explorerSolved["G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + flowState.selectedChapter] = true;
@@ -1857,8 +1915,8 @@
       saveFlowState();
 
       const feedback = hasShapeWord
-        ? "Good point! You mentioned a real property of the shape. Want me to draw it or ask another shape question?"
-        : "Got it! Ask 'teach me about rectangle', 'triangle', or 'circle' if you want a full shape lesson and drawing.";
+        ? "Good point! Ask a question like 'what is radius?' if you want a diagram and explanation."
+        : "Ask a specific question like 'what is radius?' or 'teach me about rectangle'.";
       addMsg(feedback, "ai");
       speakAndWait(feedback, lessonRunId);
     }
