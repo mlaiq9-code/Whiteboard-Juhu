@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — AhaBoard Style</title>
+  <title>Whiteboard-Juhu — AhaBoard Style (?v=27)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -73,7 +73,7 @@
     .brand h1 { font-size: 13px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
     .brand span {
       font-size: 10px; color: var(--muted); display: block;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px;
     }
 
     .header-actions {
@@ -432,7 +432,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Grade 4 • Maths • Ch 1</span>
+        <span id="subBanner">Grade 4 • Maths • Ch 1 • v27</span>
       </div>
     </div>
 
@@ -479,7 +479,7 @@
     <section class="board-area">
       <canvas id="board"></canvas>
       <div class="toolbar">
-        <button class="tool-btn active" id="pageImgBtn" type="button" onclick="togglePageImage()">Page 1 Img: On</button>
+        <button class="tool-btn" id="pageImgBtn" type="button" onclick="togglePageImage()">Page 1 Img: Off</button>
         <button class="tool-btn active" id="penBtn" type="button" onclick="setTool('pen')">Pen</button>
         <button class="tool-btn" id="eraserBtn" type="button" onclick="setTool('eraser')">Eraser</button>
         <div class="color-dot" style="background:#1f2937" onclick="setColor('#1f2937')"></div>
@@ -495,7 +495,7 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Tap "Start Slow Lesson" to see handwritten notes, 3D solids with dashed edges, and a summary card on the board.</div>
+        <div class="msg ai">AhaBoard-style handwriting, Prism & Pyramid 3D drawings, and Summary note are live on the board. Tap "Start Slow Lesson" to animate step by step!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
@@ -541,8 +541,8 @@
     </div>
   </div>
 
-  <script src="grade4-chapters.js"></script>
-  <script src="grade7-chapters.js"></script>
+  <script src="grade4-chapters.js?v=27"></script>
+  <script src="grade7-chapters.js?v=27"></script>
   <script>
     window.onerror = function (msg, url, line) {
       var b = document.getElementById("errorBanner");
@@ -553,54 +553,77 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v26";
+    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v27";
     const MODEL_NAME = "gemini-3.5-flash-lite";
 
-    const GRADE_SUBJECT_CHAPTERS = window.GRADE_CHAPTERS || {
-      "4": { "Maths": ["Chapter 1: Shapes Around Us"] },
-      "7": { "Maths": ["Chapter 7: A Tale of Three Intersecting Lines"] }
-    };
-    const GRADE_PROMPTS = window.GRADE_PROMPTS || {};
-    const SECTIONS = ["Explorer", "Builder", "Challenger", "Practice", "Mastery"];
-
-    const FALLBACK_PROMPT = {
-      hintSummary: "Explorer Concept",
-      wordsMeaning: "Read the key words slowly and connect them to the example.",
-      symbolAndUse: "Follow the steps on the board and give a brief answer.",
-      example: "Example: Start from the given clue.",
-      question: "Your Turn: Share a short answer in your own words.",
-      hint: "Look at the example and share a short answer.",
-      pageCard: {
-        badge: "PAGE 1 • EXPLORER",
-        heading: "Lesson Sheet",
-        caption: "Observe the example",
-        shape: "g4_shapes"
+    const BUILTIN_CHAPTERS = {
+      "4": {
+        "Maths": ["Chapter 1: Shapes Around Us", "Chapter 2: Fun with Numbers", "Chapter 3: Patterns"],
+        "Science": ["Chapter 1: Living & Non-Living", "Chapter 2: Plants Around Us"],
+        "Social": ["Chapter 1: My Family & Neighbourhood", "Chapter 2: Maps & Directions"],
+        "English": ["Unit 1: Little Explorers", "Unit 2: Kindness & Courage"],
+        "Hindi": ["पाठ 1: हमारी दुनिया", "पाठ 2: समझदारी की बात"]
       },
-      steps: [
-        {
-          title: "Key Idea",
-          speakText: "Let us look at the main idea on the board.",
-          boardText: "Key Idea",
-          fontStyle: "title",
-          color: "#1f2937",
-          showPage1: true
-        },
-        {
-          title: "Your Turn",
-          speakText: "Give a short answer in your own words.",
-          boardText: "Your Turn: Short answer",
-          fontStyle: "accent",
-          color: "#1d4ed8"
-        }
-      ],
-      checkKeywords: ["yes", "square", "triangle", "circle"]
+      "7": {
+        "Maths": ["Chapter 7: A Tale of Three Intersecting Lines", "Chapter 1: Large Numbers Around Us", "Chapter 2: Arithmetic Expressions"],
+        "Science": ["Chapter 1: The Ever-Evolving World of Science", "Chapter 2: Exploring Substances"],
+        "Social": ["Chapter 1: Geographical Diversity of India", "Chapter 2: Understanding Markets"],
+        "English": ["Unit 1: Learning Together", "Unit 2: Wit & Wisdom"],
+        "Hindi": ["पाठ 1: मातृभूमि", "पाठ 2: चिड़िया की बच्ची"]
+      }
     };
+
+    const BUILTIN_PROMPTS = {
+      "4": {
+        "Maths": {
+          hintSummary: "Ch 1: Shapes Around Us (Prism vs Pyramid)",
+          wordsMeaning: "Why 'Square'? 4 equal straight sides and 4 corners. 2D shapes are flat; 3D solids have depth, faces, edges, and corners.",
+          symbolAndUse: "Prism vs. Pyramid: A Prism has two matching bases; a Pyramid has triangular faces meeting at a single top point (Apex).",
+          example: "Board Study: Handwritten notes on left, Prism & Pyramid with dashed hidden edges on right, and Summary card.",
+          question: "Your Turn (Short Answer): What is the difference between a Prism and a Pyramid, or why is a Square called a Square?",
+          hint: "Prism has two matching bases; Pyramid has sides meeting at a top point (apex).",
+          pageCard: { badge: "PAGE 1 • SHAPES AROUND US", heading: "2D -> 3D Solids", caption: "Square, Prism & Pyramid" },
+          steps: [
+            { title: "Heading", speakText: "Let us write this cleanly. A square has four equal straight sides and four corners.", boardText: "Why 'Square'? 4 equal sides & 4 corners", fontStyle: "title", color: "#1f2937" },
+            { title: "Prism vs Pyramid", speakText: "Look at the solids on the right. A prism has two matching bases, while a pyramid tapers to an apex.", boardText: "• Prism: 2 matching bases, straight sides", fontStyle: "body", color: "#374151", drawKind: "aha_prism_pyramid" },
+            { title: "Apex Note", speakText: "On a pyramid, the side faces meet at one point at the top called the apex.", boardText: "• Pyramid: 1 base, sides meet at apex", fontStyle: "body", color: "#374151" },
+            { title: "Summary", speakText: "Here is a neat summary note on the board.", boardText: "• Dashed lines show hidden back edges", fontStyle: "body", color: "#374151", drawKind: "aha_summary_card" },
+            { title: "Your Turn", speakText: "Your turn. How do you tell a prism and a pyramid apart? Give a short answer.", boardText: "Your Turn: Prism vs Pyramid — short answer?", fontStyle: "accent", color: "#2563eb" }
+          ],
+          checkKeywords: ["base", "apex", "top", "point", "equal", "side", "corner", "prism", "pyramid", "square"]
+        }
+      },
+      "7": {
+        "Maths": {
+          hintSummary: "Ch 7: Intersecting Lines",
+          wordsMeaning: "Intersecting lines cross each other; vertices are corner points where two sides meet.",
+          symbolAndUse: "Three straight lines crossing at three non-collinear points form a triangle.",
+          example: "Board Study: Lines crossing to form a triangle with three vertices.",
+          question: "Your Turn (Short Answer): Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms and what are its vertices?",
+          hint: "Three non-collinear crossing lines form a triangle with vertices X, Y, and Z.",
+          pageCard: { badge: "GRADE 7 • CH 7", heading: "Intersecting Lines", caption: "3 lines -> Triangle" },
+          steps: [
+            { title: "Heading", speakText: "Intersecting lines cross each other, and vertices are corner points.", boardText: "Intersecting Lines & Vertices", fontStyle: "title", color: "#1f2937" },
+            { title: "Triangle", speakText: "Three lines meeting at three points not on one line form a triangle.", boardText: "• 3 crossing lines -> Triangle & 3 vertices", fontStyle: "body", color: "#374151", drawKind: "aha_triangle" },
+            { title: "Your Turn", speakText: "Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms and what are its vertices?", boardText: "Your Turn: X, Y, Z — shape & vertices?", fontStyle: "accent", color: "#2563eb" }
+          ],
+          checkKeywords: ["triangle", "x", "y", "z"]
+        }
+      }
+    };
+
+    const GRADE_SUBJECT_CHAPTERS = Object.assign({}, BUILTIN_CHAPTERS, window.GRADE_CHAPTERS || {});
+    const GRADE_PROMPTS = {
+      "4": Object.assign({}, BUILTIN_PROMPTS["4"], (window.GRADE_PROMPTS && window.GRADE_PROMPTS["4"]) || {}),
+      "7": Object.assign({}, BUILTIN_PROMPTS["7"], (window.GRADE_PROMPTS && window.GRADE_PROMPTS["7"]) || {})
+    };
+    const SECTIONS = ["Explorer", "Builder", "Challenger", "Practice", "Mastery"];
 
     let flowState = {
       selectedGrade: "4",
       selectedSubject: "Maths",
-      selectedChapter: (GRADE_SUBJECT_CHAPTERS["4"] && GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0]) || "Chapter 1: Shapes Around Us",
-      expandedChapter: (GRADE_SUBJECT_CHAPTERS["4"] && GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0]) || "Chapter 1: Shapes Around Us",
+      selectedChapter: GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0],
+      expandedChapter: GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0],
       activeSection: "Explorer",
       showPage1Image: false,
       explorerSolved: {},
@@ -619,8 +642,8 @@
     loadFlowState();
 
     function getPromptConfig() {
-      const gMap = GRADE_PROMPTS[flowState.selectedGrade] || {};
-      return gMap[flowState.selectedSubject] || FALLBACK_PROMPT;
+      const gMap = GRADE_PROMPTS[flowState.selectedGrade] || BUILTIN_PROMPTS["4"];
+      return gMap[flowState.selectedSubject] || BUILTIN_PROMPTS["4"]["Maths"];
     }
 
     let lessonRunId = 0;
@@ -650,7 +673,7 @@
       const cfg = getPromptConfig();
       document.getElementById("gradeChapterHint").textContent = "Grade " + flowState.selectedGrade + " • " + cfg.hintSummary;
       const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
-      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort;
+      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v27";
       document.getElementById("lessonTag").textContent = "GRADE " + flowState.selectedGrade + " • " + flowState.selectedSubject.toUpperCase();
       document.getElementById("lessonBody").innerHTML =
         "<strong>" + cfg.wordsMeaning + "</strong><br /><br />" +
@@ -663,18 +686,18 @@
 
     const canvas = document.getElementById("board");
     const ctx = canvas.getContext("2d");
-    let drawing = false, tool = "pen", color = "#1f2937", voiceOn = true, noteY = 48;
+    let drawing = false, tool = "pen", color = "#1f2937", voiceOn = true, noteY = 46;
     let activeRecognition = null;
 
     function getTextStartX() {
-      return flowState.showPage1Image ? 215 : 32;
+      return flowState.showPage1Image ? 210 : 28;
     }
 
     function drawPage1BookCard() {
       if (!flowState.showPage1Image) return;
       const cfg = getPromptConfig();
-      const card = cfg.pageCard || FALLBACK_PROMPT.pageCard;
-      const x = 14, y = 18, w = 186, h = 165;
+      const card = cfg.pageCard || { badge: "PAGE 1", heading: "Shapes", caption: "2D & 3D" };
+      const x = 12, y = 16, w = 180, h = 150;
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
@@ -685,26 +708,26 @@
       ctx.strokeRect(x, y, w, h);
 
       ctx.fillStyle = "#f3f4f6";
-      ctx.fillRect(x, y, w, 22);
+      ctx.fillRect(x, y, w, 20);
       ctx.fillStyle = "#374151";
-      ctx.font = "bold 9.5px sans-serif";
-      ctx.fillText(card.badge, x + 8, y + 14);
+      ctx.font = "bold 9px sans-serif";
+      ctx.fillText(card.badge, x + 8, y + 13);
 
       ctx.fillStyle = "#1f2937";
       ctx.font = "600 18px 'Caveat', cursive";
-      ctx.fillText(card.heading, x + 10, y + 46);
+      ctx.fillText(card.heading, x + 10, y + 44);
 
       ctx.strokeStyle = "#2563eb";
       ctx.lineWidth = 1.8;
-      ctx.strokeRect(x + 14, y + 60, 32, 32);
+      ctx.strokeRect(x + 14, y + 58, 30, 30);
       ctx.strokeStyle = "#7c3aed";
       ctx.beginPath();
-      ctx.arc(x + 76, y + 76, 16, 0, Math.PI * 2);
+      ctx.arc(x + 72, y + 73, 15, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.fillStyle = "#4b5563";
       ctx.font = "16px 'Patrick Hand', cursive";
-      ctx.fillText(card.caption, x + 10, y + 122);
+      ctx.fillText(card.caption, x + 10, y + 116);
       ctx.restore();
     }
 
@@ -712,10 +735,125 @@
       flowState.showPage1Image = !flowState.showPage1Image;
       saveFlowState();
       syncPageImgButton();
-      clearBoard();
+      renderStaticAhaBoard();
     }
 
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+    function drawSegmentInstant(x1, y1, x2, y2, strokeColor, lineWidth, dashed) {
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = strokeColor || "#2563eb";
+      ctx.lineWidth = lineWidth || 2;
+      if (dashed) ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderStaticAhaBoard() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      noteY = 46;
+      drawPage1BookCard();
+
+      const cfg = getPromptConfig();
+      const sx = getTextStartX();
+      const lines = (cfg.steps || []).map(function (s) { return s; });
+
+      lines.forEach(function (st, idx) {
+        ctx.save();
+        ctx.globalCompositeOperation = "source-over";
+        if (st.fontStyle === "title") {
+          ctx.font = "700 28px 'Caveat', cursive";
+          ctx.fillStyle = "#1f2937";
+          ctx.fillText(st.boardText, sx, noteY);
+          noteY += 36;
+        } else if (st.fontStyle === "accent") {
+          ctx.font = "600 21px 'Patrick Hand', cursive";
+          ctx.fillStyle = "#2563eb";
+          ctx.fillText(st.boardText, sx, noteY);
+          noteY += 28;
+        } else {
+          ctx.font = "20px 'Patrick Hand', cursive";
+          ctx.fillStyle = "#374151";
+          ctx.fillText(st.boardText, sx, noteY);
+          noteY += 28;
+        }
+        ctx.restore();
+      });
+
+      const rightColX = Math.max(sx + 250, canvas.width * 0.56);
+      const topY = 56;
+
+      if (flowState.selectedGrade === "4") {
+        // Prism
+        const px = rightColX, py = topY + 24, pw = 62, ph = 54, dx = 18, dy = -14;
+        drawSegmentInstant(px, py, px + pw, py, "#2563eb", 2, false);
+        drawSegmentInstant(px + pw, py, px + pw, py + ph, "#2563eb", 2, false);
+        drawSegmentInstant(px + pw, py + ph, px, py + ph, "#2563eb", 2, false);
+        drawSegmentInstant(px, py + ph, px, py, "#2563eb", 2, false);
+        drawSegmentInstant(px + dx, py + dy, px + pw + dx, py + dy, "#2563eb", 1.6, false);
+        drawSegmentInstant(px + pw + dx, py + dy, px + pw + dx, py + ph + dy, "#2563eb", 1.6, false);
+        drawSegmentInstant(px, py, px + dx, py + dy, "#2563eb", 1.6, false);
+        drawSegmentInstant(px + pw, py, px + pw + dx, py + dy, "#2563eb", 1.6, false);
+        drawSegmentInstant(px + pw, py + ph, px + pw + dx, py + ph + dy, "#2563eb", 1.6, false);
+        drawSegmentInstant(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.4, true);
+        drawSegmentInstant(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.4, true);
+        drawSegmentInstant(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.4, true);
+
+        ctx.save();
+        ctx.font = "17px 'Caveat', cursive";
+        ctx.fillStyle = "#374151";
+        ctx.fillText("Base", px + 18, py - 18);
+        ctx.fillText("Base", px + 18, py + ph + 20);
+        ctx.restore();
+
+        // Pyramid
+        const qx = rightColX + 122, qy = topY + 60, qw = 66, qd = 20;
+        const apex = { x: qx + qw / 2 + 8, y: topY + 4 };
+        drawSegmentInstant(qx, qy, qx + qw, qy, "#6d28d9", 2, false);
+        drawSegmentInstant(qx + qw, qy, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.8, false);
+        drawSegmentInstant(qx + qd, qy - qd * 0.6, qx + qw + qd, qy - qd * 0.6, "#6b7280", 1.4, true);
+        drawSegmentInstant(qx, qy, qx + qd, qy - qd * 0.6, "#6b7280", 1.4, true);
+        drawSegmentInstant(apex.x, apex.y, qx, qy, "#6d28d9", 2, false);
+        drawSegmentInstant(apex.x, apex.y, qx + qw, qy, "#6d28d9", 2, false);
+        drawSegmentInstant(apex.x, apex.y, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.8, false);
+        drawSegmentInstant(apex.x, apex.y, qx + qd, qy - qd * 0.6, "#6b7280", 1.4, true);
+
+        ctx.save();
+        ctx.font = "17px 'Caveat', cursive";
+        ctx.fillStyle = "#374151";
+        ctx.fillText("Apex", apex.x - 14, apex.y - 6);
+        ctx.fillText("Base", qx + 20, qy + 20);
+        ctx.restore();
+
+        // Sticky summary note
+        const cardW = 165, cardH = 110;
+        const cardX = Math.max(sx + 250, canvas.width - cardW - 20);
+        const cardY = Math.max(198, canvas.height - cardH - 18);
+        ctx.save();
+        ctx.fillStyle = "#fef9c3";
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(cardX, cardY, cardW, cardH);
+        ctx.strokeRect(cardX, cardY, cardW, cardH);
+        ctx.fillStyle = "#1f2937";
+        ctx.font = "700 18px 'Caveat', cursive";
+        ctx.fillText("Summary", cardX + 12, cardY + 24);
+        ctx.font = "16px 'Patrick Hand', cursive";
+        ctx.fillText("• Square: 4 equal sides", cardX + 12, cardY + 46);
+        ctx.fillText("• Prism: 2 matching bases", cardX + 12, cardY + 68);
+        ctx.fillText("• Pyramid: 1 top apex", cardX + 12, cardY + 90);
+        ctx.restore();
+      } else {
+        const tx = rightColX + 20, ty = 135;
+        drawSegmentInstant(tx, ty, tx + 96, ty, "#2563eb", 2.2, false);
+        drawSegmentInstant(tx + 96, ty, tx + 48, ty - 72, "#047857", 2.2, false);
+        drawSegmentInstant(tx + 48, ty - 72, tx, ty, "#6d28d9", 2.2, false);
+      }
+    }
 
     function syncCanvasSize() {
       const rect = canvas.getBoundingClientRect();
@@ -724,7 +862,7 @@
       canvas.height = Math.round(rect.height);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      drawPage1BookCard();
+      renderStaticAhaBoard();
     }
     window.addEventListener("resize", syncCanvasSize);
     if (document.fonts && document.fonts.ready) {
@@ -753,95 +891,75 @@
       ctx.restore();
     }
 
-    async function drawAhaPrismAndPyramid(myRunId) {
-      const rightColX = Math.max(getTextStartX() + 260, canvas.width * 0.56);
+    async function drawBoardShape(kind, myRunId) {
+      const sx = getTextStartX();
+      const rightColX = Math.max(sx + 250, canvas.width * 0.56);
       const topY = 56;
 
-      // Prism (left solid on right side, matching AhaBoard layout)
-      const px = rightColX, py = topY + 24, pw = 64, ph = 56, dx = 18, dy = -14;
-      // Front face
-      await animateSegment(px, py, px + pw, py, "#2563eb", 2, false, myRunId);
-      await animateSegment(px + pw, py, px + pw, py + ph, "#2563eb", 2, false, myRunId);
-      await animateSegment(px + pw, py + ph, px, py + ph, "#2563eb", 2, false, myRunId);
-      await animateSegment(px, py + ph, px, py, "#2563eb", 2, false, myRunId);
-      // Back & connecting edges
-      await animateSegment(px + dx, py + dy, px + pw + dx, py + dy, "#2563eb", 1.6, false, myRunId);
-      await animateSegment(px + pw + dx, py + dy, px + pw + dx, py + ph + dy, "#2563eb", 1.6, false, myRunId);
-      await animateSegment(px, py, px + dx, py + dy, "#2563eb", 1.6, false, myRunId);
-      await animateSegment(px + pw, py, px + pw + dx, py + dy, "#2563eb", 1.6, false, myRunId);
-      await animateSegment(px + pw, py + ph, px + pw + dx, py + ph + dy, "#2563eb", 1.6, false, myRunId);
-      // Hidden dashed edges
-      await animateSegment(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.4, true, myRunId);
-      await animateSegment(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.4, true, myRunId);
-      await animateSegment(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.4, true, myRunId);
-      if (myRunId !== lessonRunId) return;
-
-      ctx.save();
-      ctx.font = "17px 'Caveat', cursive";
-      ctx.fillStyle = "#374151";
-      ctx.fillText("Base", px + 18, py - 18);
-      ctx.fillText("Base", px + 18, py + ph + 20);
-      ctx.restore();
-
-      // Pyramid (right solid on right side)
-      const qx = rightColX + 125, qy = topY + 62, qw = 68, qd = 22;
-      const apex = { x: qx + qw / 2 + 8, y: topY + 4 };
-      await animateSegment(qx, qy, qx + qw, qy, "#6d28d9", 2, false, myRunId);
-      await animateSegment(qx + qw, qy, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.8, false, myRunId);
-      await animateSegment(qx + qd, qy - qd * 0.6, qx + qw + qd, qy - qd * 0.6, "#6b7280", 1.4, true, myRunId);
-      await animateSegment(qx, qy, qx + qd, qy - qd * 0.6, "#6b7280", 1.4, true, myRunId);
-      await animateSegment(apex.x, apex.y, qx, qy, "#6d28d9", 2, false, myRunId);
-      await animateSegment(apex.x, apex.y, qx + qw, qy, "#6d28d9", 2, false, myRunId);
-      await animateSegment(apex.x, apex.y, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.8, false, myRunId);
-      await animateSegment(apex.x, apex.y, qx + qd, qy - qd * 0.6, "#6b7280", 1.4, true, myRunId);
-      if (myRunId !== lessonRunId) return;
-
-      ctx.save();
-      ctx.font = "17px 'Caveat', cursive";
-      ctx.fillStyle = "#374151";
-      ctx.fillText("Apex", apex.x - 14, apex.y - 6);
-      ctx.fillText("Base", qx + 22, qy + 20);
-      ctx.restore();
-    }
-
-    function drawAhaSummaryCard() {
-      const cardW = 165, cardH = 115;
-      const x = Math.max(getTextStartX() + 260, canvas.width - cardW - 22);
-      const y = Math.max(205, canvas.height - cardH - 22);
-
-      ctx.save();
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#fef9c3";
-      ctx.strokeStyle = "#fde047";
-      ctx.lineWidth = 1.2;
-      ctx.fillRect(x, y, cardW, cardH);
-      ctx.strokeRect(x, y, cardW, cardH);
-
-      ctx.fillStyle = "#1f2937";
-      ctx.font = "700 18px 'Caveat', cursive";
-      ctx.fillText("Summary", x + 12, y + 24);
-      ctx.font = "16px 'Patrick Hand', cursive";
-      ctx.fillText("• Square: 4 equal sides", x + 12, y + 48);
-      ctx.fillText("• Prism: 2 matching bases", x + 12, y + 70);
-      ctx.fillText("• Pyramid: 1 top apex", x + 12, y + 92);
-      ctx.restore();
-    }
-
-    async function drawAhaTriangle(myRunId) {
-      const tx = Math.max(getTextStartX() + 260, canvas.width * 0.58);
-      const ty = 130;
-      await animateSegment(tx, ty, tx + 96, ty, "#2563eb", 2.2, false, myRunId);
-      await animateSegment(tx + 96, ty, tx + 48, ty - 72, "#047857", 2.2, false, myRunId);
-      await animateSegment(tx + 48, ty - 72, tx, ty, "#6d28d9", 2.2, false, myRunId);
-    }
-
-    async function drawBoardShape(kind, myRunId) {
       if (kind === "aha_prism_pyramid") {
-        await drawAhaPrismAndPyramid(myRunId);
+        const px = rightColX, py = topY + 24, pw = 62, ph = 54, dx = 18, dy = -14;
+        await animateSegment(px, py, px + pw, py, "#2563eb", 2, false, myRunId);
+        await animateSegment(px + pw, py, px + pw, py + ph, "#2563eb", 2, false, myRunId);
+        await animateSegment(px + pw, py + ph, px, py + ph, "#2563eb", 2, false, myRunId);
+        await animateSegment(px, py + ph, px, py, "#2563eb", 2, false, myRunId);
+        await animateSegment(px + dx, py + dy, px + pw + dx, py + dy, "#2563eb", 1.6, false, myRunId);
+        await animateSegment(px + pw + dx, py + dy, px + pw + dx, py + ph + dy, "#2563eb", 1.6, false, myRunId);
+        await animateSegment(px, py, px + dx, py + dy, "#2563eb", 1.6, false, myRunId);
+        await animateSegment(px + pw, py, px + pw + dx, py + dy, "#2563eb", 1.6, false, myRunId);
+        await animateSegment(px + pw, py + ph, px + pw + dx, py + ph + dy, "#2563eb", 1.6, false, myRunId);
+        await animateSegment(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.4, true, myRunId);
+        await animateSegment(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.4, true, myRunId);
+        await animateSegment(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.4, true, myRunId);
+        if (myRunId !== lessonRunId) return;
+
+        ctx.save();
+        ctx.font = "17px 'Caveat', cursive";
+        ctx.fillStyle = "#374151";
+        ctx.fillText("Base", px + 18, py - 18);
+        ctx.fillText("Base", px + 18, py + ph + 20);
+        ctx.restore();
+
+        const qx = rightColX + 122, qy = topY + 60, qw = 66, qd = 20;
+        const apex = { x: qx + qw / 2 + 8, y: topY + 4 };
+        await animateSegment(qx, qy, qx + qw, qy, "#6d28d9", 2, false, myRunId);
+        await animateSegment(qx + qw, qy, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.8, false, myRunId);
+        await animateSegment(qx + qd, qy - qd * 0.6, qx + qw + qd, qy - qd * 0.6, "#6b7280", 1.4, true, myRunId);
+        await animateSegment(qx, qy, qx + qd, qy - qd * 0.6, "#6b7280", 1.4, true, myRunId);
+        await animateSegment(apex.x, apex.y, qx, qy, "#6d28d9", 2, false, myRunId);
+        await animateSegment(apex.x, apex.y, qx + qw, qy, "#6d28d9", 2, false, myRunId);
+        await animateSegment(apex.x, apex.y, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.8, false, myRunId);
+        await animateSegment(apex.x, apex.y, qx + qd, qy - qd * 0.6, "#6b7280", 1.4, true, myRunId);
+        if (myRunId !== lessonRunId) return;
+
+        ctx.save();
+        ctx.font = "17px 'Caveat', cursive";
+        ctx.fillStyle = "#374151";
+        ctx.fillText("Apex", apex.x - 14, apex.y - 6);
+        ctx.fillText("Base", qx + 20, qy + 20);
+        ctx.restore();
       } else if (kind === "aha_summary_card") {
-        drawAhaSummaryCard();
+        const cardW = 165, cardH = 110;
+        const cardX = Math.max(sx + 250, canvas.width - cardW - 20);
+        const cardY = Math.max(198, canvas.height - cardH - 18);
+        ctx.save();
+        ctx.fillStyle = "#fef9c3";
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(cardX, cardY, cardW, cardH);
+        ctx.strokeRect(cardX, cardY, cardW, cardH);
+        ctx.fillStyle = "#1f2937";
+        ctx.font = "700 18px 'Caveat', cursive";
+        ctx.fillText("Summary", cardX + 12, cardY + 24);
+        ctx.font = "16px 'Patrick Hand', cursive";
+        ctx.fillText("• Square: 4 equal sides", cardX + 12, cardY + 46);
+        ctx.fillText("• Prism: 2 matching bases", cardX + 12, cardY + 68);
+        ctx.fillText("• Pyramid: 1 top apex", cardX + 12, cardY + 90);
+        ctx.restore();
       } else if (kind === "aha_triangle") {
-        await drawAhaTriangle(myRunId);
+        const tx = rightColX + 20, ty = 135;
+        await animateSegment(tx, ty, tx + 96, ty, "#2563eb", 2.2, false, myRunId);
+        await animateSegment(tx + 96, ty, tx + 48, ty - 72, "#047857", 2.2, false, myRunId);
+        await animateSegment(tx + 48, ty - 72, tx, ty, "#6d28d9", 2.2, false, myRunId);
       }
     }
 
@@ -883,8 +1001,8 @@
       flowState.activeSection = "Explorer";
       saveFlowState();
 
-      clearBoard();
       syncGradeButtonsAndLesson();
+      renderStaticAhaBoard();
       if (document.getElementById("view-chapters").classList.contains("active")) renderSubjectAndChapters();
       addMsg("Switched to Grade " + grade + " (" + flowState.selectedChapter + "). Tap 'Start Slow Lesson'.", "ai");
     }
@@ -1167,7 +1285,7 @@
     function setColor(c) { color = c; setTool("pen"); }
     function clearBoard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      noteY = 48;
+      noteY = 46;
       drawPage1BookCard();
     }
 
