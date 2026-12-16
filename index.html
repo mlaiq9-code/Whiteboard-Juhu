@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — AhaBoard Style (?v=28)</title>
+  <title>Whiteboard-Juhu — Basic Shapes & Cached AI Tutor (?v=29)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -73,7 +73,7 @@
     .brand h1 { font-size: 13px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
     .brand span {
       font-size: 10px; color: var(--muted); display: block;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 165px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;
     }
 
     .header-actions {
@@ -432,7 +432,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Grade 4 • Maths • Ch 1 • v28</span>
+        <span id="subBanner">Grade 4 • Maths • Ch 1 • v29</span>
       </div>
     </div>
 
@@ -491,15 +491,15 @@
 
     <section class="chat-panel">
       <div class="chat-header">
-        <span>Ask Any Shape / Short Answer</span>
+        <span>Ask & Learn Any Shape</span>
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Ask about any shape (e.g., "Explain cylinder", "Draw a cone", "What is a hexagon?") and the AI will draw & explain it on the board!</div>
+        <div class="msg ai">Ask "teach me about rectangle", "explain triangle", "draw a circle", or ask about cylinder, cone, or cube. Answers are saved automatically so repeats don't re-call the API!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="Ask about cylinder, cone, cube, sphere..." required />
+        <input id="promptInput" type="text" placeholder="Teach me about rectangle, triangle, circle..." required />
         <button class="send-btn" type="submit">Send</button>
       </form>
     </section>
@@ -541,8 +541,8 @@
     </div>
   </div>
 
-  <script src="grade4-chapters.js?v=28"></script>
-  <script src="grade7-chapters.js?v=28"></script>
+  <script src="grade4-chapters.js?v=29"></script>
+  <script src="grade7-chapters.js?v=29"></script>
   <script>
     window.onerror = function (msg, url, line) {
       var b = document.getElementById("errorBanner");
@@ -553,7 +553,7 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v28";
+    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v29";
     const MODEL_NAME = "gemini-2.5-flash";
 
     const BUILTIN_CHAPTERS = {
@@ -576,67 +576,102 @@
     const BUILTIN_PROMPTS = {
       "4": {
         "Maths": {
-          hintSummary: "Ch 1: Shapes Around Us (Prism vs Pyramid)",
-          wordsMeaning: "Why 'Square'? 4 equal straight sides and 4 corners. 2D shapes are flat; 3D solids have depth, faces, edges, and corners.",
-          symbolAndUse: "Prism vs. Pyramid: A Prism has two matching bases; a Pyramid has triangular faces meeting at a single top point (Apex).",
-          example: "Board Study: Handwritten notes on left, 2x large Prism & Pyramid on right, and Summary card right below explanation.",
-          question: "Your Turn (Short Answer): What is the difference between a Prism and a Pyramid, or ask about any other shape!",
-          hint: "Prism has two matching bases; Pyramid has sides meeting at a top point (apex).",
-          pageCard: { badge: "PAGE 1 • SHAPES AROUND US", heading: "2D -> 3D Solids", caption: "Square, Prism & Pyramid" },
+          hintSummary: "Ch 1: Basic Shapes (Square, Rectangle, Triangle, Circle)",
+          wordsMeaning: "Basic 2D Shapes & Why Named: Square = 4 equal sides; Rectangle = opposite sides equal; Triangle = 3 sides & 3 corners; Circle = round curve, 0 corners.",
+          symbolAndUse: "3D Solids: Prism has 2 matching bases; Pyramid has triangular faces meeting at 1 top point (Apex).",
+          example: "Left: Basic shapes & Summary card below. Right: 2D & 3D shapes with plenty of space.",
+          question: "Ask 'teach me about rectangle', 'triangle', or 'circle', or answer: How is a Rectangle different from a Square?",
+          hint: "A Rectangle has 4 corners and opposite sides equal (length and breadth), while a Square has all 4 sides equal.",
+          pageCard: { badge: "PAGE 1 • SHAPES AROUND US", heading: "Basic & 3D Shapes", caption: "Square, Rect, Tri, Circle" },
           steps: [
-            { title: "Heading", speakText: "Let us write this cleanly. A square has four equal straight sides and four corners.", boardText: "Why 'Square'? 4 equal sides & 4 corners", fontStyle: "title", color: "#1f2937" },
-            { title: "Prism vs Pyramid", speakText: "Look at the large solids right beside the notes. A prism has two matching bases, while a pyramid tapers to an apex.", boardText: "• Prism: 2 matching bases, straight sides", fontStyle: "body", color: "#374151", drawKind: "aha_prism_pyramid" },
-            { title: "Apex Note", speakText: "On a pyramid, the side faces meet at one point at the top called the apex.", boardText: "• Pyramid: 1 base, sides meet at apex", fontStyle: "body", color: "#374151" },
-            { title: "Summary", speakText: "Here is the summary card directly below our explanation.", boardText: "• Dashed lines show hidden back edges", fontStyle: "body", color: "#374151", drawKind: "aha_summary_card" },
-            { title: "Your Turn", speakText: "Your turn. Ask about any shape like a cylinder, cone, or cube, or tell how a prism and pyramid differ.", boardText: "Your Turn: Prism vs Pyramid — or ask any shape!", fontStyle: "accent", color: "#2563eb" }
-          ],
-          checkKeywords: ["base", "apex", "top", "point", "equal", "side", "corner", "prism", "pyramid", "square"]
+            { title: "Basic Shapes", speakText: "Let us start with basic 2D shapes: Square has 4 equal sides, Rectangle has opposite sides equal.", boardText: "Basic Shapes: Square (4 equal), Rectangle (opp. equal)", fontStyle: "title", color: "#1f2937" },
+            { title: "Triangle & Circle", speakText: "A Triangle has 3 sides and 3 corners, while a Circle is round with zero corners.", boardText: "• Triangle: 3 sides, 3 corners | Circle: round, 0 corners", fontStyle: "body", color: "#374151", drawKind: "basic_four_shapes" },
+            { title: "Prism & Pyramid", speakText: "On the right below, a Prism has two matching bases and a Pyramid tapers to one top apex.", boardText: "• Prism: 2 matching bases | Pyramid: 1 top apex", fontStyle: "body", color: "#374151" },
+            { title: "Summary", speakText: "Here is a neat summary right below our explanation.", boardText: "• Always count sides, corners, and matching bases", fontStyle: "body", color: "#374151", drawKind: "aha_summary_card" },
+            { title: "Your Turn", speakText: "Ask me to teach you about rectangle, triangle, circle, or any other shape!", boardText: "Ask: 'Teach me about rectangle / triangle / circle'", fontStyle: "accent", color: "#2563eb" }
+          ]
         }
       },
       "7": {
         "Maths": {
-          hintSummary: "Ch 7: Intersecting Lines",
+          hintSummary: "Ch 7: Intersecting Lines & Triangles",
           wordsMeaning: "Intersecting lines cross each other; vertices are corner points where two sides meet.",
           symbolAndUse: "Three straight lines crossing at three non-collinear points form a triangle.",
-          example: "Board Study: Lines crossing to form a triangle with three vertices.",
-          question: "Your Turn (Short Answer): Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms and what are its vertices?",
+          example: "Left: Key concepts & Summary. Right: Triangle with vertices.",
+          question: "Ask about any shape or answer: Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms?",
           hint: "Three non-collinear crossing lines form a triangle with vertices X, Y, and Z.",
           pageCard: { badge: "GRADE 7 • CH 7", heading: "Intersecting Lines", caption: "3 lines -> Triangle" },
           steps: [
-            { title: "Heading", speakText: "Intersecting lines cross each other, and vertices are corner points.", boardText: "Intersecting Lines & Vertices", fontStyle: "title", color: "#1f2937" },
+            { title: "Intersecting Lines", speakText: "Intersecting lines cross each other, and vertices are corner points.", boardText: "Intersecting Lines & Vertices", fontStyle: "title", color: "#1f2937" },
             { title: "Triangle", speakText: "Three lines meeting at three points not on one line form a triangle.", boardText: "• 3 crossing lines -> Triangle & 3 vertices", fontStyle: "body", color: "#374151", drawKind: "aha_triangle" },
-            { title: "Your Turn", speakText: "Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms and what are its vertices?", boardText: "Your Turn: X, Y, Z — shape & vertices?", fontStyle: "accent", color: "#2563eb" }
-          ],
-          checkKeywords: ["triangle", "x", "y", "z"]
+            { title: "Summary", speakText: "Summary note right below the explanation.", boardText: "• Non-collinear points do not lie on one straight line", fontStyle: "body", color: "#374151", drawKind: "aha_summary_card" },
+            { title: "Your Turn", speakText: "What shape forms when lines p, q, and r cross at X, Y, and Z?", boardText: "Your Turn: X, Y, Z — shape & vertices?", fontStyle: "accent", color: "#2563eb" }
+          ]
         }
       }
     };
 
     const SHAPE_LIBRARY = {
+      square: {
+        name: "Square",
+        bullets: [
+          "• 4 straight sides of EQUAL length",
+          "• 4 corners (right angles, 90 deg each)",
+          "• Example: chessboard square or window pane"
+        ],
+        speak: "A square is a flat shape with four straight sides of equal length and four square corners. Every side is the exact same length."
+      },
+      rectangle: {
+        name: "Rectangle",
+        bullets: [
+          "• 4 straight sides with OPPOSITE sides equal",
+          "• Has Length (longer pair) & Breadth (shorter pair)",
+          "• 4 corners (90 deg each), like a book or door"
+        ],
+        speak: "A rectangle has four straight sides and four corners, where opposite sides are equal in length—a longer length and a shorter breadth."
+      },
+      triangle: {
+        name: "Triangle",
+        bullets: [
+          "• Flat 2D shape with 3 straight sides",
+          "• 3 corners (vertices) & 3 angles",
+          "• Example: slice of pizza or road yield sign"
+        ],
+        speak: "A triangle is a flat shape made of three straight sides meeting at three corners. 'Tri' means three."
+      },
+      circle: {
+        name: "Circle",
+        bullets: [
+          "• Flat 2D round shape with 1 curved edge",
+          "• 0 straight sides and 0 corners",
+          "• Example: coin, wheel, or clock face"
+        ],
+        speak: "A circle is a round flat shape with one continuous curved boundary and zero straight sides or corners."
+      },
       cylinder: {
         name: "Cylinder",
         bullets: [
           "• 2 flat circular bases (top & bottom)",
           "• 1 curved surface wrapping around",
-          "• 0 corners (vertices)"
+          "• 0 corners (vertices), like a tin can"
         ],
-        speak: "A cylinder has two flat circular bases at the top and bottom connected by one smooth curved surface, with zero corners."
+        speak: "A cylinder has two flat circular ends at the top and bottom joined by one curved surface, with zero corners."
       },
       cone: {
         name: "Cone",
         bullets: [
           "• 1 flat circular base at the bottom",
-          "• 1 curved surface tapering to 1 Apex",
+          "• 1 curved surface tapering to 1 top Apex",
           "• Example: ice-cream cone or party hat"
         ],
-        speak: "A cone has one flat circular base and a curved surface that tapers smoothly to a single top point called the apex."
+        speak: "A cone has one flat circular base and a curved side that narrows to a single point at the top called the apex."
       },
       sphere: {
         name: "Sphere",
         bullets: [
-          "• Perfectly round 3D ball shape",
+          "• Round 3D ball shape",
           "• 0 flat faces, 0 edges, 0 corners",
-          "• Every point is equal distance from center"
+          "• Example: football or marble"
         ],
         speak: "A sphere is a completely round three-dimensional shape like a ball, with no flat faces, edges, or corners."
       },
@@ -647,7 +682,7 @@
           "• 12 equal edges & 8 corners",
           "• Example: dice or Rubik's cube"
         ],
-        speak: "A cube is a three-dimensional solid with six equal square faces, twelve equal edges, and eight corners."
+        speak: "A cube is a solid box with six equal square faces, twelve equal edges, and eight corners."
       },
       cuboid: {
         name: "Cuboid",
@@ -656,70 +691,34 @@
           "• 12 edges & 8 right-angle corners",
           "• Example: shoebox or brick"
         ],
-        speak: "A cuboid is a box-shaped solid with six rectangular faces where opposite faces are identical, plus twelve edges and eight corners."
-      },
-      triangle: {
-        name: "Triangle",
-        bullets: [
-          "• Flat 2D shape with 3 straight sides",
-          "• 3 corners (vertices) & 3 angles",
-          "• Angles always add up to 180 degrees"
-        ],
-        speak: "A triangle is a flat two-dimensional shape with three straight sides and three corners."
-      },
-      circle: {
-        name: "Circle",
-        bullets: [
-          "• Flat 2D round closed curve",
-          "• 0 straight sides & 0 corners",
-          "• All edge points are equidistant from center"
-        ],
-        speak: "A circle is a flat round shape with one continuous curved edge and zero corners."
+        speak: "A cuboid is a box shape with six rectangular faces where opposite faces match, plus twelve edges and eight corners."
       },
       pentagon: {
         name: "Pentagon",
         bullets: [
-          "• Flat 2D polygon with 5 straight sides",
+          "• Flat 2D shape with 5 straight sides",
           "• 5 corners (vertices)",
           "• 'Penta' means five"
         ],
-        speak: "A pentagon is a five-sided flat polygon with five corners."
+        speak: "A pentagon is a flat shape with five straight sides and five corners."
       },
       hexagon: {
         name: "Hexagon",
         bullets: [
-          "• Flat 2D polygon with 6 straight sides",
+          "• Flat 2D shape with 6 straight sides",
           "• 6 corners (vertices)",
-          "• Seen in honeycombs & bolts"
+          "• Seen in honeycombs"
         ],
-        speak: "A hexagon is a six-sided flat polygon with six corners, just like a honeycomb cell."
+        speak: "A hexagon is a flat shape with six straight sides and six corners, like a honeycomb cell."
       },
       octagon: {
         name: "Octagon",
         bullets: [
-          "• Flat 2D polygon with 8 straight sides",
+          "• Flat 2D shape with 8 straight sides",
           "• 8 corners (vertices)",
-          "• Example: a STOP traffic sign"
+          "• Example: stop sign"
         ],
-        speak: "An octagon has eight straight sides and eight corners, like a standard stop sign."
-      },
-      rhombus: {
-        name: "Rhombus",
-        bullets: [
-          "• 4 equal straight sides (tilted square)",
-          "• Opposite sides are parallel",
-          "• Opposite angles are equal"
-        ],
-        speak: "A rhombus has four equal straight sides with opposite sides parallel, like a tilted diamond."
-      },
-      trapezium: {
-        name: "Trapezium",
-        bullets: [
-          "• 4-sided quadrilateral",
-          "• Exactly 1 pair of parallel sides",
-          "• Other 2 sides slant inward"
-        ],
-        speak: "A trapezium is a four-sided shape with one pair of parallel sides."
+        speak: "An octagon has eight straight sides and eight corners."
       }
     };
 
@@ -738,19 +737,24 @@
       activeSection: "Explorer",
       showPage1Image: false,
       explorerSolved: {},
-      thinkingLog: []
+      thinkingLog: [],
+      qaCache: {}
     };
 
     function loadFlowState() {
       try {
         const s = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
-        if (s) flowState = Object.assign({}, flowState, s);
+        if (s) flowState = Object.assign({}, flowState, s, { qaCache: (s && s.qaCache) || {} });
       } catch (e) {}
     }
     function saveFlowState() {
       try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(flowState)); } catch (e) {}
     }
     loadFlowState();
+
+    function normalizeQuestionKey(q) {
+      return String(q || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
 
     function getPromptConfig() {
       const gMap = GRADE_PROMPTS[flowState.selectedGrade] || BUILTIN_PROMPTS["4"];
@@ -784,7 +788,7 @@
       const cfg = getPromptConfig();
       document.getElementById("gradeChapterHint").textContent = "Grade " + flowState.selectedGrade + " • " + cfg.hintSummary;
       const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
-      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v28";
+      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v29";
       document.getElementById("lessonTag").textContent = "GRADE " + flowState.selectedGrade + " • " + flowState.selectedSubject.toUpperCase();
       document.getElementById("lessonBody").innerHTML =
         "<strong>" + cfg.wordsMeaning + "</strong><br /><br />" +
@@ -797,24 +801,24 @@
 
     const canvas = document.getElementById("board");
     const ctx = canvas.getContext("2d");
-    let drawing = false, tool = "pen", color = "#1f2937", voiceOn = true, noteY = 44;
+    let drawing = false, tool = "pen", color = "#1f2937", voiceOn = true, noteY = 42;
     let activeRecognition = null;
 
     function getTextStartX() {
-      return flowState.showPage1Image ? 205 : 26;
+      return flowState.showPage1Image ? 195 : 24;
     }
 
-    // Tighter horizontal placement so shapes sit right next to explanation without a wide empty gap
+    // Well-separated right-side drawing column so shapes never touch or hide text on the left
     function getShapesColX() {
       const sx = getTextStartX();
-      return Math.min(sx + 345, Math.max(sx + 295, canvas.width * 0.45));
+      return Math.max(sx + 345, Math.round(canvas.width * 0.49));
     }
 
     function drawPage1BookCard() {
       if (!flowState.showPage1Image) return;
       const cfg = getPromptConfig();
       const card = cfg.pageCard || { badge: "PAGE 1", heading: "Shapes", caption: "2D & 3D" };
-      const x = 12, y = 16, w = 176, h = 146;
+      const x = 12, y = 14, w = 168, h = 142;
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
@@ -832,19 +836,19 @@
 
       ctx.fillStyle = "#1f2937";
       ctx.font = "600 18px 'Caveat', cursive";
-      ctx.fillText(card.heading, x + 10, y + 44);
+      ctx.fillText(card.heading, x + 10, y + 42);
 
       ctx.strokeStyle = "#2563eb";
       ctx.lineWidth = 1.8;
-      ctx.strokeRect(x + 14, y + 58, 30, 30);
+      ctx.strokeRect(x + 14, y + 56, 28, 28);
       ctx.strokeStyle = "#7c3aed";
       ctx.beginPath();
-      ctx.arc(x + 72, y + 73, 15, 0, Math.PI * 2);
+      ctx.arc(x + 68, y + 70, 14, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.fillStyle = "#4b5563";
-      ctx.font = "16px 'Patrick Hand', cursive";
-      ctx.fillText(card.caption, x + 10, y + 116);
+      ctx.font = "15px 'Patrick Hand', cursive";
+      ctx.fillText(card.caption, x + 10, y + 112);
       ctx.restore();
     }
 
@@ -852,7 +856,7 @@
       flowState.showPage1Image = !flowState.showPage1Image;
       saveFlowState();
       syncPageImgButton();
-      renderStaticAhaBoard();
+      renderStaticBoard();
     }
 
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -861,7 +865,7 @@
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
       ctx.strokeStyle = strokeColor || "#2563eb";
-      ctx.lineWidth = lineWidth || 2.4;
+      ctx.lineWidth = lineWidth || 2.3;
       ctx.setLineDash(dashed ? [6, 5] : []);
       ctx.beginPath();
       ctx.moveTo(x1, y1);
@@ -870,11 +874,11 @@
       ctx.restore();
     }
 
-    // Draws the Summary card directly BELOW the explanation notes on the left
+    // Draws Summary card directly BELOW the explanation notes on the left
     function drawSummaryCardBelowExplanation(atY) {
       const sx = getTextStartX();
-      const cardW = 295, cardH = 116;
-      const cardY = atY || (noteY + 12);
+      const cardW = 305, cardH = 122;
+      const cardY = atY || (noteY + 10);
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
@@ -888,67 +892,98 @@
       ctx.font = "700 22px 'Caveat', cursive";
       ctx.fillText("Summary", sx + 14, cardY + 26);
       ctx.font = "18px 'Patrick Hand', cursive";
-      ctx.fillText("• Square: 4 equal sides & 4 corners", sx + 14, cardY + 50);
-      ctx.fillText("• Prism: 2 matching bases, straight sides", sx + 14, cardY + 74);
-      ctx.fillText("• Pyramid: 1 base tapering to 1 top apex", sx + 14, cardY + 98);
+      ctx.fillText("• Square: 4 equal sides | Rect: opp. equal", sx + 14, cardY + 50);
+      ctx.fillText("• Triangle: 3 sides | Circle: round, 0 corner", sx + 14, cardY + 74);
+      ctx.fillText("• Prism: 2 bases | Pyramid: 1 top apex", sx + 14, cardY + 98);
       ctx.restore();
       return cardY + cardH;
     }
 
-    // 2x larger Prism & Pyramid positioned right next to the explanation
-    function drawLargePrismAndPyramidInstant() {
-      const rightColX = getShapesColX();
-      const topY = 48;
-
-      // 2x Prism (124 x 108 front face, 36 x -28 depth)
-      const px = rightColX, py = topY + 46, pw = 124, ph = 108, dx = 36, dy = -28;
-      drawSegmentInstant(px, py, px + pw, py, "#2563eb", 2.5, false);
-      drawSegmentInstant(px + pw, py, px + pw, py + ph, "#2563eb", 2.5, false);
-      drawSegmentInstant(px + pw, py + ph, px, py + ph, "#2563eb", 2.5, false);
-      drawSegmentInstant(px, py + ph, px, py, "#2563eb", 2.5, false);
-
-      drawSegmentInstant(px + dx, py + dy, px + pw + dx, py + dy, "#2563eb", 2.1, false);
-      drawSegmentInstant(px + pw + dx, py + dy, px + pw + dx, py + ph + dy, "#2563eb", 2.1, false);
-      drawSegmentInstant(px, py, px + dx, py + dy, "#2563eb", 2.1, false);
-      drawSegmentInstant(px + pw, py, px + pw + dx, py + dy, "#2563eb", 2.1, false);
-      drawSegmentInstant(px + pw, py + ph, px + pw + dx, py + ph + dy, "#2563eb", 2.1, false);
-
-      // Hidden dashed back edges
-      drawSegmentInstant(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.8, true);
-      drawSegmentInstant(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.8, true);
-      drawSegmentInstant(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.8, true);
+    // Draws the 4 basic shapes (Square, Rectangle, Triangle, Circle) + 3D Prism & Pyramid on the right side
+    function drawBasicAnd3DShapesInstant() {
+      const rx = getShapesColX();
+      const topY = 42;
 
       ctx.save();
-      ctx.font = "600 22px 'Caveat', cursive";
+      ctx.globalCompositeOperation = "source-over";
+      ctx.font = "700 23px 'Caveat', cursive";
       ctx.fillStyle = "#1f2937";
-      ctx.fillText("Base", px + 56, py - 34);
-      ctx.fillText("Base", px + 44, py + ph + 26);
-      ctx.restore();
+      ctx.fillText("Basic 2D Shapes (Why Named)", rx, topY);
 
-      // 2x Pyramid (132 wide base, 40 depth)
-      const qx = rightColX + 195, qy = topY + 130, qw = 132, qd = 40;
-      const apex = { x: qx + qw / 2 + 16, y: topY + 12 };
-      drawSegmentInstant(qx, qy, qx + qw, qy, "#6d28d9", 2.5, false);
-      drawSegmentInstant(qx + qw, qy, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 2.2, false);
-      drawSegmentInstant(qx + qd, qy - qd * 0.6, qx + qw + qd, qy - qd * 0.6, "#6b7280", 1.8, true);
-      drawSegmentInstant(qx, qy, qx + qd, qy - qd * 0.6, "#6b7280", 1.8, true);
-
-      drawSegmentInstant(apex.x, apex.y, qx, qy, "#6d28d9", 2.5, false);
-      drawSegmentInstant(apex.x, apex.y, qx + qw, qy, "#6d28d9", 2.5, false);
-      drawSegmentInstant(apex.x, apex.y, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 2.2, false);
-      drawSegmentInstant(apex.x, apex.y, qx + qd, qy - qd * 0.6, "#6b7280", 1.8, true);
-
-      ctx.save();
-      ctx.font = "600 22px 'Caveat', cursive";
+      // 1. Square (4 equal sides)
+      const s1x = rx, s1y = topY + 14, s1 = 56;
+      drawSegmentInstant(s1x, s1y, s1x + s1, s1y, "#2563eb", 2.3, false);
+      drawSegmentInstant(s1x + s1, s1y, s1x + s1, s1y + s1, "#2563eb", 2.3, false);
+      drawSegmentInstant(s1x + s1, s1y + s1, s1x, s1y + s1, "#2563eb", 2.3, false);
+      drawSegmentInstant(s1x, s1y + s1, s1x, s1y, "#2563eb", 2.3, false);
+      ctx.font = "15px 'Patrick Hand', cursive";
       ctx.fillStyle = "#1f2937";
-      ctx.fillText("Apex", apex.x - 18, apex.y - 8);
-      ctx.fillText("Base", qx + 48, qy + 26);
+      ctx.fillText("Square (4 equal)", s1x - 2, s1y + s1 + 16);
+
+      // 2. Rectangle (longer width, shorter height)
+      const r2x = rx + 82, r2y = topY + 20, rw = 78, rh = 44;
+      drawSegmentInstant(r2x, r2y, r2x + rw, r2y, "#047857", 2.3, false);
+      drawSegmentInstant(r2x + rw, r2y, r2x + rw, r2y + rh, "#047857", 2.3, false);
+      drawSegmentInstant(r2x + rw, r2y + rh, r2x, r2y + rh, "#047857", 2.3, false);
+      drawSegmentInstant(r2x, r2y + rh, r2x, r2y, "#047857", 2.3, false);
+      ctx.fillText("Rectangle (opp.=)", r2x, r2y + rh + 22);
+
+      // 3. Triangle (3 sides)
+      const t3x = rx + 184, t3y = topY + 68;
+      drawSegmentInstant(t3x, t3y, t3x + 62, t3y, "#dc2626", 2.3, false);
+      drawSegmentInstant(t3x + 62, t3y, t3x + 31, t3y - 54, "#dc2626", 2.3, false);
+      drawSegmentInstant(t3x + 31, t3y - 54, t3x, t3y, "#dc2626", 2.3, false);
+      ctx.fillText("Triangle (3 sides)", t3x - 2, t3y + 18);
+
+      // 4. Circle (round, 0 corners)
+      const c4x = rx + 292, c4y = topY + 42, cr = 29;
+      ctx.strokeStyle = "#6d28d9";
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      ctx.arc(c4x, c4y, cr, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#1f2937";
+      ctx.fillText("Circle (0 corner)", c4x - 32, c4y + cr + 16);
+
+      // Lower right: Prism & Pyramid
+      const solidTop = topY + 125;
+      ctx.font = "700 23px 'Caveat', cursive";
+      ctx.fillText("3D Solids: Prism vs Pyramid", rx, solidTop);
+
+      const px = rx + 8, py = solidTop + 34, pw = 88, ph = 76, dx = 26, dy = -20;
+      drawSegmentInstant(px, py, px + pw, py, "#2563eb", 2.2, false);
+      drawSegmentInstant(px + pw, py, px + pw, py + ph, "#2563eb", 2.2, false);
+      drawSegmentInstant(px + pw, py + ph, px, py + ph, "#2563eb", 2.2, false);
+      drawSegmentInstant(px, py + ph, px, py, "#2563eb", 2.2, false);
+      drawSegmentInstant(px + dx, py + dy, px + pw + dx, py + dy, "#2563eb", 1.8, false);
+      drawSegmentInstant(px + pw + dx, py + dy, px + pw + dx, py + ph + dy, "#2563eb", 1.8, false);
+      drawSegmentInstant(px, py, px + dx, py + dy, "#2563eb", 1.8, false);
+      drawSegmentInstant(px + pw, py, px + pw + dx, py + dy, "#2563eb", 1.8, false);
+      drawSegmentInstant(px + pw, py + ph, px + pw + dx, py + ph + dy, "#2563eb", 1.8, false);
+      drawSegmentInstant(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.6, true);
+      drawSegmentInstant(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.6, true);
+      drawSegmentInstant(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.6, true);
+      ctx.font = "18px 'Caveat', cursive";
+      ctx.fillText("Prism (2 bases)", px + 8, py + ph + 20);
+
+      const qx = rx + 165, qy = solidTop + 92, qw = 94, qd = 28;
+      const apex = { x: qx + qw / 2 + 12, y: solidTop + 10 };
+      drawSegmentInstant(qx, qy, qx + qw, qy, "#6d28d9", 2.2, false);
+      drawSegmentInstant(qx + qw, qy, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.9, false);
+      drawSegmentInstant(qx + qd, qy - qd * 0.6, qx + qw + qd, qy - qd * 0.6, "#6b7280", 1.6, true);
+      drawSegmentInstant(qx, qy, qx + qd, qy - qd * 0.6, "#6b7280", 1.6, true);
+      drawSegmentInstant(apex.x, apex.y, qx, qy, "#6d28d9", 2.2, false);
+      drawSegmentInstant(apex.x, apex.y, qx + qw, qy, "#6d28d9", 2.2, false);
+      drawSegmentInstant(apex.x, apex.y, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.9, false);
+      drawSegmentInstant(apex.x, apex.y, qx + qd, qy - qd * 0.6, "#6b7280", 1.6, true);
+      ctx.fillText("Apex", apex.x - 14, apex.y - 6);
+      ctx.fillText("Pyramid (1 apex)", qx + 8, qy + 20);
       ctx.restore();
     }
 
-    function renderStaticAhaBoard() {
+    function renderStaticBoard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      noteY = 44;
+      noteY = 42;
       drawPage1BookCard();
 
       const cfg = getPromptConfig();
@@ -959,33 +994,34 @@
         ctx.save();
         ctx.globalCompositeOperation = "source-over";
         if (st.fontStyle === "title") {
-          ctx.font = "700 28px 'Caveat', cursive";
+          ctx.font = "700 26px 'Caveat', cursive";
           ctx.fillStyle = "#1f2937";
           ctx.fillText(st.boardText, sx, noteY);
-          noteY += 34;
+          noteY += 32;
         } else if (st.fontStyle === "accent") {
-          ctx.font = "600 21px 'Patrick Hand', cursive";
+          ctx.font = "600 20px 'Patrick Hand', cursive";
           ctx.fillStyle = "#2563eb";
           ctx.fillText(st.boardText, sx, noteY);
-          noteY += 28;
+          noteY += 27;
         } else {
-          ctx.font = "20px 'Patrick Hand', cursive";
+          ctx.font = "19px 'Patrick Hand', cursive";
           ctx.fillStyle = "#374151";
           ctx.fillText(st.boardText, sx, noteY);
-          noteY += 27;
+          noteY += 26;
         }
         ctx.restore();
       });
 
+      drawSummaryCardBelowExplanation(noteY + 10);
+
       if (flowState.selectedGrade === "4") {
-        drawLargePrismAndPyramidInstant();
-        drawSummaryCardBelowExplanation(noteY + 8);
+        drawBasicAnd3DShapesInstant();
       } else {
         const rightColX = getShapesColX();
-        const tx = rightColX + 20, ty = 190;
-        drawSegmentInstant(tx, ty, tx + 160, ty, "#2563eb", 2.6, false);
-        drawSegmentInstant(tx + 160, ty, tx + 80, ty - 125, "#047857", 2.6, false);
-        drawSegmentInstant(tx + 80, ty - 125, tx, ty, "#6d28d9", 2.6, false);
+        const tx = rightColX + 30, ty = 175;
+        drawSegmentInstant(tx, ty, tx + 150, ty, "#2563eb", 2.5, false);
+        drawSegmentInstant(tx + 150, ty, tx + 75, ty - 115, "#047857", 2.5, false);
+        drawSegmentInstant(tx + 75, ty - 115, tx, ty, "#6d28d9", 2.5, false);
       }
     }
 
@@ -996,7 +1032,7 @@
       canvas.height = Math.round(rect.height);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      renderStaticAhaBoard();
+      renderStaticBoard();
     }
     window.addEventListener("resize", syncCanvasSize);
     if (document.fonts && document.fonts.ready) {
@@ -1009,9 +1045,9 @@
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
       ctx.strokeStyle = strokeColor || "#2563eb";
-      ctx.lineWidth = lineWidth || 2.4;
+      ctx.lineWidth = lineWidth || 2.3;
       ctx.setLineDash(dashed ? [6, 5] : []);
-      const steps = 12;
+      const steps = 10;
       for (let i = 1; i <= steps; i++) {
         if (myRunId !== lessonRunId) { ctx.restore(); return; }
         const t1 = (i - 1) / steps;
@@ -1020,106 +1056,86 @@
         ctx.moveTo(x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1);
         ctx.lineTo(x1 + (x2 - x1) * t2, y1 + (y2 - y1) * t2);
         ctx.stroke();
-        await sleep(10);
+        await sleep(8);
       }
       ctx.restore();
     }
 
     async function drawBoardShape(kind, myRunId) {
-      const rightColX = getShapesColX();
-      const topY = 48;
-
-      if (kind === "aha_prism_pyramid") {
-        const px = rightColX, py = topY + 46, pw = 124, ph = 108, dx = 36, dy = -28;
-        await animateSegment(px, py, px + pw, py, "#2563eb", 2.5, false, myRunId);
-        await animateSegment(px + pw, py, px + pw, py + ph, "#2563eb", 2.5, false, myRunId);
-        await animateSegment(px + pw, py + ph, px, py + ph, "#2563eb", 2.5, false, myRunId);
-        await animateSegment(px, py + ph, px, py, "#2563eb", 2.5, false, myRunId);
-        await animateSegment(px + dx, py + dy, px + pw + dx, py + dy, "#2563eb", 2.1, false, myRunId);
-        await animateSegment(px + pw + dx, py + dy, px + pw + dx, py + ph + dy, "#2563eb", 2.1, false, myRunId);
-        await animateSegment(px, py, px + dx, py + dy, "#2563eb", 2.1, false, myRunId);
-        await animateSegment(px + pw, py, px + pw + dx, py + dy, "#2563eb", 2.1, false, myRunId);
-        await animateSegment(px + pw, py + ph, px + pw + dx, py + ph + dy, "#2563eb", 2.1, false, myRunId);
-        await animateSegment(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.8, true, myRunId);
-        await animateSegment(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.8, true, myRunId);
-        await animateSegment(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.8, true, myRunId);
-        if (myRunId !== lessonRunId) return;
-
-        ctx.save();
-        ctx.font = "600 22px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("Base", px + 56, py - 34);
-        ctx.fillText("Base", px + 44, py + ph + 26);
-        ctx.restore();
-
-        const qx = rightColX + 195, qy = topY + 130, qw = 132, qd = 40;
-        const apex = { x: qx + qw / 2 + 16, y: topY + 12 };
-        await animateSegment(qx, qy, qx + qw, qy, "#6d28d9", 2.5, false, myRunId);
-        await animateSegment(qx + qw, qy, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 2.2, false, myRunId);
-        await animateSegment(qx + qd, qy - qd * 0.6, qx + qw + qd, qy - qd * 0.6, "#6b7280", 1.8, true, myRunId);
-        await animateSegment(qx, qy, qx + qd, qy - qd * 0.6, "#6b7280", 1.8, true, myRunId);
-        await animateSegment(apex.x, apex.y, qx, qy, "#6d28d9", 2.5, false, myRunId);
-        await animateSegment(apex.x, apex.y, qx + qw, qy, "#6d28d9", 2.5, false, myRunId);
-        await animateSegment(apex.x, apex.y, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 2.2, false, myRunId);
-        await animateSegment(apex.x, apex.y, qx + qd, qy - qd * 0.6, "#6b7280", 1.8, true, myRunId);
-        if (myRunId !== lessonRunId) return;
-
-        ctx.save();
-        ctx.font = "600 22px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("Apex", apex.x - 18, apex.y - 8);
-        ctx.fillText("Base", qx + 48, qy + 26);
-        ctx.restore();
+      if (kind === "basic_four_shapes") {
+        drawBasicAnd3DShapesInstant();
       } else if (kind === "aha_summary_card") {
-        // Place below all 5 explanation lines so it aligns cleanly underneath
-        drawSummaryCardBelowExplanation(noteY + 34);
+        drawSummaryCardBelowExplanation(noteY + 24);
       } else if (kind === "aha_triangle") {
-        const tx = rightColX + 20, ty = 190;
-        await animateSegment(tx, ty, tx + 160, ty, "#2563eb", 2.6, false, myRunId);
-        await animateSegment(tx + 160, ty, tx + 80, ty - 125, "#047857", 2.6, false, myRunId);
-        await animateSegment(tx + 80, ty - 125, tx, ty, "#6d28d9", 2.6, false, myRunId);
+        const rightColX = getShapesColX();
+        const tx = rightColX + 30, ty = 175;
+        await animateSegment(tx, ty, tx + 150, ty, "#2563eb", 2.5, false, myRunId);
+        await animateSegment(tx + 150, ty, tx + 75, ty - 115, "#047857", 2.5, false, myRunId);
+        await animateSegment(tx + 75, ty - 115, tx, ty, "#6d28d9", 2.5, false, myRunId);
       }
     }
 
-    // Draws any student-asked shape in AhaBoard style below the Summary card
-    function drawCustomShapeOnBoard(shapeKey, titleText, bullets) {
-      const sx = getTextStartX();
-      const shapesX = getShapesColX();
-      const areaTop = 325;
+    // Draws any taught/asked shape cleanly in the right-hand column without hiding explanation text
+    function drawTaughtShapeOnRight(shapeKey, titleText, bullets) {
+      const rx = getShapesColX();
+      const topY = 38;
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      // Clear bottom showcase band cleanly so new asked shapes never overlap old ones
-      ctx.clearRect(sx - 6, areaTop - 16, canvas.width - sx, canvas.height - areaTop + 16);
+      ctx.clearRect(rx - 8, topY - 24, Math.max(200, canvas.width - rx + 8), canvas.height - topY + 24);
 
-      // Divider rule
-      ctx.strokeStyle = "#e5e7eb";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(sx, areaTop - 8);
-      ctx.lineTo(Math.min(canvas.width - 24, shapesX + 340), areaTop - 8);
-      ctx.stroke();
-
-      // Handwritten heading & bullet points on left
       ctx.fillStyle = "#1f2937";
       ctx.font = "700 26px 'Caveat', cursive";
-      ctx.fillText(titleText, sx, areaTop + 22);
+      ctx.fillText(titleText, rx, topY);
 
       ctx.font = "19px 'Patrick Hand', cursive";
       ctx.fillStyle = "#374151";
       (bullets || []).slice(0, 3).forEach(function (line, i) {
-        ctx.fillText(line.slice(0, 44), sx, areaTop + 50 + i * 26);
+        ctx.fillText(line.slice(0, 42), rx, topY + 28 + i * 24);
       });
 
-      // Draw large labeled shape on the right column aligned with explanation
-      const cx = shapesX + 95;
-      const cy = areaTop + 72;
+      const cx = rx + 115;
+      const cy = topY + 175;
       ctx.strokeStyle = "#2563eb";
       ctx.lineWidth = 2.5;
       ctx.setLineDash([]);
 
-      if (shapeKey === "cylinder") {
-        const w = 110, h = 105, ry = 18;
+      if (shapeKey === "square") {
+        const s = 84;
+        ctx.strokeRect(cx - s / 2, cy - s / 2, s, s);
+        ctx.font = "19px 'Caveat', cursive";
+        ctx.fillStyle = "#1f2937";
+        ctx.fillText("All 4 sides equal", cx - 48, cy + s / 2 + 22);
+      } else if (shapeKey === "rectangle") {
+        const w = 128, h = 72;
+        ctx.strokeStyle = "#047857";
+        ctx.strokeRect(cx - w / 2, cy - h / 2, w, h);
+        ctx.font = "19px 'Caveat', cursive";
+        ctx.fillStyle = "#1f2937";
+        ctx.fillText("Length (opposite sides equal)", cx - 72, cy - h / 2 - 10);
+        ctx.fillText("Breadth", cx + w / 2 + 8, cy + 4);
+      } else if (shapeKey === "triangle") {
+        ctx.strokeStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 54);
+        ctx.lineTo(cx - 60, cy + 44);
+        ctx.lineTo(cx + 60, cy + 44);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.font = "19px 'Caveat', cursive";
+        ctx.fillStyle = "#1f2937";
+        ctx.fillText("3 sides & 3 corners", cx - 54, cy + 66);
+      } else if (shapeKey === "circle") {
+        const r = 52;
+        ctx.strokeStyle = "#6d28d9";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.font = "19px 'Caveat', cursive";
+        ctx.fillStyle = "#1f2937";
+        ctx.fillText("Round edge, 0 corners", cx - 58, cy + r + 22);
+      } else if (shapeKey === "cylinder") {
+        const w = 104, h = 94, ry = 16;
         ctx.beginPath();
         ctx.ellipse(cx, cy - h / 2, w / 2, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
@@ -1137,123 +1153,47 @@
         ctx.ellipse(cx, cy + h / 2, w / 2, ry, 0, Math.PI, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.font = "600 20px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("Circular Base", cx - 42, cy - h / 2 - 22);
-        ctx.fillText("Curved Wall", cx + w / 2 + 10, cy + 4);
       } else if (shapeKey === "cone") {
-        const w = 116, h = 112, ry = 18;
-        const apexY = cy - h / 2 - 6;
-        const baseY = cy + h / 2 - 6;
+        const w = 112, h = 100, ry = 16;
         ctx.strokeStyle = "#6d28d9";
         ctx.beginPath();
-        ctx.moveTo(cx, apexY);
-        ctx.lineTo(cx - w / 2, baseY);
-        ctx.moveTo(cx, apexY);
-        ctx.lineTo(cx + w / 2, baseY);
+        ctx.moveTo(cx, cy - h / 2 - 6);
+        ctx.lineTo(cx - w / 2, cy + h / 2 - 6);
+        ctx.moveTo(cx, cy - h / 2 - 6);
+        ctx.lineTo(cx + w / 2, cy + h / 2 - 6);
         ctx.stroke();
         ctx.beginPath();
-        ctx.ellipse(cx, baseY, w / 2, ry, 0, 0, Math.PI);
+        ctx.ellipse(cx, cy + h / 2 - 6, w / 2, ry, 0, 0, Math.PI);
         ctx.stroke();
-        ctx.setLineDash([5, 4]);
-        ctx.beginPath();
-        ctx.ellipse(cx, baseY, w / 2, ry, 0, Math.PI, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.font = "600 20px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("Apex", cx - 16, apexY - 8);
-        ctx.fillText("Circular Base", cx - 42, baseY + 34);
       } else if (shapeKey === "sphere") {
-        const r = 56;
+        const r = 52;
         ctx.strokeStyle = "#047857";
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
         ctx.beginPath();
-        ctx.ellipse(cx, cy, r, 18, 0, 0, Math.PI);
+        ctx.ellipse(cx, cy, r, 16, 0, 0, Math.PI);
         ctx.stroke();
-        ctx.setLineDash([5, 4]);
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, r, 18, 0, Math.PI, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.font = "600 20px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("Curved Surface (0 Edges)", cx - 72, cy + r + 24);
       } else if (shapeKey === "cube" || shapeKey === "cuboid") {
-        const pw = shapeKey === "cuboid" ? 132 : 96;
-        const ph = shapeKey === "cuboid" ? 76 : 96;
-        const dx = 30, dy = -22;
-        const px = cx - pw / 2 - 10, py = cy - ph / 2 + 10;
-        drawSegmentInstant(px, py, px + pw, py, "#2563eb", 2.5, false);
-        drawSegmentInstant(px + pw, py, px + pw, py + ph, "#2563eb", 2.5, false);
-        drawSegmentInstant(px + pw, py + ph, px, py + ph, "#2563eb", 2.5, false);
-        drawSegmentInstant(px, py + ph, px, py, "#2563eb", 2.5, false);
-        drawSegmentInstant(px + dx, py + dy, px + pw + dx, py + dy, "#2563eb", 2, false);
-        drawSegmentInstant(px + pw + dx, py + dy, px + pw + dx, py + ph + dy, "#2563eb", 2, false);
-        drawSegmentInstant(px, py, px + dx, py + dy, "#2563eb", 2, false);
-        drawSegmentInstant(px + pw, py, px + pw + dx, py + dy, "#2563eb", 2, false);
-        drawSegmentInstant(px + pw, py + ph, px + pw + dx, py + ph + dy, "#2563eb", 2, false);
-        drawSegmentInstant(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.8, true);
-        drawSegmentInstant(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.8, true);
-        drawSegmentInstant(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.8, true);
-        ctx.font = "600 20px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("6 Faces • 12 Edges • 8 Corners", px, py + ph + 26);
-      } else if (shapeKey === "circle") {
-        const r = 54;
-        ctx.strokeStyle = "#2563eb";
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = "#1f2937";
-        ctx.beginPath();
-        ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.font = "600 20px 'Caveat', cursive";
-        ctx.fillText("Center", cx + 8, cy + 4);
-      } else if (shapeKey === "triangle") {
-        const r = 62;
-        ctx.strokeStyle = "#6d28d9";
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - r);
-        ctx.lineTo(cx - r, cy + r * 0.75);
-        ctx.lineTo(cx + r, cy + r * 0.75);
-        ctx.closePath();
-        ctx.stroke();
-        ctx.font = "600 20px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("3 Sides • 3 Corners", cx - 55, cy + r + 16);
-      } else if (shapeKey === "rhombus") {
-        ctx.strokeStyle = "#047857";
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - 58);
-        ctx.lineTo(cx + 52, cy);
-        ctx.lineTo(cx, cy + 58);
-        ctx.lineTo(cx - 52, cy);
-        ctx.closePath();
-        ctx.stroke();
-        ctx.font = "600 20px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("4 Equal Sides", cx - 44, cy + 78);
-      } else if (shapeKey === "trapezium") {
-        ctx.strokeStyle = "#b45309";
-        ctx.beginPath();
-        ctx.moveTo(cx - 38, cy - 42);
-        ctx.lineTo(cx + 38, cy - 42);
-        ctx.lineTo(cx + 68, cy + 42);
-        ctx.lineTo(cx - 68, cy + 42);
-        ctx.closePath();
-        ctx.stroke();
-        ctx.font = "600 20px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText("1 Pair Parallel Sides", cx - 62, cy + 66);
+        const pw = shapeKey === "cuboid" ? 116 : 84;
+        const ph = shapeKey === "cuboid" ? 68 : 84;
+        const dx = 26, dy = -20;
+        const px = cx - pw / 2 - 10, py = cy - ph / 2 + 8;
+        drawSegmentInstant(px, py, px + pw, py, "#2563eb", 2.3, false);
+        drawSegmentInstant(px + pw, py, px + pw, py + ph, "#2563eb", 2.3, false);
+        drawSegmentInstant(px + pw, py + ph, px, py + ph, "#2563eb", 2.3, false);
+        drawSegmentInstant(px, py + ph, px, py, "#2563eb", 2.3, false);
+        drawSegmentInstant(px + dx, py + dy, px + pw + dx, py + dy, "#2563eb", 1.9, false);
+        drawSegmentInstant(px + pw + dx, py + dy, px + pw + dx, py + ph + dy, "#2563eb", 1.9, false);
+        drawSegmentInstant(px, py, px + dx, py + dy, "#2563eb", 1.9, false);
+        drawSegmentInstant(px + pw, py, px + pw + dx, py + dy, "#2563eb", 1.9, false);
+        drawSegmentInstant(px + pw, py + ph, px + pw + dx, py + ph + dy, "#2563eb", 1.9, false);
+        drawSegmentInstant(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.6, true);
+        drawSegmentInstant(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.6, true);
+        drawSegmentInstant(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.6, true);
       } else {
-        // Regular polygon (pentagon=5, hexagon=6, octagon=8)
         const sides = shapeKey === "pentagon" ? 5 : shapeKey === "octagon" ? 8 : 6;
-        const r = 56;
-        ctx.strokeStyle = "#2563eb";
+        const r = 52;
         ctx.beginPath();
         for (let i = 0; i < sides; i++) {
           const ang = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
@@ -1264,9 +1204,6 @@
         }
         ctx.closePath();
         ctx.stroke();
-        ctx.font = "600 20px 'Caveat', cursive";
-        ctx.fillStyle = "#1f2937";
-        ctx.fillText(sides + " Sides • " + sides + " Corners", cx - 56, cy + r + 24);
       }
       ctx.restore();
     }
@@ -1275,23 +1212,23 @@
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
       if (fontStyle === "title") {
-        ctx.font = "700 28px 'Caveat', cursive";
+        ctx.font = "700 26px 'Caveat', cursive";
         noteY += 4;
       } else if (fontStyle === "accent") {
-        ctx.font = "600 21px 'Patrick Hand', cursive";
+        ctx.font = "600 20px 'Patrick Hand', cursive";
       } else {
-        ctx.font = "20px 'Patrick Hand', cursive";
+        ctx.font = "19px 'Patrick Hand', cursive";
       }
       ctx.fillStyle = fillColor || "#1f2937";
       let x = getTextStartX();
-      const clipped = String(line || "").slice(0, 48);
+      const clipped = String(line || "").slice(0, 44);
       for (let i = 0; i < clipped.length; i++) {
         if (myRunId !== lessonRunId) { ctx.restore(); return; }
         ctx.fillText(clipped[i], x, noteY);
         x += ctx.measureText(clipped[i]).width;
-        await sleep(16);
+        await sleep(14);
       }
-      noteY += (fontStyle === "title" ? 34 : 27);
+      noteY += (fontStyle === "title" ? 32 : 26);
       ctx.restore();
     }
 
@@ -1310,7 +1247,7 @@
       saveFlowState();
 
       syncGradeButtonsAndLesson();
-      renderStaticAhaBoard();
+      renderStaticBoard();
       if (document.getElementById("view-chapters").classList.contains("active")) renderSubjectAndChapters();
       addMsg("Switched to Grade " + grade + " (" + flowState.selectedChapter + "). Tap 'Start Slow Lesson'.", "ai");
     }
@@ -1450,13 +1387,13 @@
     function renderThinkingLog() {
       const box = document.getElementById("thinkingLogContainer");
       if (!flowState.thinkingLog.length) {
-        box.innerHTML = "<p style='font-size:12px;color:#6b7280;'>No brief answers recorded yet.</p>";
+        box.innerHTML = "<p style='font-size:12px;color:#6b7280;'>No student Q&A or notes recorded yet.</p>";
         return;
       }
       box.innerHTML = flowState.thinkingLog.map(function (item) {
         return '<div style="padding:8px 0;border-bottom:1px solid #eef2f6;font-size:12px;">' +
           '<strong>Grade ' + item.grade + ' • ' + item.subject + '</strong><br />' +
-          '<span>Answer: "' + item.answer + '"</span><br />' +
+          '<span>Input: "' + item.answer + '"</span><br />' +
           '<span style="color:#047857;">Note: ' + item.insight + '</span>' +
           '</div>';
       }).join("");
@@ -1493,13 +1430,13 @@
     function speakAndWait(text, myRunId) {
       return new Promise(function (resolve) {
         if (!voiceOn || !("speechSynthesis" in window)) {
-          setTimeout(resolve, 600);
+          setTimeout(resolve, 500);
           return;
         }
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = flowState.selectedSubject === "Hindi" ? "hi-IN" : "en-IN";
-        u.rate = 0.88;
+        u.rate = 0.9;
         u.onend = function () { resolve(); };
         u.onerror = function () { resolve(); };
         window.speechSynthesis.speak(u);
@@ -1533,7 +1470,7 @@
       interruptLessonIfActive();
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        addMsg("Voice recognition isn't supported in this browser—please type your answer.", "ai");
+        addMsg("Voice recognition isn't supported in this browser—please type your question.", "ai");
         return;
       }
       try { if (activeRecognition) activeRecognition.abort(); } catch (e) {}
@@ -1552,7 +1489,7 @@
       };
       rec.onerror = function () {
         document.getElementById("tutorState").textContent = "● Ready";
-        addMsg("Could not hear voice—type your short answer below.", "ai");
+        addMsg("Could not hear voice—type your question below.", "ai");
       };
       rec.onend = function () {
         if (document.getElementById("tutorState").textContent === "● Listening...") {
@@ -1560,7 +1497,7 @@
         }
       };
       try { rec.start(); } catch (e) {
-        addMsg("Microphone unavailable—type your short answer below.", "ai");
+        addMsg("Microphone unavailable—type your question below.", "ai");
       }
     }
 
@@ -1593,7 +1530,7 @@
     function setColor(c) { color = c; setTool("pen"); }
     function clearBoard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      noteY = 44;
+      noteY = 42;
       drawPage1BookCard();
     }
 
@@ -1627,7 +1564,7 @@
     }
 
     function startSlowLesson() {
-      clearBoard();
+      renderStaticBoard();
       lessonStepIndex = 0;
       runLessonFromCurrentStep();
     }
@@ -1650,30 +1587,46 @@
       speakAndWait(cfg.hint, lessonRunId);
     }
 
-    function detectAskedShape(text) {
-      const t = text.toLowerCase();
+    function detectShapeKey(text) {
+      const t = String(text || "").toLowerCase();
       const keys = Object.keys(SHAPE_LIBRARY);
       for (let i = 0; i < keys.length; i++) {
         if (t.includes(keys[i])) return keys[i];
       }
+      if (t.includes("rect")) return "rectangle";
       if (t.includes("ball")) return "sphere";
       if (t.includes("box")) return "cuboid";
       if (t.includes("dice")) return "cube";
-      if (t.includes("diamond")) return "rhombus";
       return null;
     }
 
-    async function fetchGeminiShapeExplanation(userText, shapeKey) {
+    function isTeachingOrQuestionIntent(text) {
+      const t = String(text || "").trim().toLowerCase();
+      return (
+        t.includes("teach") ||
+        t.includes("explain") ||
+        t.includes("what is") ||
+        t.includes("what are") ||
+        t.includes("why is") ||
+        t.includes("how is") ||
+        t.includes("draw") ||
+        t.includes("show") ||
+        t.includes("know") ||
+        t.includes("?")
+      );
+    }
+
+    async function fetchGeminiTeachingAnswer(userText, shapeKey) {
       const key = getApiKey();
       if (!key) return null;
       try {
-        const prompt = "You are a warm Grade " + flowState.selectedGrade + " geometry tutor on an AhaBoard whiteboard. Student asked: \"" + userText + "\". Respond ONLY with strict JSON: {\"title\":\"Short Title\",\"bullets\":[\"• point 1\",\"• point 2\",\"• point 3\"],\"speak\":\"2 clear spoken sentences\"}";
+        const prompt = "You are a patient Grade " + flowState.selectedGrade + " geometry teacher on Whiteboard-Juhu. A student asked: \"" + userText + "\". Actually TEACH the concept clearly (do not just say 'nice thinking'). Return ONLY JSON: {\"title\":\"Short Heading\",\"bullets\":[\"• key fact 1\",\"• key fact 2\",\"• key fact 3\"],\"speak\":\"2 clear teaching sentences\"}";
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME + ":generateContent?key=" + encodeURIComponent(key), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.4 }
+            generationConfig: { responseMimeType: "application/json", temperature: 0.35 }
           })
         });
         if (!res.ok) return null;
@@ -1683,11 +1636,6 @@
       } catch (e) {
         return null;
       }
-    }
-
-    function looksLikeStudentDoubt(text) {
-      const t = text.trim().toLowerCase();
-      return t.includes("?") || t.startsWith("what") || t.startsWith("why") || t.startsWith("how") || t.startsWith("explain") || t.startsWith("draw") || t.startsWith("show");
     }
 
     async function sendMessage(e) {
@@ -1701,20 +1649,67 @@
       addMsg(text, "user");
       inp.value = "";
 
-      // Check if student asked about any other shape (cylinder, cone, sphere, cube, etc.)
-      const askedShape = detectAskedShape(text);
-      if (askedShape) {
-        const info = SHAPE_LIBRARY[askedShape];
-        document.getElementById("tutorState").textContent = "● Drawing " + info.name + "...";
-        const aiData = await fetchGeminiShapeExplanation(text, askedShape);
-        const title = (aiData && aiData.title) || (info.name + " — Properties");
-        const bullets = (aiData && Array.isArray(aiData.bullets) && aiData.bullets.length) ? aiData.bullets : info.bullets;
-        const speakMsg = (aiData && aiData.speak) || info.speak;
+      const normKey = normalizeQuestionKey(text);
+      const shapeKey = detectShapeKey(text);
+      const cacheLookupKey = shapeKey ? ("shape::" + shapeKey) : ("q::" + normKey);
 
-        drawCustomShapeOnBoard(askedShape, title, bullets);
+      // 1. Check stored Q&A cache first so we don't call Gemini API again for known questions/shapes
+      if (flowState.qaCache[cacheLookupKey]) {
+        const cached = flowState.qaCache[cacheLookupKey];
+        if (cached.shapeKey) {
+          drawTaughtShapeOnRight(cached.shapeKey, cached.title, cached.bullets);
+        }
+        addMsg(cached.reply + "\n(Loaded from saved Q&A memory)", "ai");
+        const myRunId = ++lessonRunId;
+        await speakAndWait(cached.speak, myRunId);
+        if (wasMidLesson && myRunId === lessonRunId && lessonStepIndex < cfg.steps.length) {
+          runLessonFromCurrentStep();
+        }
+        return;
+      }
+
+      // 2. Teach shapes or answer questions properly (never misclassify "teach me about X" as a student quiz answer)
+      if (shapeKey || isTeachingOrQuestionIntent(text)) {
+        const info = shapeKey ? SHAPE_LIBRARY[shapeKey] : null;
+        document.getElementById("tutorState").textContent = "● Teaching...";
+
+        let title = info ? (info.name + " — Teaching") : "Geometry Explanation";
+        let bullets = info ? info.bullets : [
+          "• Shapes are named by sides, corners & faces",
+          "• 2D shapes are flat; 3D solids have depth",
+          "• Try asking about square, rectangle, triangle, circle"
+        ];
+        let speakMsg = info ? info.speak : (cfg.wordsMeaning + " " + cfg.symbolAndUse);
+
+        // Only call Gemini API if we need extra details or a custom non-library question
+        const aiData = await fetchGeminiTeachingAnswer(text, shapeKey);
+        if (aiData && aiData.speak) {
+          title = aiData.title || title;
+          bullets = (Array.isArray(aiData.bullets) && aiData.bullets.length) ? aiData.bullets : bullets;
+          speakMsg = aiData.speak;
+        }
+
+        if (shapeKey) {
+          drawTaughtShapeOnRight(shapeKey, title, bullets);
+        }
         document.getElementById("tutorState").textContent = "● Ready";
 
         const reply = title + "\n" + bullets.join("\n") + "\n\n" + speakMsg;
+        flowState.qaCache[cacheLookupKey] = {
+          shapeKey: shapeKey || null,
+          title: title,
+          bullets: bullets,
+          speak: speakMsg,
+          reply: reply
+        };
+        flowState.thinkingLog.unshift({
+          grade: flowState.selectedGrade,
+          subject: flowState.selectedSubject,
+          answer: text,
+          insight: "Taught & cached: " + title
+        });
+        saveFlowState();
+
         addMsg(reply, "ai");
         const myRunId = ++lessonRunId;
         await speakAndWait(speakMsg, myRunId);
@@ -1724,33 +1719,22 @@
         return;
       }
 
-      if (wasMidLesson || looksLikeStudentDoubt(text)) {
-        const resumeTitle = (cfg.steps[lessonStepIndex] && cfg.steps[lessonStepIndex].title) || "our next step";
-        const reply = "Good question! " + cfg.wordsMeaning + " " + cfg.symbolAndUse + (wasMidLesson ? "\n\nNow continuing from " + resumeTitle + "." : "");
-        addMsg(reply, "ai");
-        const myRunId = ++lessonRunId;
-        await speakAndWait(reply, myRunId);
-        if (wasMidLesson && myRunId === lessonRunId && lessonStepIndex < cfg.steps.length) {
-          runLessonFromCurrentStep();
-        }
-        return;
-      }
-
-      const matched = cfg.checkKeywords.some(function (kw) { return text.toLowerCase().includes(kw); });
+      // 3. Genuine short student answer to a lesson prompt
+      const hasShapeWord = /side|corner|equal|base|apex|round|face|edge|line|angle|point/i.test(text);
       flowState.thinkingLog.unshift({
         grade: flowState.selectedGrade,
         subject: flowState.selectedSubject,
         answer: text,
-        insight: matched ? "Connected with key shape idea." : "Try linking your short answer to the shape features."
+        insight: hasShapeWord ? "Used a real shape property." : "Short note recorded."
       });
-      if (matched) {
+      if (hasShapeWord) {
         flowState.explorerSolved["G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + flowState.selectedChapter] = true;
       }
       saveFlowState();
 
-      const feedback = matched
-        ? "Nice thinking! You explained a real feature of the shape clearly."
-        : "Good start! Try sharing a short note on sides, corners, bases, or apex—or ask me to draw a cylinder, cone, cube, or sphere.";
+      const feedback = hasShapeWord
+        ? "Good point! You mentioned a real property of the shape. Want me to draw it or ask another shape question?"
+        : "Got it! Ask 'teach me about rectangle', 'triangle', or 'circle' if you want a full shape lesson and drawing.";
       addMsg(feedback, "ai");
       speakAndWait(feedback, lessonRunId);
     }
