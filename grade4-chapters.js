@@ -15,53 +15,57 @@ window.GRADE_CHAPTERS["4"] = {
 
 window.GRADE_PROMPTS["4"] = window.GRADE_PROMPTS["4"] || {};
 window.GRADE_PROMPTS["4"]["Maths"] = {
-  hintSummary: "Ch 1: Shapes Around Us (2D, 3D, Prisms & Pyramids)",
-  wordsMeaning: "2D Names & Why: Square = 4 equal straight sides; Rectangle = opposite sides equal; Triangle = 3 sides & 3 corners; Circle = round curved edge, 0 corners.",
-  symbolAndUse: "3D Models & Names: Cylinder has circular ends & curved side; Prisms have matching end faces with rectangular sides; Pyramids have triangular faces meeting at a top point.",
-  example: "Example on Board: Pointers and arrows show each shape and why it gets its name.",
-  question: "Your Turn (Short Answer): Why is a Square called a Square, or why do Pyramids have a top point? Give a short answer.",
-  hint: "Look at the arrow pointing to the Square (4 equal sides) or the Pyramid (triangular faces meeting at a top point).",
+  hintSummary: "Ch 1: Shapes Around Us (Square, Prism & Pyramid)",
+  wordsMeaning: "Why 'Square'? 4 equal sides and 4 right-corner angles. 2D shapes are flat; 3D solids have depth, faces, edges, and corners.",
+  symbolAndUse: "Prism vs. Pyramid: A Prism has two matching bases with rectangular sides; a Pyramid has a base with triangular sides meeting at one top point (Apex).",
+  example: "Board Study: Square origin, Prism vs. Pyramid with dashed hidden edges, and a quick Summary note.",
+  question: "Your Turn (Short Answer): What is the main difference between a Prism and a Pyramid, or why is a Square called a Square? Give a short answer.",
+  hint: "Notice how a Prism keeps two matching bases while a Pyramid tapers to a single top point (apex).",
   pageCard: {
     badge: "PAGE 1 • SHAPES AROUND US",
-    heading: "2D -> 3D (Prism / Pyramid)",
-    caption: "Flat shapes & 3D solids",
+    heading: "2D -> 3D Solids",
+    caption: "Square, Prism & Pyramid",
     shape: "g4_shapes"
   },
   steps: [
     {
-      title: "Step 1: 2D Shapes & Why Named",
-      speakText: "Look at the arrows on the board. A square has 4 equal sides. A rectangle has opposite sides equal. A triangle has 3 sides, and a circle is round with no corners.",
-      boardText: "1. 2D Shapes: Pointers show why each has its name",
-      color: "#1d4ed8",
-      showPage1: true,
-      drawKind: "2d_set_labeled"
+      title: "Heading: Why 'Square' & 2D Shapes",
+      speakText: "Let us write this cleanly like a study board. A square has four equal straight sides and four corners, while rectangles have opposite sides equal.",
+      boardText: "Why 'Square'? 4 equal sides & 4 corners",
+      fontStyle: "title",
+      color: "#1f2937",
+      showPage1: true
     },
     {
-      title: "Step 2: 3D Cylinder",
-      speakText: "The arrow points to the cylinder—it has two circular ends and a curved side around it.",
-      boardText: "2. Cylinder: 2 circle ends + curved surface",
-      color: "#047857",
-      drawKind: "cylinder_labeled"
+      title: "Prism vs. Pyramid",
+      speakText: "Look at the two 3D solids on the right. A prism has two matching bases, while a pyramid has triangular faces meeting at one top apex.",
+      boardText: "• Prism: 2 matching bases, straight sides",
+      fontStyle: "body",
+      color: "#374151",
+      drawKind: "aha_prism_pyramid"
     },
     {
-      title: "Step 3: 3D Prisms & Pyramids",
-      speakText: "Arrows show the prism's matching ends and the pyramid's triangular faces meeting at one top point.",
-      boardText: "3. Prism (matching ends) vs Pyramid (1 top point)",
-      color: "#1e3a5f",
-      drawKind: "prism_pyramid_labeled"
+      title: "Pyramid Detail",
+      speakText: "Every side face of a pyramid rises up to meet at a single point at the top called the apex.",
+      boardText: "• Pyramid: 1 base, sides meet at apex",
+      fontStyle: "body",
+      color: "#374151"
     },
     {
-      title: "Step 4: Why Names Matter",
-      speakText: "Naming shapes by their sides, corners, and faces helps us tell them apart quickly.",
-      boardText: "4. Names match sides, corners & 3D structure",
-      color: "#047857"
+      title: "Summary Card",
+      speakText: "Here is a neat summary card on the board to keep the main points clear.",
+      boardText: "• Dashed lines show hidden back edges",
+      fontStyle: "body",
+      color: "#374151",
+      drawKind: "aha_summary_card"
     },
     {
-      title: "Step 5: Your Short Question",
-      speakText: "Your turn. Why is a square called a square, or how is a pyramid different from a prism? Give a short answer.",
-      boardText: "5. Your Turn: Give a short answer",
-      color: "#dc2626"
+      title: "Your Short Question",
+      speakText: "Your turn. How do you tell a prism and a pyramid apart at a glance? Give a short answer.",
+      boardText: "Your Turn: Prism vs Pyramid — short answer?",
+      fontStyle: "accent",
+      color: "#1d4ed8"
     }
   ],
-  checkKeywords: ["equal", "side", "corner", "pyramid", "prism", "cylinder", "square", "rectangle", "triangle", "circle", "face", "point", "top", "round"]
+  checkKeywords: ["base", "apex", "top", "point", "equal", "side", "corner", "prism", "pyramid", "square", "rectangle", "triangle", "circle"]
 };
