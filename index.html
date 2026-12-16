@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Grade 4 Shapes Around Us (2D, 3D, Prisms & Pyramids)</title>
+  <title>Whiteboard-Juhu — Labeled Shapes & Separate Grade Modules</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -495,7 +495,7 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Tap "Start Slow Lesson" to see 2D shapes (Square, Rectangle, Triangle, Circle), 3D shapes (Cylinder, Prisms, Pyramids), and the Page 1 sheet on the board!</div>
+        <div class="msg ai">Tap "Start Slow Lesson" to see each shape with pointer arrows and "why" labels on the whiteboard!</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
@@ -541,6 +541,8 @@
     </div>
   </div>
 
+  <script src="grade4-chapters.js"></script>
+  <script src="grade7-chapters.js"></script>
   <script>
     window.onerror = function (msg, url, line) {
       var b = document.getElementById("errorBanner");
@@ -551,130 +553,15 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_shapes_2d3d_v24";
+    const PROGRESS_KEY = "whiteboard_juhu_labeled_shapes_v25";
     const MODEL_NAME = "gemini-3.5-flash-lite";
 
-    const GRADE_SUBJECT_CHAPTERS = {
-      "4": {
-        "Maths": [
-          "Chapter 1: Shapes Around Us",
-          "Chapter 2: Fun with Numbers",
-          "Chapter 3: Patterns"
-        ],
-        "Science": ["Chapter 1: Living & Non-Living", "Chapter 2: Plants Around Us"],
-        "Social": ["Chapter 1: My Family & Neighbourhood", "Chapter 2: Maps & Directions"],
-        "English": ["Unit 1: Little Explorers", "Unit 2: Kindness & Courage"],
-        "Hindi": ["पाठ 1: हमारी दुनिया", "पाठ 2: समझदारी की बात"]
-      },
-      "7": {
-        "Maths": [
-          "Chapter 7: A Tale of Three Intersecting Lines",
-          "Chapter 1: Large Numbers Around Us",
-          "Chapter 2: Arithmetic Expressions"
-        ],
-        "Science": ["Chapter 1: The Ever-Evolving World of Science", "Chapter 2: Exploring Substances"],
-        "Social": ["Chapter 1: Geographical Diversity of India", "Chapter 2: Understanding Markets"],
-        "English": ["Unit 1: Learning Together", "Unit 2: Wit & Wisdom"],
-        "Hindi": ["पाठ 1: मातृभूमि", "पाठ 2: चिड़िया की बच्ची"]
-      }
+    const GRADE_SUBJECT_CHAPTERS = window.GRADE_CHAPTERS || {
+      "4": { "Maths": ["Chapter 1: Shapes Around Us"] },
+      "7": { "Maths": ["Chapter 7: A Tale of Three Intersecting Lines"] }
     };
-
+    const GRADE_PROMPTS = window.GRADE_PROMPTS || {};
     const SECTIONS = ["Explorer", "Builder", "Challenger", "Practice", "Mastery"];
-
-    const GRADE_PROMPTS = {
-      "4": {
-        "Maths": {
-          hintSummary: "Ch 1: Shapes Around Us (2D, 3D, Prisms & Pyramids)",
-          wordsMeaning: "2D Names & Why: Square = 4 equal straight sides & 4 corners; Rectangle = opposite sides equal & 4 corners; Triangle = 3 sides & 3 corners; Circle = round curved edge, 0 corners.",
-          symbolAndUse: "3D Models & Names: Cylinder has circular ends & curved side; Prisms have matching top/bottom faces with rectangular sides; Pyramids have a base with triangular faces meeting at a top point.",
-          example: "Example on Board: Flat 2D shapes are drawn first, then 3D shapes like a Cylinder and Triangular/Square Prism & Pyramid are shown.",
-          question: "Your Turn (Short Answer): Why is a Square different from a Rectangle, or what do all Pyramids have meeting at the top? Give a short answer.",
-          hint: "Think about equal sides for a Square vs. opposite equal sides for a Rectangle, or how triangular faces meet at the top point of a Pyramid.",
-          pageCard: {
-            badge: "PAGE 1 • SHAPES AROUND US",
-            heading: "2D -> 3D (Prism / Pyramid)",
-            caption: "Flat shapes & 3D solids",
-            shape: "g4_shapes"
-          },
-          steps: [
-            {
-              title: "Step 1: 2D Shapes & Why Named",
-              speakText: "First, let us see 2D shapes on the board. A square has 4 equal straight sides. A rectangle has opposite sides equal. A triangle has 3 sides, and a circle is round with no corners.",
-              boardText: "1. 2D: Square (4 equal), Rect (opp. equal), Tri (3), Circle",
-              color: "#1d4ed8",
-              showPage1: true,
-              drawKind: "2d_set"
-            },
-            {
-              title: "Step 2: 3D Cylinder",
-              speakText: "Next is a 3D cylinder, like a rolled sheet or tin can, with two circular ends and a curved side.",
-              boardText: "2. 3D Cylinder: 2 circle faces + 1 curved surface",
-              color: "#047857",
-              drawKind: "cylinder"
-            },
-            {
-              title: "Step 3: 3D Prisms & Pyramids",
-              speakText: "Now look at 3D prisms and pyramids. A prism has matching end faces with rectangular sides, while a pyramid has triangular faces meeting at a top point.",
-              boardText: "3. 3D Prisms & Pyramids: F, V, E (Faces, Corners, Edges)",
-              color: "#1e3a5f",
-              drawKind: "prism_pyramid"
-            },
-            {
-              title: "Step 4: Why Names Matter",
-              speakText: "We name each shape by its sides, corners, and faces so we can sort and build models accurately.",
-              boardText: "4. Names tell us sides, corners & 3D structure",
-              color: "#047857"
-            },
-            {
-              title: "Step 5: Your Short Question",
-              speakText: "Your turn. Why is a square special compared to a rectangle, or how are pyramids and prisms different? Give a short answer.",
-              boardText: "5. Your Turn: Give a short answer on 2D/3D shapes",
-              color: "#dc2626"
-            }
-          ],
-          checkKeywords: ["equal", "side", "corner", "pyramid", "prism", "cylinder", "square", "rectangle", "triangle", "circle", "face", "point", "top"]
-        }
-      },
-      "7": {
-        "Maths": {
-          hintSummary: "Ch 7: Intersecting Lines",
-          wordsMeaning: "Words Meaning: Intersecting lines cross each other; vertices are the corner points where lines meet.",
-          symbolAndUse: "How to Use: Three straight lines meeting at three non-collinear points form a triangle.",
-          example: "Example: Lines meeting at A, B, and C form Triangle ABC.",
-          question: "Your Turn (Short Answer): Lines p, q, and r cross at three non-collinear points X, Y, and Z. What shape forms and what are its vertices?",
-          hint: "Check the three non-collinear crossing points X, Y, and Z—they enclose a triangle.",
-          pageCard: {
-            badge: "GRADE 7 • CH 7",
-            heading: "Intersecting Lines",
-            caption: "3 lines -> Triangle",
-            shape: "triangle"
-          },
-          steps: [
-            {
-              title: "Step 1: Key Words",
-              speakText: "Intersecting lines cross each other, and vertices are the corner points where two sides meet.",
-              boardText: "1. Intersecting = crossing | Vertices = corners",
-              color: "#1d4ed8",
-              showPage1: true
-            },
-            {
-              title: "Step 2: Triangle Example",
-              speakText: "Three lines meeting at corners A, B, and C form Triangle ABC.",
-              boardText: "2. Example: Corners A, B, C -> Triangle ABC",
-              color: "#047857",
-              drawKind: "triangle"
-            },
-            {
-              title: "Step 3: Your Short Question",
-              speakText: "Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms and what are its vertices?",
-              boardText: "3. Your Turn: X, Y, Z -> Shape & vertices?",
-              color: "#dc2626"
-            }
-          ],
-          checkKeywords: ["triangle", "x", "y", "z"]
-        }
-      }
-    };
 
     const FALLBACK_PROMPT = {
       hintSummary: "Explorer Concept",
@@ -710,8 +597,8 @@
     let flowState = {
       selectedGrade: "4",
       selectedSubject: "Maths",
-      selectedChapter: GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0],
-      expandedChapter: GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0],
+      selectedChapter: (GRADE_SUBJECT_CHAPTERS["4"] && GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0]) || "Chapter 1: Shapes Around Us",
+      expandedChapter: (GRADE_SUBJECT_CHAPTERS["4"] && GRADE_SUBJECT_CHAPTERS["4"]["Maths"][0]) || "Chapter 1: Shapes Around Us",
       activeSection: "Explorer",
       showPage1Image: true,
       explorerSolved: {},
@@ -774,18 +661,18 @@
 
     const canvas = document.getElementById("board");
     const ctx = canvas.getContext("2d");
-    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 44;
+    let drawing = false, tool = "pen", color = "#111827", voiceOn = true, noteY = 42;
     let activeRecognition = null;
 
     function getBoardRightX() {
-      return flowState.showPage1Image ? 235 : 28;
+      return flowState.showPage1Image ? 225 : 24;
     }
 
     function drawPage1BookCard() {
       if (!flowState.showPage1Image) return;
       const cfg = getPromptConfig();
       const card = cfg.pageCard || FALLBACK_PROMPT.pageCard;
-      const x = 14, y = 16, w = 205, h = 195;
+      const x = 12, y = 14, w = 198, h = 185;
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
@@ -802,41 +689,40 @@
       ctx.fillText(card.badge, x + 8, y + 14);
 
       ctx.fillStyle = "#111827";
-      ctx.font = "bold 11px sans-serif";
+      ctx.font = "bold 10.5px sans-serif";
       ctx.fillText(card.heading, x + 8, y + 38);
 
-      // Mini 2D & 3D preview inside the Page 1 sheet
       ctx.strokeStyle = "#2563eb";
       ctx.lineWidth = 2;
-      ctx.strokeRect(x + 14, y + 50, 34, 34); // Square
-      ctx.font = "9px sans-serif";
-      ctx.fillText("Square", x + 14, y + 95);
+      ctx.strokeRect(x + 12, y + 50, 32, 32);
+      ctx.font = "8.5px sans-serif";
+      ctx.fillText("Square", x + 12, y + 93);
 
       ctx.strokeStyle = "#047857";
-      ctx.strokeRect(x + 62, y + 54, 48, 30); // Rectangle
-      ctx.fillText("Rect", x + 62, y + 95);
+      ctx.strokeRect(x + 56, y + 54, 46, 28);
+      ctx.fillText("Rect", x + 56, y + 93);
 
       ctx.strokeStyle = "#dc2626";
       ctx.beginPath();
-      ctx.moveTo(x + 124, y + 84);
-      ctx.lineTo(x + 158, y + 84);
-      ctx.lineTo(x + 141, y + 52);
+      ctx.moveTo(x + 114, y + 82);
+      ctx.lineTo(x + 146, y + 82);
+      ctx.lineTo(x + 130, y + 52);
       ctx.closePath();
       ctx.stroke();
-      ctx.fillText("Tri", x + 134, y + 95);
+      ctx.fillText("Tri", x + 122, y + 93);
 
       ctx.strokeStyle = "#7c3aed";
       ctx.beginPath();
-      ctx.arc(x + 178, y + 68, 15, 0, Math.PI * 2);
+      ctx.arc(x + 168, y + 66, 14, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillText("Circle", x + 165, y + 95);
+      ctx.fillText("Circle", x + 156, y + 93);
 
       ctx.fillStyle = "#374151";
-      ctx.font = "10.5px sans-serif";
-      ctx.fillText(card.caption, x + 8, y + 125);
+      ctx.font = "10px sans-serif";
+      ctx.fillText(card.caption, x + 8, y + 122);
       ctx.fillStyle = "#6b7280";
-      ctx.font = "9.5px sans-serif";
-      ctx.fillText("Toggle 'Page 1 Img' to hide/show.", x + 8, y + 145);
+      ctx.font = "9px sans-serif";
+      ctx.fillText("Toggle 'Page 1 Img' to hide/show.", x + 8, y + 142);
       ctx.restore();
     }
 
@@ -867,7 +753,7 @@
       ctx.globalCompositeOperation = "source-over";
       ctx.strokeStyle = strokeColor || "#1d4ed8";
       ctx.lineWidth = lineWidth || 2.5;
-      const steps = 14;
+      const steps = 12;
       for (let i = 1; i <= steps; i++) {
         if (myRunId !== lessonRunId) { ctx.restore(); return; }
         const t1 = (i - 1) / steps;
@@ -876,66 +762,89 @@
         ctx.moveTo(x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1);
         ctx.lineTo(x1 + (x2 - x1) * t2, y1 + (y2 - y1) * t2);
         ctx.stroke();
-        await sleep(14);
+        await sleep(12);
       }
+      ctx.restore();
+    }
+
+    async function drawPointerCallout(fromX, fromY, toX, toY, title, whyText, arrowColor, myRunId) {
+      await animateLineSegment(fromX, fromY, toX, toY, arrowColor || "#dc2626", 2.2, myRunId);
+      if (myRunId !== lessonRunId) return;
+
+      const angle = Math.atan2(toY - fromY, toX - fromX);
+      const headLen = 8;
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = arrowColor || "#dc2626";
+      ctx.beginPath();
+      ctx.moveTo(toX, toY);
+      ctx.lineTo(toX - headLen * Math.cos(angle - Math.PI / 6), toY - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(toX - headLen * Math.cos(angle + Math.PI / 6), toY - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.font = "bold 10.5px sans-serif";
+      ctx.fillStyle = "#111827";
+      ctx.fillText(title, fromX - 4, fromY - 12);
+      ctx.font = "10px sans-serif";
+      ctx.fillStyle = arrowColor || "#dc2626";
+      ctx.fillText(whyText, fromX - 4, fromY - 1);
       ctx.restore();
     }
 
     async function drawBoardShape(kind, myRunId) {
       const bx = getBoardRightX();
-      const by = noteY + 12;
+      const by = noteY + 24;
 
-      if (kind === "2d_set") {
-        // Square (4 equal sides)
-        await animateLineSegment(bx, by, bx + 54, by, "#2563eb", 2.5, myRunId);
-        await animateLineSegment(bx + 54, by, bx + 54, by + 54, "#2563eb", 2.5, myRunId);
-        await animateLineSegment(bx + 54, by + 54, bx, by + 54, "#2563eb", 2.5, myRunId);
-        await animateLineSegment(bx, by + 54, bx, by, "#2563eb", 2.5, myRunId);
+      if (kind === "2d_set_labeled") {
+        // 1. Square + pointer
+        const sqX = bx, sqY = by + 26;
+        await animateLineSegment(sqX, sqY, sqX + 44, sqY, "#2563eb", 2.4, myRunId);
+        await animateLineSegment(sqX + 44, sqY, sqX + 44, sqY + 44, "#2563eb", 2.4, myRunId);
+        await animateLineSegment(sqX + 44, sqY + 44, sqX, sqY + 44, "#2563eb", 2.4, myRunId);
+        await animateLineSegment(sqX, sqY + 44, sqX, sqY, "#2563eb", 2.4, myRunId);
+        await drawPointerCallout(sqX, sqY - 14, sqX + 12, sqY + 6, "Square", "Why: 4 equal sides", "#2563eb", myRunId);
         if (myRunId !== lessonRunId) return;
-        ctx.font = "bold 11px sans-serif";
-        ctx.fillStyle = "#1e3a5f";
-        ctx.fillText("Square (4 equal)", bx - 2, by + 68);
 
-        // Rectangle (longer width)
-        const rx = bx + 78;
-        await animateLineSegment(rx, by + 6, rx + 76, by + 6, "#047857", 2.5, myRunId);
-        await animateLineSegment(rx + 76, by + 6, rx + 76, by + 48, "#047857", 2.5, myRunId);
-        await animateLineSegment(rx + 76, by + 48, rx, by + 48, "#047857", 2.5, myRunId);
-        await animateLineSegment(rx, by + 48, rx, by + 6, "#047857", 2.5, myRunId);
+        // 2. Rectangle + pointer
+        const rx = bx + 125, ry = by + 28;
+        await animateLineSegment(rx, ry, rx + 64, ry, "#047857", 2.4, myRunId);
+        await animateLineSegment(rx + 64, ry, rx + 64, ry + 38, "#047857", 2.4, myRunId);
+        await animateLineSegment(rx + 64, ry + 38, rx, ry + 38, "#047857", 2.4, myRunId);
+        await animateLineSegment(rx, ry + 38, rx, ry, "#047857", 2.4, myRunId);
+        await drawPointerCallout(rx, ry - 14, rx + 18, ry + 6, "Rectangle", "Why: opp. sides equal", "#047857", myRunId);
         if (myRunId !== lessonRunId) return;
-        ctx.fillText("Rectangle", rx + 6, by + 68);
 
-        // Triangle
-        const tx = bx + 178;
-        await animateLineSegment(tx, by + 54, tx + 56, by + 54, "#dc2626", 2.5, myRunId);
-        await animateLineSegment(tx + 56, by + 54, tx + 28, by + 4, "#dc2626", 2.5, myRunId);
-        await animateLineSegment(tx + 28, by + 4, tx, by + 54, "#dc2626", 2.5, myRunId);
+        // 3. Triangle + pointer
+        const tx = bx + 265, ty = by + 70;
+        await animateLineSegment(tx, ty, tx + 48, ty, "#dc2626", 2.4, myRunId);
+        await animateLineSegment(tx + 48, ty, tx + 24, ty - 42, "#dc2626", 2.4, myRunId);
+        await animateLineSegment(tx + 24, ty - 42, tx, ty, "#dc2626", 2.4, myRunId);
+        await drawPointerCallout(tx + 54, ty - 44, tx + 28, ty - 34, "Triangle", "Why: 3 sides, 3 corners", "#dc2626", myRunId);
         if (myRunId !== lessonRunId) return;
-        ctx.fillText("Triangle (3)", tx + 6, by + 68);
 
-        // Circle
-        const cx = bx + 275, cy = by + 28;
+        // 4. Circle + pointer
+        const cx = bx + 405, cy = by + 48;
         ctx.save();
         ctx.strokeStyle = "#7c3aed";
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 22, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.fillStyle = "#1e3a5f";
-        ctx.fillText("Circle (0 corner)", cx - 28, by + 68);
         ctx.restore();
+        await drawPointerCallout(cx + 28, cy - 26, cx + 14, cy - 16, "Circle", "Why: round, 0 corners", "#7c3aed", myRunId);
 
-        noteY = by + 84;
+        noteY = by + 92;
         return;
       }
 
-      if (kind === "cylinder") {
-        const cx = bx + 48, topY = by + 14, h = 54, r = 26;
+      if (kind === "cylinder_labeled") {
+        const cx = bx + 45, topY = by + 24, h = 48, r = 24;
         ctx.save();
         ctx.strokeStyle = "#047857";
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.ellipse(cx, topY, r, 9, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx, topY, r, 8, 0, 0, Math.PI * 2);
         ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(cx - r, topY);
@@ -944,51 +853,48 @@
         ctx.lineTo(cx + r, topY + h);
         ctx.stroke();
         ctx.beginPath();
-        ctx.ellipse(cx, topY + h, r, 9, 0, 0, Math.PI);
+        ctx.ellipse(cx, topY + h, r, 8, 0, 0, Math.PI);
         ctx.stroke();
-        ctx.fillStyle = "#047857";
-        ctx.font = "bold 12px sans-serif";
-        ctx.fillText("3D Cylinder (2 circle ends + curved wall)", cx + 42, topY + 30);
         ctx.restore();
-        noteY = topY + h + 26;
+        await drawPointerCallout(cx + 42, topY + 18, cx + 22, topY + 22, "Cylinder", "Why: 2 circles + curved wall", "#047857", myRunId);
+        noteY = topY + h + 28;
         return;
       }
 
-      if (kind === "prism_pyramid") {
-        // Triangular Prism
-        const px = bx + 10, py = by + 14;
-        await animateLineSegment(px, py + 44, px + 46, py + 44, "#1d4ed8", 2.2, myRunId);
-        await animateLineSegment(px + 46, py + 44, px + 23, py + 6, "#1d4ed8", 2.2, myRunId);
-        await animateLineSegment(px + 23, py + 6, px, py + 44, "#1d4ed8", 2.2, myRunId);
-        await animateLineSegment(px + 23, py + 6, px + 65, py - 4, "#1d4ed8", 2.2, myRunId);
-        await animateLineSegment(px + 46, py + 44, px + 88, py + 34, "#1d4ed8", 2.2, myRunId);
-        await animateLineSegment(px + 65, py - 4, px + 88, py + 34, "#1d4ed8", 2.2, myRunId);
+      if (kind === "prism_pyramid_labeled") {
+        // Prism
+        const px = bx + 10, py = by + 24;
+        await animateLineSegment(px, py + 40, px + 42, py + 40, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 42, py + 40, px + 21, py + 4, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 21, py + 4, px, py + 40, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 21, py + 4, px + 60, py - 5, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 42, py + 40, px + 81, py + 31, "#1d4ed8", 2.2, myRunId);
+        await animateLineSegment(px + 60, py - 5, px + 81, py + 31, "#1d4ed8", 2.2, myRunId);
+        await drawPointerCallout(px + 8, py - 14, px + 20, py + 4, "Prism", "Why: matching end faces", "#1d4ed8", myRunId);
         if (myRunId !== lessonRunId) return;
-        ctx.font = "bold 11px sans-serif";
-        ctx.fillStyle = "#1e3a5f";
-        ctx.fillText("Triangular Prism", px, py + 60);
 
-        // Square Pyramid
-        const qx = bx + 135, qy = by + 12;
-        const apex = { x: qx + 42, y: qy - 6 };
-        await animateLineSegment(qx, qy + 42, qx + 56, qy + 42, "#dc2626", 2.2, myRunId);
-        await animateLineSegment(qx + 56, qy + 42, qx + 76, qy + 26, "#dc2626", 2.2, myRunId);
-        await animateLineSegment(apex.x, apex.y, qx, qy + 42, "#dc2626", 2.2, myRunId);
-        await animateLineSegment(apex.x, apex.y, qx + 56, qy + 42, "#dc2626", 2.2, myRunId);
-        await animateLineSegment(apex.x, apex.y, qx + 76, qy + 26, "#dc2626", 2.2, myRunId);
-        if (myRunId !== lessonRunId) return;
-        ctx.fillStyle = "#dc2626";
-        ctx.fillText("Square Pyramid (apex at top)", qx, qy + 60);
+        // Pyramid
+        const qx = bx + 185, qy = by + 24;
+        const apex = { x: qx + 36, y: qy - 6 };
+        await animateLineSegment(qx, qy + 38, qx + 50, qy + 38, "#dc2626", 2.2, myRunId);
+        await animateLineSegment(qx + 50, qy + 38, qx + 68, qy + 24, "#dc2626", 2.2, myRunId);
+        await animateLineSegment(apex.x, apex.y, qx, qy + 38, "#dc2626", 2.2, myRunId);
+        await animateLineSegment(apex.x, apex.y, qx + 50, qy + 38, "#dc2626", 2.2, myRunId);
+        await animateLineSegment(apex.x, apex.y, qx + 68, qy + 24, "#dc2626", 2.2, myRunId);
+        await drawPointerCallout(qx + 65, qy - 14, apex.x + 4, apex.y + 2, "Pyramid", "Why: sides meet at top point", "#dc2626", myRunId);
 
-        noteY = by + 84;
+        noteY = by + 86;
         return;
       }
 
-      if (kind === "triangle") {
-        await animateLineSegment(bx, by + 65, bx + 110, by + 65, "#1d4ed8", 2.5, myRunId);
-        await animateLineSegment(bx + 110, by + 65, bx + 55, by + 5, "#047857", 2.5, myRunId);
-        await animateLineSegment(bx + 55, by + 5, bx, by + 65, "#dc2626", 2.5, myRunId);
-        noteY = by + 85;
+      if (kind === "triangle_labeled") {
+        const tx = bx + 20, ty = by + 68;
+        const top = { x: tx + 52, y: ty - 56 };
+        await animateLineSegment(tx, ty, tx + 104, ty, "#1d4ed8", 2.4, myRunId);
+        await animateLineSegment(tx + 104, ty, top.x, top.y, "#047857", 2.4, myRunId);
+        await animateLineSegment(top.x, top.y, tx, ty, "#dc2626", 2.4, myRunId);
+        await drawPointerCallout(tx + 125, ty - 54, top.x + 4, top.y + 2, "Vertex (Corner)", "Why: 3 lines meet here", "#dc2626", myRunId);
+        noteY = ty + 24;
       }
     }
 
@@ -1290,14 +1196,14 @@
     function setColor(c) { color = c; setTool("pen"); }
     function clearBoard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      noteY = 44;
+      noteY = 42;
       drawPage1BookCard();
     }
 
     async function typeLine(line, fillColor, myRunId) {
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.font = "bold 14.5px sans-serif";
+      ctx.font = "bold 14px sans-serif";
       ctx.fillStyle = fillColor || "#1d4ed8";
       let x = getBoardRightX();
       const clipped = String(line || "").slice(0, 56);
@@ -1305,9 +1211,9 @@
         if (myRunId !== lessonRunId) { ctx.restore(); return; }
         ctx.fillText(clipped[i], x, noteY);
         x += ctx.measureText(clipped[i]).width;
-        await sleep(18);
+        await sleep(16);
       }
-      noteY += 24;
+      noteY += 22;
       ctx.restore();
     }
 
@@ -1397,7 +1303,7 @@
         grade: flowState.selectedGrade,
         subject: flowState.selectedSubject,
         answer: text,
-        insight: matched ? "Connected with key shape idea." : "Try linking your short answer to the 2D/3D shape features."
+        insight: matched ? "Connected with key shape idea." : "Try linking your short answer to the shape features."
       });
       if (matched) {
         flowState.explorerSolved["G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + flowState.selectedChapter] = true;
