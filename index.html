@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Clean Non-Overlapping Board & Q&A (?v=36)</title>
+  <title>Whiteboard-Juhu — Describe & Explain Trigger Fix (?v=37)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -517,7 +517,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Grade 4 • Maths • Ch 1 • v36</span>
+        <span id="subBanner">Grade 4 • Maths • Ch 1 • v37</span>
       </div>
     </div>
 
@@ -599,11 +599,11 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Hi! I'm Juhu. Ask a question in your grade and subject scope—like "what is radius?" or "can a triangle's 3 sides be same or different?". Your answer appears cleanly in the Q&amp;A zone on the board.</div>
+        <div class="msg ai">Hi! I'm Juhu. Ask or say "describe square", "explain square", "what is radius?", or "can a triangle's 3 sides be same or different?".</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="Ask a specific question..." required />
+        <input id="promptInput" type="text" placeholder="Describe, explain, or ask a question..." required />
         <button class="send-btn" type="submit">Send</button>
       </form>
     </section>
@@ -645,8 +645,8 @@
     </div>
   </div>
 
-  <script src="grade4-chapters.js?v=36"></script>
-  <script src="grade7-chapters.js?v=36"></script>
+  <script src="grade4-chapters.js?v=37"></script>
+  <script src="grade7-chapters.js?v=37"></script>
   <script>
     window.onerror = function (msg, url, line) {
       var b = document.getElementById("errorBanner");
@@ -657,7 +657,7 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v36";
+    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v37";
     const MODEL_NAME = "gemini-2.5-flash";
 
     function setTutorMotionState(mode) {
@@ -702,7 +702,7 @@
           wordsMeaning: "Basic 2D Shapes & Why Named: Square = 4 equal sides; Rectangle = opposite sides equal; Triangle = 3 sides & 3 corners; Circle = round curve, 0 corners.",
           symbolAndUse: "3D Solids: Prism has 2 matching bases; Pyramid has triangular faces meeting at 1 top point (Apex).",
           example: "Left: Lesson & Summary. Right: Shapes grid & dedicated Q&A Spotlight.",
-          question: "Ask a question in your grade scope—like 'what is radius?' or 'can a triangle's 3 sides be same or different?'.",
+          question: "Ask a question in your grade scope—like 'describe square', 'what is radius?', or 'can a triangle's 3 sides be same or different?'.",
           hint: "A radius is a straight line from the center of a circle to any point on its outer edge.",
           pageCard: { badge: "PAGE 1 • SHAPES AROUND US", heading: "Basic & 3D Shapes", caption: "Square, Rect, Tri, Circle" },
           steps: [
@@ -970,7 +970,7 @@
       const cfg = getPromptConfig();
       document.getElementById("gradeChapterHint").textContent = "Grade " + flowState.selectedGrade + " • " + cfg.hintSummary;
       const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
-      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v36";
+      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v37";
       document.getElementById("lessonTag").textContent = "GRADE " + flowState.selectedGrade + " • " + flowState.selectedSubject.toUpperCase();
       document.getElementById("lessonBody").innerHTML =
         "<strong>" + cfg.wordsMeaning + "</strong><br /><br />" +
@@ -990,7 +990,6 @@
       return flowState.showPage1Image ? 195 : 24;
     }
 
-    // Dedicated Q&A Spotlight Box geometry on the right half of the board
     function getSpotlightRect() {
       const sx = getTextStartX();
       const leftEdge = Math.max(sx + 335, Math.round(canvas.width * 0.48));
@@ -1271,7 +1270,6 @@
       }
     }
 
-    // Clears ONLY the right Q&A Spotlight Box and places text above, diagram below—zero overlap
     function drawSpecificDiagramOnRight(visualKey, titleText, bullets) {
       const box = getSpotlightRect();
       const rx = box.x + 14;
@@ -1301,7 +1299,6 @@
         ctx.fillText(String(line || "").slice(0, maxChars), rx, box.y + 68 + i * 21);
       });
 
-      // Strictly below the bullets so text and shapes never collide
       const textBottom = box.y + 68 + shownBullets.length * 21;
       const cy = Math.max(textBottom + 66, box.y + 215);
       const cx = box.x + Math.min(140, Math.round(box.w * 0.36));
@@ -1817,11 +1814,12 @@
       return null;
     }
 
+    // Includes 'describe' and 'define' so 'describe square' behaves identically to 'explain square'
     function isQuestionOrTeachRequest(text) {
       const t = String(text || "").trim().toLowerCase();
       return (
         t.includes("?") ||
-        /^(can|could|will|would|do|does|did|is|are|am|what|why|how|which|when|where|teach|explain|show|draw)\b/.test(t) ||
+        /^(can|could|will|would|do|does|did|is|are|am|what|why|how|which|when|where|teach|explain|describe|define|show|draw)\b/.test(t) ||
         t.includes("same") ||
         t.includes("different") ||
         t.includes("equal")
@@ -1891,7 +1889,7 @@
 
       const normKey = normalizeQuestionKey(text);
       const specKey = detectSpecificQaKey(text);
-      const shapeKey = (!specKey && /^(teach|explain|draw|show)\b/.test(lower)) ? detectShapeKey(text) : null;
+      const shapeKey = (!specKey && /^(teach|explain|describe|define|show|draw)\b/.test(lower)) ? detectShapeKey(text) : null;
       const topicKey = specKey || shapeKey;
       const cacheLookupKey = "G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + (topicKey ? ("topic::" + topicKey) : ("q::" + normKey));
 
