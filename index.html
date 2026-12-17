@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Grade-Scoped Tutor Rules (?v=34)</title>
+  <title>Whiteboard-Juhu — Clean Non-Overlapping Board & Q&A (?v=36)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -73,7 +73,7 @@
     .brand h1 { font-size: 13px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
     .brand span {
       font-size: 10px; color: var(--muted); display: block;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;
     }
 
     .header-actions {
@@ -278,7 +278,8 @@
     }
 
     .tutor-panel {
-      width: 270px;
+      width: 260px;
+      min-width: 260px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 10px;
@@ -328,7 +329,7 @@
     .avatar-stage {
       position: relative;
       width: 100%;
-      height: 175px;
+      height: 165px;
       border-radius: 10px;
       overflow: hidden;
       background: #ffffff;
@@ -396,7 +397,7 @@
 
     .board-area {
       flex: 1;
-      min-width: 0;
+      min-width: 320px;
       min-height: 180px;
       display: flex;
       flex-direction: column;
@@ -434,7 +435,8 @@
     }
 
     .chat-panel {
-      width: 310px;
+      width: 320px;
+      min-width: 320px;
       background: var(--surface);
       border-left: 1px solid var(--border);
       display: flex;
@@ -470,19 +472,22 @@
       padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
 
-    @media (max-width: 767px) {
-      .workspace { flex-direction: column; }
+    @media (max-width: 900px) {
+      .workspace { flex-direction: column; overflow-y: auto; }
       .tutor-panel {
         width: 100%;
+        min-width: 0;
         max-height: 175px;
         border-right: none;
         border-bottom: 1px solid var(--border);
         padding: 6px 8px;
       }
       .avatar-stage { height: 110px; }
+      .board-area { min-width: 0; min-height: 300px; flex: none; }
       .chat-panel {
         width: 100%;
-        height: 180px;
+        min-width: 0;
+        height: 210px;
         border-left: none;
         border-top: 1px solid var(--border);
       }
@@ -512,7 +517,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Grade 4 • Maths • Ch 1 • v34</span>
+        <span id="subBanner">Grade 4 • Maths • Ch 1 • v36</span>
       </div>
     </div>
 
@@ -594,11 +599,11 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Hi! I'm Juhu. Ask questions within your current grade and chapter—like "what is radius?" or "can a triangle's 3 sides be same or different?". Off-scope or inappropriate questions stay outside class scope.</div>
+        <div class="msg ai">Hi! I'm Juhu. Ask a question in your grade and subject scope—like "what is radius?" or "can a triangle's 3 sides be same or different?". Your answer appears cleanly in the Q&amp;A zone on the board.</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
-        <input id="promptInput" type="text" placeholder="Ask a question in your class scope..." required />
+        <input id="promptInput" type="text" placeholder="Ask a specific question..." required />
         <button class="send-btn" type="submit">Send</button>
       </form>
     </section>
@@ -640,8 +645,8 @@
     </div>
   </div>
 
-  <script src="grade4-chapters.js?v=34"></script>
-  <script src="grade7-chapters.js?v=34"></script>
+  <script src="grade4-chapters.js?v=36"></script>
+  <script src="grade7-chapters.js?v=36"></script>
   <script>
     window.onerror = function (msg, url, line) {
       var b = document.getElementById("errorBanner");
@@ -652,7 +657,7 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v34";
+    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v36";
     const MODEL_NAME = "gemini-2.5-flash";
 
     function setTutorMotionState(mode) {
@@ -696,8 +701,8 @@
           hintSummary: "Ch 1: Shapes Around Us",
           wordsMeaning: "Basic 2D Shapes & Why Named: Square = 4 equal sides; Rectangle = opposite sides equal; Triangle = 3 sides & 3 corners; Circle = round curve, 0 corners.",
           symbolAndUse: "3D Solids: Prism has 2 matching bases; Pyramid has triangular faces meeting at 1 top point (Apex).",
-          example: "Left: Juhu Tutor & Summary below. Right: 2x2 Basic Shapes grid & 3D solids below.",
-          question: "Ask an in-grade question—like 'what is radius?' or 'can a triangle's 3 sides be same or different?'.",
+          example: "Left: Lesson & Summary. Right: Shapes grid & dedicated Q&A Spotlight.",
+          question: "Ask a question in your grade scope—like 'what is radius?' or 'can a triangle's 3 sides be same or different?'.",
           hint: "A radius is a straight line from the center of a circle to any point on its outer edge.",
           pageCard: { badge: "PAGE 1 • SHAPES AROUND US", heading: "Basic & 3D Shapes", caption: "Square, Rect, Tri, Circle" },
           steps: [
@@ -714,7 +719,7 @@
           hintSummary: "Ch 7: Intersecting Lines & Triangles",
           wordsMeaning: "Intersecting lines cross each other; vertices are corner points where two sides meet.",
           symbolAndUse: "Three straight lines crossing at three non-collinear points form a triangle.",
-          example: "Left: Key concepts & Summary. Right: Triangle with vertices.",
+          example: "Left: Key concepts & Summary. Right: Triangle & Q&A Spotlight.",
           question: "Ask about your Grade 7 topic or answer: Lines p, q, and r cross at X, Y, and Z not on one line. What shape forms?",
           hint: "Three non-collinear crossing lines form a triangle with vertices X, Y, and Z.",
           pageCard: { badge: "GRADE 7 • CH 7", heading: "Intersecting Lines", caption: "3 lines -> Triangle" },
@@ -728,24 +733,47 @@
       }
     };
 
+    const SUBJECT_TEMPLATES = {
+      "Maths": {
+        focus: "numbers, patterns, shapes, and step-by-step reasoning",
+        sampleQ: "Ask a specific question about your current chapter or tap Start Slow Lesson."
+      },
+      "Science": {
+        focus: "observation, how things work in nature, and everyday examples",
+        sampleQ: "Ask a question about your current Science chapter."
+      },
+      "Social": {
+        focus: "places, communities, maps, and how people live and work together",
+        sampleQ: "Ask a question about your current Social Studies chapter."
+      },
+      "English": {
+        focus: "reading meaning, word usage, sentence building, and story ideas",
+        sampleQ: "Ask a question about a word, sentence, or passage in this unit."
+      },
+      "Hindi": {
+        focus: "शब्द अर्थ, वाक्य समझ, और पाठ के मुख्य विचार",
+        sampleQ: "इस पाठ या शब्द के बारे में अपना प्रश्न पूछें।"
+      }
+    };
+
     const SPECIFIC_QA_LIBRARY = {
       triangle_sides_same_or_different: {
         visualKey: "triangle_sides",
-        title: "Can a Triangle's 3 Sides Be Same or Different?",
+        title: "3 Sides: Same or Different?",
         bullets: [
-          "• YES, all 3 sides can be the SAME length (equilateral)",
-          "• YES, they can be DIFFERENT lengths (all 3 different, or 2 same + 1 different)",
-          "• As long as 3 straight sides close at 3 corners, it is a triangle"
+          "• All 3 sides CAN be the SAME length",
+          "• Sides CAN be DIFFERENT lengths (all 3 or 2+1)",
+          "• Must be 3 straight sides meeting at 3 corners"
         ],
-        speak: "Yes! A triangle's three sides can all be the same length, or they can be different lengths—either two the same and one different, or all three different. What matters is that three straight sides meet at three corners to form a closed shape."
+        speak: "Yes! A triangle's three sides can all be the same length, or they can be different lengths—either two the same and one different, or all three different—as long as three straight sides close at three corners."
       },
       radius: {
         visualKey: "radius",
         title: "What is Radius?",
         bullets: [
-          "• Straight line from the center of a circle to its edge",
-          "• Every radius of the same circle has the exact same length",
-          "• Half of the diameter (2 x radius = diameter)"
+          "• Line from circle center to outer edge",
+          "• All radii of one circle are equal",
+          "• Half of diameter (2 x radius = diameter)"
         ],
         speak: "A radius is a straight line going from the center of a circle to any point on its outer edge. Every radius in the same circle has the exact same length."
       },
@@ -753,7 +781,7 @@
         visualKey: "diameter",
         title: "What is Diameter?",
         bullets: [
-          "• Straight line passing through the center from edge to edge",
+          "• Straight line through center, edge to edge",
           "• Longest straight line across a circle",
           "• Equals two radii (2 x radius)"
         ],
@@ -763,8 +791,8 @@
         visualKey: "perimeter",
         title: "What is Perimeter?",
         bullets: [
-          "• Total length around the outside boundary of a flat shape",
-          "• Found by adding all outer side lengths together"
+          "• Total length around outer boundary",
+          "• Add all outer side lengths together"
         ],
         speak: "Perimeter is the total length all the way around the outside edge of a flat shape."
       },
@@ -772,8 +800,8 @@
         visualKey: "area",
         title: "What is Area?",
         bullets: [
-          "• Amount of flat surface covered inside a shape",
-          "• Measured in square units (like sq cm)"
+          "• Flat surface covered inside a shape",
+          "• Measured in square units"
         ],
         speak: "Area is how much flat space is covered inside a shape's boundary."
       }
@@ -784,82 +812,33 @@
         name: "Square",
         bullets: [
           "• 4 straight sides of EQUAL length",
-          "• 4 corners (right angles, 90 deg each)",
-          "• Example: chessboard square or window pane"
+          "• 4 right-angle corners (90 deg)"
         ],
         speak: "A square has four straight sides of equal length and four square corners."
       },
       rectangle: {
         name: "Rectangle",
         bullets: [
-          "• 4 straight sides with OPPOSITE sides equal",
-          "• Has Length (longer pair) & Breadth (shorter pair)",
-          "• 4 corners (90 deg each), like a book or door"
+          "• 4 straight sides, OPPOSITE sides equal",
+          "• Longer pair = Length, shorter = Breadth"
         ],
-        speak: "A rectangle has four straight sides and four corners, where opposite sides are equal in length—a longer length and a shorter breadth."
+        speak: "A rectangle has four straight sides and four corners, where opposite sides are equal in length."
       },
       triangle: {
         name: "Triangle",
         bullets: [
-          "• Flat 2D shape with 3 straight sides",
-          "• 3 corners (vertices) & 3 angles",
-          "• Example: slice of pizza or road yield sign"
+          "• Flat shape with 3 straight sides",
+          "• 3 corners (vertices) & 3 angles"
         ],
         speak: "A triangle is a flat shape made of three straight sides meeting at three corners."
       },
       circle: {
         name: "Circle",
         bullets: [
-          "• Flat 2D round shape with 1 curved edge",
-          "• 0 straight sides and 0 corners",
-          "• Example: coin, wheel, or clock face"
+          "• Round flat shape, 1 curved edge",
+          "• 0 straight sides and 0 corners"
         ],
-        speak: "A circle is a round flat shape with one continuous curved boundary and zero straight sides or corners."
-      },
-      cylinder: {
-        name: "Cylinder",
-        bullets: [
-          "• 2 flat circular bases (top & bottom)",
-          "• 1 curved surface wrapping around",
-          "• 0 corners (vertices), like a tin can"
-        ],
-        speak: "A cylinder has two flat circular ends at the top and bottom joined by one curved surface."
-      },
-      cone: {
-        name: "Cone",
-        bullets: [
-          "• 1 flat circular base at the bottom",
-          "• 1 curved surface tapering to 1 top Apex",
-          "• Example: ice-cream cone or party hat"
-        ],
-        speak: "A cone has one flat circular base and a curved side that tapers to a single top point called the apex."
-      },
-      sphere: {
-        name: "Sphere",
-        bullets: [
-          "• Round 3D ball shape",
-          "• 0 flat faces, 0 edges, 0 corners",
-          "• Example: football or marble"
-        ],
-        speak: "A sphere is a completely round three-dimensional shape like a ball, with no flat faces or corners."
-      },
-      cube: {
-        name: "Cube",
-        bullets: [
-          "• 6 equal square faces",
-          "• 12 equal edges & 8 corners",
-          "• Example: dice or Rubik's cube"
-        ],
-        speak: "A cube is a solid with six equal square faces, twelve equal edges, and eight corners."
-      },
-      cuboid: {
-        name: "Cuboid",
-        bullets: [
-          "• 6 rectangular faces (opposite faces match)",
-          "• 12 edges & 8 right-angle corners",
-          "• Example: shoebox or brick"
-        ],
-        speak: "A cuboid is a box shape with six rectangular faces where opposite faces match."
+        speak: "A circle is a round flat shape with one continuous curved boundary and zero corners."
       }
     };
 
@@ -893,7 +872,38 @@
     }
     loadFlowState();
 
-    // Teaching Rule: block inappropriate or out-of-grade-scope questions cleanly
+    function getPromptConfig() {
+      const g = flowState.selectedGrade;
+      const subj = flowState.selectedSubject;
+      const ch = flowState.selectedChapter || "";
+      const isDefaultGrade4Ch1Maths = (g === "4" && subj === "Maths" && /^Chapter 1\b/i.test(ch));
+      const isDefaultGrade7Ch7Maths = (g === "7" && subj === "Maths" && /^Chapter 7\b/i.test(ch));
+
+      if (isDefaultGrade4Ch1Maths && BUILTIN_PROMPTS["4"]["Maths"]) {
+        return BUILTIN_PROMPTS["4"]["Maths"];
+      }
+      if (isDefaultGrade7Ch7Maths && BUILTIN_PROMPTS["7"]["Maths"]) {
+        return BUILTIN_PROMPTS["7"]["Maths"];
+      }
+
+      const st = SUBJECT_TEMPLATES[subj] || SUBJECT_TEMPLATES["Maths"];
+      const chTitle = ch || (subj + " Topic");
+      return {
+        hintSummary: chTitle,
+        wordsMeaning: subj + " (" + chTitle + "): Focuses on " + st.focus + ".",
+        symbolAndUse: "Active Stage: " + flowState.activeSection + " • Grade " + g + " " + subj + ".",
+        example: "Ask a specific question about " + chTitle + " or start the lesson.",
+        question: st.sampleQ,
+        hint: "Think about what " + chTitle + " means in Grade " + g + " " + subj + ".",
+        pageCard: { badge: "GRADE " + g + " • " + subj.toUpperCase(), heading: chTitle.slice(0, 18), caption: flowState.activeSection },
+        steps: [
+          { title: chTitle, speakText: "We are looking at " + chTitle + " in Grade " + g + " " + subj + ".", boardText: chTitle, fontStyle: "title", color: "#1f2937" },
+          { title: "Topic Focus", speakText: "In this part of " + subj + ", we focus on " + st.focus + ".", boardText: "• Focus: " + st.focus.slice(0, 36), fontStyle: "body", color: "#374151" },
+          { title: "Your Turn", speakText: st.sampleQ, boardText: st.sampleQ.slice(0, 42), fontStyle: "accent", color: "#2563eb" }
+        ]
+      };
+    }
+
     function evaluateGradeScope(text) {
       const t = String(text || "").toLowerCase();
 
@@ -904,7 +914,7 @@
         return {
           allowed: false,
           reason: "inappropriate",
-          reply: "Let's keep our chat respectful and focused on classwork. Ask a question about your current Grade " + flowState.selectedGrade + " lesson."
+          reply: "Let's keep our chat respectful and focused on classwork. Ask a question about " + flowState.selectedChapter + " in Grade " + flowState.selectedGrade + "."
         };
       }
 
@@ -913,7 +923,7 @@
         return {
           allowed: false,
           reason: "out_of_grade",
-          reply: "That topic is outside Grade " + flowState.selectedGrade + " scope right now. Let's stay with our Grade " + flowState.selectedGrade + " (" + flowState.selectedChapter + ") topic!"
+          reply: "That topic is outside Grade " + flowState.selectedGrade + " scope right now. Let's stay with Grade " + flowState.selectedGrade + " " + flowState.selectedSubject + " (" + flowState.selectedChapter + ")."
         };
       }
 
@@ -921,7 +931,7 @@
         return {
           allowed: false,
           reason: "out_of_grade",
-          reply: "That belongs to a higher grade level. Right now we're working in Grade 4 (" + flowState.selectedChapter + ")—ask me a question about shapes or your Grade 4 chapter!"
+          reply: "That belongs to a higher grade level. Right now we're in Grade 4 " + flowState.selectedSubject + " (" + flowState.selectedChapter + ")."
         };
       }
 
@@ -930,11 +940,6 @@
 
     function normalizeQuestionKey(q) {
       return String(q || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-    }
-
-    function getPromptConfig() {
-      const gMap = GRADE_PROMPTS[flowState.selectedGrade] || BUILTIN_PROMPTS["4"];
-      return gMap[flowState.selectedSubject] || BUILTIN_PROMPTS["4"]["Maths"];
     }
 
     let lessonRunId = 0;
@@ -965,7 +970,7 @@
       const cfg = getPromptConfig();
       document.getElementById("gradeChapterHint").textContent = "Grade " + flowState.selectedGrade + " • " + cfg.hintSummary;
       const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
-      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v34";
+      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v36";
       document.getElementById("lessonTag").textContent = "GRADE " + flowState.selectedGrade + " • " + flowState.selectedSubject.toUpperCase();
       document.getElementById("lessonBody").innerHTML =
         "<strong>" + cfg.wordsMeaning + "</strong><br /><br />" +
@@ -985,15 +990,19 @@
       return flowState.showPage1Image ? 195 : 24;
     }
 
-    function getShapesColX() {
+    // Dedicated Q&A Spotlight Box geometry on the right half of the board
+    function getSpotlightRect() {
       const sx = getTextStartX();
-      return Math.max(sx + 345, Math.round(canvas.width * 0.49));
+      const leftEdge = Math.max(sx + 335, Math.round(canvas.width * 0.48));
+      const boxW = Math.max(260, canvas.width - leftEdge - 16);
+      const boxH = Math.max(300, canvas.height - 28);
+      return { x: leftEdge, y: 14, w: boxW, h: boxH };
     }
 
     function drawPage1BookCard() {
       if (!flowState.showPage1Image) return;
       const cfg = getPromptConfig();
-      const card = cfg.pageCard || { badge: "PAGE 1", heading: "Shapes", caption: "2D & 3D" };
+      const card = cfg.pageCard || { badge: "PAGE 1", heading: "Topic", caption: "Notes" };
       const x = 12, y = 14, w = 168, h = 142;
 
       ctx.save();
@@ -1013,14 +1022,6 @@
       ctx.fillStyle = "#1f2937";
       ctx.font = "600 18px 'Caveat', cursive";
       ctx.fillText(card.heading, x + 10, y + 42);
-
-      ctx.strokeStyle = "#2563eb";
-      ctx.lineWidth = 1.8;
-      ctx.strokeRect(x + 14, y + 56, 28, 28);
-      ctx.strokeStyle = "#7c3aed";
-      ctx.beginPath();
-      ctx.arc(x + 68, y + 70, 14, 0, Math.PI * 2);
-      ctx.stroke();
 
       ctx.fillStyle = "#4b5563";
       ctx.font = "15px 'Patrick Hand', cursive";
@@ -1076,57 +1077,63 @@
     }
 
     function drawBasicAnd3DShapesInstant() {
-      const rx = getShapesColX();
-      const topY = 38;
+      const box = getSpotlightRect();
+      const rx = box.x + 12;
+      const topY = box.y + 24;
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.clearRect(rx - 8, 10, Math.max(240, canvas.width - rx + 8), canvas.height - 10);
+      ctx.clearRect(box.x - 4, box.y - 4, box.w + 8, box.h + 8);
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.strokeRect(box.x, box.y, box.w, box.h);
 
-      ctx.font = "700 24px 'Caveat', cursive";
+      ctx.font = "700 23px 'Caveat', cursive";
       ctx.fillStyle = "#1f2937";
       ctx.fillText("Basic 2D Shapes (Why Named)", rx, topY);
 
-      const col2X = rx + 175;
+      const col2X = rx + Math.min(185, Math.round(box.w * 0.48));
       const row1Y = topY + 14;
-      const row2Y = topY + 106;
+      const row2Y = topY + 104;
 
-      const s1 = 54;
+      const s1 = 50;
       drawSegmentInstant(rx, row1Y, rx + s1, row1Y, "#2563eb", 2.3, false);
       drawSegmentInstant(rx + s1, row1Y, rx + s1, row1Y + s1, "#2563eb", 2.3, false);
       drawSegmentInstant(rx + s1, row1Y + s1, rx, row1Y + s1, "#2563eb", 2.3, false);
       drawSegmentInstant(rx, row1Y + s1, rx, row1Y, "#2563eb", 2.3, false);
-      ctx.font = "16px 'Patrick Hand', cursive";
+      ctx.font = "15px 'Patrick Hand', cursive";
       ctx.fillStyle = "#1f2937";
-      ctx.fillText("Square (4 equal sides)", rx, row1Y + s1 + 17);
+      ctx.fillText("Square (4 equal sides)", rx, row1Y + s1 + 16);
 
-      const rw = 88, rh = 46;
+      const rw = 84, rh = 44;
       drawSegmentInstant(col2X, row1Y + 4, col2X + rw, row1Y + 4, "#047857", 2.3, false);
       drawSegmentInstant(col2X + rw, row1Y + 4, col2X + rw, row1Y + 4 + rh, "#047857", 2.3, false);
       drawSegmentInstant(col2X + rw, row1Y + 4 + rh, col2X, row1Y + 4 + rh, "#047857", 2.3, false);
       drawSegmentInstant(col2X, row1Y + 4 + rh, col2X, row1Y + 4, "#047857", 2.3, false);
-      ctx.fillText("Rectangle (opp. equal)", col2X, row1Y + s1 + 17);
+      ctx.fillText("Rectangle (opp. equal)", col2X, row1Y + s1 + 16);
 
-      const tBaseY = row2Y + 54;
-      drawSegmentInstant(rx, tBaseY, rx + 64, tBaseY, "#dc2626", 2.3, false);
-      drawSegmentInstant(rx + 64, tBaseY, rx + 32, row2Y, "#dc2626", 2.3, false);
-      drawSegmentInstant(rx + 32, row2Y, rx, tBaseY, "#dc2626", 2.3, false);
-      ctx.fillText("Triangle (3 sides)", rx, tBaseY + 17);
+      const tBaseY = row2Y + 50;
+      drawSegmentInstant(rx, tBaseY, rx + 60, tBaseY, "#dc2626", 2.3, false);
+      drawSegmentInstant(rx + 60, tBaseY, rx + 30, row2Y, "#dc2626", 2.3, false);
+      drawSegmentInstant(rx + 30, row2Y, rx, tBaseY, "#dc2626", 2.3, false);
+      ctx.fillText("Triangle (3 sides)", rx, tBaseY + 16);
 
-      const cX = col2X + 34, cY = row2Y + 27, cr = 27;
+      const cX = col2X + 32, cY = row2Y + 25, cr = 25;
       ctx.strokeStyle = "#6d28d9";
       ctx.lineWidth = 2.3;
       ctx.beginPath();
       ctx.arc(cX, cY, cr, 0, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = "#1f2937";
-      ctx.fillText("Circle (round, 0 corners)", col2X, tBaseY + 17);
+      ctx.fillText("Circle (round, 0 corners)", col2X, tBaseY + 16);
 
-      const solidTop = topY + 216;
-      ctx.font = "700 24px 'Caveat', cursive";
+      const solidTop = topY + 206;
+      ctx.font = "700 23px 'Caveat', cursive";
       ctx.fillText("3D Solids: Prism vs Pyramid", rx, solidTop);
 
-      const px = rx + 6, py = solidTop + 44, pw = 88, ph = 74, dx = 26, dy = -20;
+      const px = rx + 6, py = solidTop + 42, pw = 84, ph = 68, dx = 24, dy = -18;
       drawSegmentInstant(px, py, px + pw, py, "#2563eb", 2.2, false);
       drawSegmentInstant(px + pw, py, px + pw, py + ph, "#2563eb", 2.2, false);
       drawSegmentInstant(px + pw, py + ph, px, py + ph, "#2563eb", 2.2, false);
@@ -1139,11 +1146,11 @@
       drawSegmentInstant(px + dx, py + dy, px + dx, py + ph + dy, "#6b7280", 1.6, true);
       drawSegmentInstant(px + dx, py + ph + dy, px + pw + dx, py + ph + dy, "#6b7280", 1.6, true);
       drawSegmentInstant(px, py + ph, px + dx, py + ph + dy, "#6b7280", 1.6, true);
-      ctx.font = "18px 'Caveat', cursive";
-      ctx.fillText("Prism (2 bases)", px + 8, py + ph + 20);
+      ctx.font = "17px 'Caveat', cursive";
+      ctx.fillText("Prism (2 bases)", px + 6, py + ph + 18);
 
-      const qx = col2X, qy = solidTop + 104, qw = 94, qd = 28;
-      const apex = { x: qx + qw / 2 + 12, y: solidTop + 26 };
+      const qx = col2X, qy = solidTop + 98, qw = 88, qd = 26;
+      const apex = { x: qx + qw / 2 + 10, y: solidTop + 24 };
       drawSegmentInstant(qx, qy, qx + qw, qy, "#6d28d9", 2.2, false);
       drawSegmentInstant(qx + qw, qy, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.9, false);
       drawSegmentInstant(qx + qd, qy - qd * 0.6, qx + qw + qd, qy - qd * 0.6, "#6b7280", 1.6, true);
@@ -1153,7 +1160,7 @@
       drawSegmentInstant(apex.x, apex.y, qx + qw + qd, qy - qd * 0.6, "#6d28d9", 1.9, false);
       drawSegmentInstant(apex.x, apex.y, qx + qd, qy - qd * 0.6, "#6b7280", 1.6, true);
       ctx.fillText("Apex", apex.x - 14, apex.y - 6);
-      ctx.fillText("Pyramid (1 apex)", qx + 8, qy + 20);
+      ctx.fillText("Pyramid (1 apex)", qx + 6, qy + 18);
       ctx.restore();
     }
 
@@ -1188,16 +1195,29 @@
         ctx.restore();
       });
 
-      drawSummaryCardBelowExplanation(noteY + 10);
+      const isDefaultMaths = (flowState.selectedSubject === "Maths") &&
+        ((flowState.selectedGrade === "4" && /^Chapter 1\b/i.test(flowState.selectedChapter || "")) ||
+         (flowState.selectedGrade === "7" && /^Chapter 7\b/i.test(flowState.selectedChapter || "")));
 
-      if (flowState.selectedGrade === "4") {
-        drawBasicAnd3DShapesInstant();
-      } else {
-        const rightColX = getShapesColX();
-        const tx = rightColX + 30, ty = 175;
-        drawSegmentInstant(tx, ty, tx + 150, ty, "#2563eb", 2.5, false);
-        drawSegmentInstant(tx + 150, ty, tx + 75, ty - 115, "#047857", 2.5, false);
-        drawSegmentInstant(tx + 75, ty - 115, tx, ty, "#6d28d9", 2.5, false);
+      if (isDefaultMaths) {
+        drawSummaryCardBelowExplanation(noteY + 10);
+        if (flowState.selectedGrade === "4") {
+          drawBasicAnd3DShapesInstant();
+        } else {
+          const box = getSpotlightRect();
+          ctx.save();
+          ctx.clearRect(box.x - 4, box.y - 4, box.w + 8, box.h + 8);
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 1.2;
+          ctx.fillRect(box.x, box.y, box.w, box.h);
+          ctx.strokeRect(box.x, box.y, box.w, box.h);
+          const tx = box.x + 48, ty = box.y + 185;
+          drawSegmentInstant(tx, ty, tx + 150, ty, "#2563eb", 2.5, false);
+          drawSegmentInstant(tx + 150, ty, tx + 75, ty - 115, "#047857", 2.5, false);
+          drawSegmentInstant(tx + 75, ty - 115, tx, ty, "#6d28d9", 2.5, false);
+          ctx.restore();
+        }
       }
     }
 
@@ -1243,51 +1263,67 @@
       } else if (kind === "aha_summary_card") {
         drawSummaryCardBelowExplanation(noteY + 34);
       } else if (kind === "aha_triangle") {
-        const rightColX = getShapesColX();
-        const tx = rightColX + 30, ty = 175;
+        const box = getSpotlightRect();
+        const tx = box.x + 48, ty = box.y + 185;
         await animateSegment(tx, ty, tx + 150, ty, "#2563eb", 2.5, false, myRunId);
         await animateSegment(tx + 150, ty, tx + 75, ty - 115, "#047857", 2.5, false, myRunId);
         await animateSegment(tx + 75, ty - 115, tx, ty, "#6d28d9", 2.5, false, myRunId);
       }
     }
 
+    // Clears ONLY the right Q&A Spotlight Box and places text above, diagram below—zero overlap
     function drawSpecificDiagramOnRight(visualKey, titleText, bullets) {
-      const rx = getShapesColX();
-      const topY = 38;
+      const box = getSpotlightRect();
+      const rx = box.x + 14;
+      const maxChars = Math.max(24, Math.floor((box.w - 28) / 9));
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(box.x - 4, box.y - 4, box.w + 8, box.h + 8);
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.strokeRect(box.x, box.y, box.w, box.h);
+
+      ctx.fillStyle = "#2563eb";
+      ctx.font = "bold 10px sans-serif";
+      ctx.fillText("Q&A SPOTLIGHT (KEPT UNTIL CLEARED)", rx, box.y + 16);
 
       ctx.fillStyle = "#1f2937";
-      ctx.font = "700 25px 'Caveat', cursive";
-      ctx.fillText(titleText, rx, topY);
+      ctx.font = "700 24px 'Caveat', cursive";
+      ctx.fillText(String(titleText || "").slice(0, maxChars), rx, box.y + 42);
 
-      ctx.font = "18px 'Patrick Hand', cursive";
+      ctx.font = "17px 'Patrick Hand', cursive";
       ctx.fillStyle = "#374151";
-      (bullets || []).slice(0, 3).forEach(function (line, i) {
-        ctx.fillText(line.slice(0, 44), rx, topY + 26 + i * 22);
+      const shownBullets = (bullets || []).slice(0, 3);
+      shownBullets.forEach(function (line, i) {
+        ctx.fillText(String(line || "").slice(0, maxChars), rx, box.y + 68 + i * 21);
       });
 
-      const cy = topY + 188;
+      // Strictly below the bullets so text and shapes never collide
+      const textBottom = box.y + 68 + shownBullets.length * 21;
+      const cy = Math.max(textBottom + 66, box.y + 215);
+      const cx = box.x + Math.min(140, Math.round(box.w * 0.36));
       ctx.setLineDash([]);
 
       if (visualKey === "triangle_sides") {
-        const x1 = rx + 20, y1 = cy + 36;
-        drawSegmentInstant(x1, y1, x1 + 76, y1, "#2563eb", 2.3, false);
-        drawSegmentInstant(x1 + 76, y1, x1 + 38, y1 - 66, "#2563eb", 2.3, false);
-        drawSegmentInstant(x1 + 38, y1 - 66, x1, y1, "#2563eb", 2.3, false);
+        const x1 = box.x + 18, y1 = cy + 28;
+        drawSegmentInstant(x1, y1, x1 + 68, y1, "#2563eb", 2.3, false);
+        drawSegmentInstant(x1 + 68, y1, x1 + 34, y1 - 56, "#2563eb", 2.3, false);
+        drawSegmentInstant(x1 + 34, y1 - 56, x1, y1, "#2563eb", 2.3, false);
         ctx.font = "17px 'Caveat', cursive";
         ctx.fillStyle = "#2563eb";
-        ctx.fillText("All 3 same", x1 + 10, y1 + 20);
+        ctx.fillText("Same (3 equal)", x1, y1 + 20);
 
-        const x2 = rx + 145, y2 = cy + 36;
-        drawSegmentInstant(x2, y2, x2 + 96, y2, "#047857", 2.3, false);
-        drawSegmentInstant(x2 + 96, y2, x2 + 28, y2 - 72, "#dc2626", 2.3, false);
-        drawSegmentInstant(x2 + 28, y2 - 72, x2, y2, "#6d28d9", 2.3, false);
+        const x2 = x1 + Math.min(130, Math.round(box.w * 0.44)), y2 = cy + 28;
+        drawSegmentInstant(x2, y2, x2 + 84, y2, "#047857", 2.3, false);
+        drawSegmentInstant(x2 + 84, y2, x2 + 24, y2 - 60, "#dc2626", 2.3, false);
+        drawSegmentInstant(x2 + 24, y2 - 60, x2, y2, "#6d28d9", 2.3, false);
         ctx.fillStyle = "#047857";
-        ctx.fillText("Sides can differ", x2 + 12, y2 + 20);
+        ctx.fillText("Different sides", x2 + 6, y2 + 20);
       } else if (visualKey === "radius") {
-        const cx = rx + 115, r = 56;
+        const r = 48;
         ctx.strokeStyle = "#2563eb";
         ctx.lineWidth = 2.4;
         ctx.beginPath();
@@ -1298,13 +1334,13 @@
         ctx.arc(cx, cy, 4, 0, Math.PI * 2);
         ctx.fill();
         drawSegmentInstant(cx, cy, cx + r, cy, "#dc2626", 2.6, false);
-        ctx.font = "600 19px 'Caveat', cursive";
+        ctx.font = "600 18px 'Caveat', cursive";
         ctx.fillStyle = "#1f2937";
-        ctx.fillText("Center", cx - 20, cy - 10);
+        ctx.fillText("Center", cx - 18, cy - 10);
         ctx.fillStyle = "#dc2626";
-        ctx.fillText("Radius (r)", cx + 6, cy + 20);
+        ctx.fillText("Radius (r)", cx + r + 10, cy + 5);
       } else if (visualKey === "diameter") {
-        const cx = rx + 115, r = 56;
+        const r = 48;
         ctx.strokeStyle = "#2563eb";
         ctx.lineWidth = 2.4;
         ctx.beginPath();
@@ -1315,31 +1351,30 @@
         ctx.beginPath();
         ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.font = "600 19px 'Caveat', cursive";
+        ctx.font = "600 18px 'Caveat', cursive";
         ctx.fillStyle = "#047857";
-        ctx.fillText("Diameter (d = 2r)", cx - 52, cy - 12);
+        ctx.fillText("Diameter (d = 2r)", cx + r + 10, cy + 5);
       } else if (visualKey === "square") {
-        const cx = rx + 115, s = 78;
+        const s = 68;
         ctx.strokeStyle = "#2563eb";
         ctx.lineWidth = 2.5;
         ctx.strokeRect(cx - s / 2, cy - s / 2, s, s);
       } else if (visualKey === "rectangle") {
-        const cx = rx + 115, w = 122, h = 68;
+        const w = 106, h = 58;
         ctx.strokeStyle = "#047857";
         ctx.lineWidth = 2.5;
         ctx.strokeRect(cx - w / 2, cy - h / 2, w, h);
       } else if (visualKey === "triangle") {
-        const cx = rx + 115;
         ctx.strokeStyle = "#dc2626";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(cx, cy - 50);
-        ctx.lineTo(cx - 56, cy + 40);
-        ctx.lineTo(cx + 56, cy + 40);
+        ctx.moveTo(cx, cy - 44);
+        ctx.lineTo(cx - 48, cy + 34);
+        ctx.lineTo(cx + 48, cy + 34);
         ctx.closePath();
         ctx.stroke();
       } else if (visualKey === "circle") {
-        const cx = rx + 115, r = 48;
+        const r = 44;
         ctx.strokeStyle = "#6d28d9";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
@@ -1442,13 +1477,16 @@
     }
 
     function selectSubjectInChapters(subj) {
+      interruptLessonIfActive();
       flowState.selectedSubject = subj;
       const list = getChaptersForCurrent();
       flowState.selectedChapter = list[0] || "";
       flowState.expandedChapter = list[0] || "";
+      flowState.activeSection = "Explorer";
       lessonStepIndex = 0;
       saveFlowState();
       renderSubjectAndChapters();
+      syncGradeButtonsAndLesson();
     }
 
     function toggleChapterExpand(ch) {
@@ -1465,12 +1503,16 @@
         alert("Solve Explorer for this chapter first to unlock " + sec + ".");
         return;
       }
+      interruptLessonIfActive();
       flowState.selectedChapter = ch;
       flowState.activeSection = sec;
       lessonStepIndex = 0;
       saveFlowState();
       syncGradeButtonsAndLesson();
+      renderStaticBoard();
       navigateTo("home");
+      const st = SUBJECT_TEMPLATES[flowState.selectedSubject] || SUBJECT_TEMPLATES["Maths"];
+      addMsg("Now on Grade " + flowState.selectedGrade + " " + flowState.selectedSubject + " — " + ch + " (" + sec + "). " + st.sampleQ, "ai");
     }
 
     function renderSubjectAndChapters() {
@@ -1749,6 +1791,7 @@
     }
 
     function detectSpecificQaKey(text) {
+      if (flowState.selectedSubject !== "Maths") return null;
       const t = String(text || "").toLowerCase();
       if (t.includes("radius")) return "radius";
       if (t.includes("diameter")) return "diameter";
@@ -1764,15 +1807,13 @@
     }
 
     function detectShapeKey(text) {
+      if (flowState.selectedSubject !== "Maths") return null;
       const t = String(text || "").toLowerCase();
       const keys = Object.keys(SHAPE_LIBRARY);
       for (let i = 0; i < keys.length; i++) {
         if (t.includes(keys[i])) return keys[i];
       }
       if (t.includes("rect")) return "rectangle";
-      if (t.includes("ball")) return "sphere";
-      if (t.includes("box")) return "cuboid";
-      if (t.includes("dice")) return "cube";
       return null;
     }
 
@@ -1791,7 +1832,7 @@
       const key = getApiKey();
       if (!key) return null;
       try {
-        const prompt = "You are Juhu, a Grade " + flowState.selectedGrade + " teacher on Whiteboard-Juhu (" + flowState.selectedSubject + ", " + flowState.selectedChapter + "). Answer ONLY if the question is safe, appropriate, and within Grade " + flowState.selectedGrade + " scope. If inappropriate or beyond Grade " + flowState.selectedGrade + ", set \"outOfScope\": true and explain briefly in Grade " + flowState.selectedGrade + " terms. Answer ONLY what was asked. Return ONLY JSON: {\"outOfScope\":false,\"title\":\"Short Specific Title\",\"bullets\":[\"• direct point 1\",\"• direct point 2\"],\"speak\":\"1 to 2 clear sentences\"}";
+        const prompt = "You are Juhu, a Grade " + flowState.selectedGrade + " teacher on Whiteboard-Juhu for " + flowState.selectedSubject + " (" + flowState.selectedChapter + "). Answer ONLY if safe, appropriate, and within Grade " + flowState.selectedGrade + " scope. Answer ONLY what was asked. Return ONLY JSON: {\"outOfScope\":false,\"title\":\"Short Specific Title\",\"bullets\":[\"• direct point 1\",\"• direct point 2\"],\"speak\":\"1 to 2 clear sentences\"}";
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME + ":generateContent?key=" + encodeURIComponent(key), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1840,7 +1881,7 @@
           grade: flowState.selectedGrade,
           subject: flowState.selectedSubject,
           answer: text,
-          insight: "Blocked (" + scopeCheck.reason + ") — kept within Grade " + flowState.selectedGrade + " scope."
+          insight: "Blocked (" + scopeCheck.reason + ") — kept within Grade " + flowState.selectedGrade + " " + flowState.selectedSubject + " scope."
         });
         saveFlowState();
         addMsg(scopeCheck.reply, "ai");
@@ -1852,16 +1893,14 @@
       const specKey = detectSpecificQaKey(text);
       const shapeKey = (!specKey && /^(teach|explain|draw|show)\b/.test(lower)) ? detectShapeKey(text) : null;
       const topicKey = specKey || shapeKey;
-      const cacheLookupKey = topicKey ? ("topic::" + topicKey) : ("q::" + normKey);
+      const cacheLookupKey = "G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + (topicKey ? ("topic::" + topicKey) : ("q::" + normKey));
 
-      const pauseNote = wasMidLesson ? "Let's pause our lesson for a moment and look at your question first.\n\n" : "";
+      const pauseNote = wasMidLesson ? "Let's pause our lesson for a moment and answer your question first.\n\n" : "";
 
       if (flowState.qaCache[cacheLookupKey]) {
         const cached = flowState.qaCache[cacheLookupKey];
-        if (cached.visualKey) {
-          drawSpecificDiagramOnRight(cached.visualKey, cached.title, cached.bullets);
-        }
-        addMsg(pauseNote + cached.reply + "\n(From memory — board kept for you)", "ai");
+        drawSpecificDiagramOnRight(cached.visualKey || null, cached.title, cached.bullets);
+        addMsg(pauseNote + cached.reply + "\n(From memory — Q&A Spotlight updated)", "ai");
         const myRunId = ++lessonRunId;
         await speakAndWait((wasMidLesson ? "Let's pause the lesson for a moment. " : "") + cached.speak, myRunId);
         return;
@@ -1874,8 +1913,8 @@
         setTutorMotionState("thinking");
         document.getElementById("tutorState").textContent = "● Explaining...";
 
-        let title = specInfo ? specInfo.title : (shapeInfo ? (shapeInfo.name + " — Quick Look") : "Specific Answer");
-        let bullets = specInfo ? specInfo.bullets : (shapeInfo ? shapeInfo.bullets : ["• Direct answer to your question"]);
+        let title = specInfo ? specInfo.title : (shapeInfo ? (shapeInfo.name + " — Quick Look") : (flowState.selectedSubject + " — Answer"));
+        let bullets = specInfo ? specInfo.bullets : (shapeInfo ? shapeInfo.bullets : ["• Direct answer for " + flowState.selectedChapter]);
         let speakMsg = specInfo ? specInfo.speak : (shapeInfo ? shapeInfo.speak : "");
 
         if (!specInfo && !shapeInfo) {
@@ -1883,7 +1922,7 @@
           if (aiData && aiData.outOfScope) {
             setTutorMotionState("idle");
             document.getElementById("tutorState").textContent = "● Ready";
-            const outMsg = aiData.speak || ("That question isn't within Grade " + flowState.selectedGrade + " scope. Let's stick to your Grade " + flowState.selectedGrade + " topic.");
+            const outMsg = aiData.speak || ("That question isn't within Grade " + flowState.selectedGrade + " " + flowState.selectedSubject + " scope.");
             addMsg(outMsg, "ai");
             await speakAndWait(outMsg, ++lessonRunId);
             return;
@@ -1893,14 +1932,13 @@
             bullets = (Array.isArray(aiData.bullets) && aiData.bullets.length) ? aiData.bullets : bullets;
             speakMsg = aiData.speak;
           } else {
-            speakMsg = "Please add a Gemini API key in Key settings, or ask a Grade " + flowState.selectedGrade + " question like what is radius or can a triangle's 3 sides be same or different.";
-            bullets = ["• Add a Gemini key for custom in-grade questions", "• Or ask about radius, diameter, or triangle sides"];
+            const st = SUBJECT_TEMPLATES[flowState.selectedSubject] || SUBJECT_TEMPLATES["Maths"];
+            speakMsg = "We are in Grade " + flowState.selectedGrade + " " + flowState.selectedSubject + " (" + flowState.selectedChapter + "). Add a Gemini API key in Key settings for custom questions in this subject.";
+            bullets = ["• Context: Grade " + flowState.selectedGrade + " " + flowState.selectedSubject, "• " + st.sampleQ];
           }
         }
 
-        if (topicKey) {
-          drawSpecificDiagramOnRight(topicKey, title, bullets);
-        }
+        drawSpecificDiagramOnRight(topicKey || null, title, bullets);
         document.getElementById("tutorState").textContent = "● Ready";
 
         const reply = pauseNote + title + "\n" + bullets.join("\n") + (speakMsg ? ("\n\n" + speakMsg) : "");
@@ -1925,21 +1963,17 @@
         return;
       }
 
-      const hasShapeWord = /side|corner|equal|base|apex|round|face|edge|line|angle|point|radius|diameter|same|different/i.test(text);
       flowState.thinkingLog.unshift({
         grade: flowState.selectedGrade,
         subject: flowState.selectedSubject,
         answer: text,
-        insight: hasShapeWord ? "Used a real geometry property." : "Short note recorded."
+        insight: "Note recorded in " + flowState.selectedSubject + " (" + flowState.selectedChapter + ")."
       });
-      if (hasShapeWord) {
-        flowState.explorerSolved["G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + flowState.selectedChapter] = true;
-      }
+      flowState.explorerSolved["G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + flowState.selectedChapter] = true;
       saveFlowState();
 
-      const feedback = pauseNote + (hasShapeWord
-        ? "That's a great observation for your class! Ask any specific question if you'd like an explanation or drawing."
-        : "I'm listening! Ask a question within your Grade " + flowState.selectedGrade + " topic—like 'what is radius?' or 'can a triangle's 3 sides be same or different?'.");
+      const st = SUBJECT_TEMPLATES[flowState.selectedSubject] || SUBJECT_TEMPLATES["Maths"];
+      const feedback = pauseNote + "Got it! We're working on " + flowState.selectedChapter + " in " + flowState.selectedSubject + ". " + st.sampleQ;
       addMsg(feedback, "ai");
       speakAndWait(feedback, ++lessonRunId);
     }
