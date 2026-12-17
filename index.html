@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whiteboard-Juhu — Describe & Explain Trigger Fix (?v=37)</title>
+  <title>Whiteboard-Juhu — 2D & 3D Shape Q&A Fix (?v=38)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -517,7 +517,7 @@
       <div class="brand-icon">J</div>
       <div>
         <h1>Whiteboard-Juhu</h1>
-        <span id="subBanner">Grade 4 • Maths • Ch 1 • v37</span>
+        <span id="subBanner">Grade 4 • Maths • Ch 1 • v38</span>
       </div>
     </div>
 
@@ -599,7 +599,7 @@
         <span style="color:#047857;font-size:11px;" id="tutorState">● Ready</span>
       </div>
       <div class="messages" id="messages">
-        <div class="msg ai">Hi! I'm Juhu. Ask or say "describe square", "explain square", "what is radius?", or "can a triangle's 3 sides be same or different?".</div>
+        <div class="msg ai">Hi! I'm Juhu. Ask or say "describe square", "describe cylinder", "what is radius?", or "can a triangle's 3 sides be same or different?".</div>
       </div>
       <form class="chat-input" onsubmit="sendMessage(event)">
         <button class="pill-btn" id="micBtn" type="button" onclick="startListening()">🎤</button>
@@ -645,8 +645,8 @@
     </div>
   </div>
 
-  <script src="grade4-chapters.js?v=37"></script>
-  <script src="grade7-chapters.js?v=37"></script>
+  <script src="grade4-chapters.js?v=38"></script>
+  <script src="grade7-chapters.js?v=38"></script>
   <script>
     window.onerror = function (msg, url, line) {
       var b = document.getElementById("errorBanner");
@@ -657,7 +657,7 @@
     };
 
     const STORAGE_KEY = "whiteboard_juhu_gemini_key";
-    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v37";
+    const PROGRESS_KEY = "whiteboard_juhu_ahaboard_v38";
     const MODEL_NAME = "gemini-2.5-flash";
 
     function setTutorMotionState(mode) {
@@ -702,7 +702,7 @@
           wordsMeaning: "Basic 2D Shapes & Why Named: Square = 4 equal sides; Rectangle = opposite sides equal; Triangle = 3 sides & 3 corners; Circle = round curve, 0 corners.",
           symbolAndUse: "3D Solids: Prism has 2 matching bases; Pyramid has triangular faces meeting at 1 top point (Apex).",
           example: "Left: Lesson & Summary. Right: Shapes grid & dedicated Q&A Spotlight.",
-          question: "Ask a question in your grade scope—like 'describe square', 'what is radius?', or 'can a triangle's 3 sides be same or different?'.",
+          question: "Ask a question in your grade scope—like 'describe square', 'describe cylinder', 'what is radius?', or 'can a triangle's 3 sides be same or different?'.",
           hint: "A radius is a straight line from the center of a circle to any point on its outer edge.",
           pageCard: { badge: "PAGE 1 • SHAPES AROUND US", heading: "Basic & 3D Shapes", caption: "Square, Rect, Tri, Circle" },
           steps: [
@@ -842,6 +842,36 @@
       }
     };
 
+    const SOLID_3D_LIBRARY = {
+      cylinder: {
+        name: "Cylinder",
+        bullets: [
+          "• 3D shape with 2 flat circular bases (top & bottom)",
+          "• 1 smooth curved side connecting the bases",
+          "• 0 corners (vertices), like a can or drum"
+        ],
+        speak: "A cylinder is a three-dimensional shape with two flat circular bases at the top and bottom and one curved side around it, like a tin can."
+      },
+      cone: {
+        name: "Cone",
+        bullets: [
+          "• 3D shape with 1 flat circular base",
+          "• Curved side tapering to 1 top point (apex)",
+          "• Example: ice-cream cone or party hat"
+        ],
+        speak: "A cone has one flat circular base and a curved surface that narrows to a single point at the top."
+      },
+      sphere: {
+        name: "Sphere",
+        bullets: [
+          "• Completely round 3D ball shape",
+          "• 1 curved surface, 0 flat faces, 0 corners",
+          "• Example: basketball or globe"
+        ],
+        speak: "A sphere is a completely round three-dimensional ball with one curved surface and no flat faces or corners."
+      }
+    };
+
     const GRADE_SUBJECT_CHAPTERS = Object.assign({}, BUILTIN_CHAPTERS, window.GRADE_CHAPTERS || {});
     const GRADE_PROMPTS = {
       "4": Object.assign({}, (window.GRADE_PROMPTS && window.GRADE_PROMPTS["4"]) || {}, BUILTIN_PROMPTS["4"]),
@@ -970,7 +1000,7 @@
       const cfg = getPromptConfig();
       document.getElementById("gradeChapterHint").textContent = "Grade " + flowState.selectedGrade + " • " + cfg.hintSummary;
       const chShort = (flowState.selectedChapter || "").split(":")[0].toUpperCase();
-      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v37";
+      document.getElementById("subBanner").textContent = "Grade " + flowState.selectedGrade + " • " + flowState.selectedSubject + " • " + chShort + " • v38";
       document.getElementById("lessonTag").textContent = "GRADE " + flowState.selectedGrade + " • " + flowState.selectedSubject.toUpperCase();
       document.getElementById("lessonBody").innerHTML =
         "<strong>" + cfg.wordsMeaning + "</strong><br /><br />" +
@@ -1377,6 +1407,59 @@
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
+      } else if (visualKey === "cylinder") {
+        const rxC = 44, ryC = 14, hC = 64;
+        const topY = cy - hC / 2, botY = cy + hC / 2;
+        ctx.strokeStyle = "#2563eb";
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.ellipse(cx, topY, rxC, ryC, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx, botY, rxC, ryC, 0, 0, Math.PI);
+        ctx.stroke();
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.ellipse(cx, botY, rxC, ryC, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawSegmentInstant(cx - rxC, topY, cx - rxC, botY, "#2563eb", 2.3, false);
+        drawSegmentInstant(cx + rxC, topY, cx + rxC, botY, "#2563eb", 2.3, false);
+        ctx.font = "16px 'Caveat', cursive";
+        ctx.fillStyle = "#1f2937";
+        ctx.fillText("Circular bases + curved side", cx - 64, botY + 30);
+      } else if (visualKey === "cone") {
+        const rxC = 44, ryC = 13, baseY = cy + 32, apexY = cy - 44;
+        ctx.strokeStyle = "#047857";
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY, rxC, ryC, 0, 0, Math.PI);
+        ctx.stroke();
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY, rxC, ryC, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawSegmentInstant(cx, apexY, cx - rxC, baseY, "#047857", 2.3, false);
+        drawSegmentInstant(cx, apexY, cx + rxC, baseY, "#047857", 2.3, false);
+        ctx.font = "16px 'Caveat', cursive";
+        ctx.fillStyle = "#1f2937";
+        ctx.fillText("Apex", cx - 14, apexY - 6);
+      } else if (visualKey === "sphere") {
+        const r = 46;
+        ctx.strokeStyle = "#6d28d9";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r, 14, 0, 0, Math.PI);
+        ctx.stroke();
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r, 14, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
       ctx.restore();
     }
@@ -1814,7 +1897,16 @@
       return null;
     }
 
-    // Includes 'describe' and 'define' so 'describe square' behaves identically to 'explain square'
+    function detectSolid3dKey(text) {
+      if (flowState.selectedSubject !== "Maths") return null;
+      const t = String(text || "").toLowerCase();
+      const keys = Object.keys(SOLID_3D_LIBRARY);
+      for (let i = 0; i < keys.length; i++) {
+        if (t.includes(keys[i])) return keys[i];
+      }
+      return null;
+    }
+
     function isQuestionOrTeachRequest(text) {
       const t = String(text || "").trim().toLowerCase();
       return (
@@ -1889,8 +1981,10 @@
 
       const normKey = normalizeQuestionKey(text);
       const specKey = detectSpecificQaKey(text);
-      const shapeKey = (!specKey && /^(teach|explain|describe|define|show|draw)\b/.test(lower)) ? detectShapeKey(text) : null;
-      const topicKey = specKey || shapeKey;
+      const isExplainOrDescribe = /^(teach|explain|describe|define|show|draw|what is|tell me about)\b/.test(lower);
+      const shapeKey = (!specKey && isExplainOrDescribe) ? detectShapeKey(text) : null;
+      const solidKey = (!specKey && !shapeKey && isExplainOrDescribe) ? detectSolid3dKey(text) : null;
+      const topicKey = specKey || shapeKey || solidKey;
       const cacheLookupKey = "G" + flowState.selectedGrade + "::" + flowState.selectedSubject + "::" + (topicKey ? ("topic::" + topicKey) : ("q::" + normKey));
 
       const pauseNote = wasMidLesson ? "Let's pause our lesson for a moment and answer your question first.\n\n" : "";
@@ -1907,15 +2001,17 @@
       if (topicKey || isQuestionOrTeachRequest(text)) {
         const specInfo = specKey ? SPECIFIC_QA_LIBRARY[specKey] : null;
         const shapeInfo = (!specInfo && shapeKey) ? SHAPE_LIBRARY[shapeKey] : null;
+        const solidInfo = (!specInfo && !shapeInfo && solidKey) ? SOLID_3D_LIBRARY[solidKey] : null;
+        const matchedInfo = specInfo || shapeInfo || solidInfo;
 
         setTutorMotionState("thinking");
         document.getElementById("tutorState").textContent = "● Explaining...";
 
-        let title = specInfo ? specInfo.title : (shapeInfo ? (shapeInfo.name + " — Quick Look") : (flowState.selectedSubject + " — Answer"));
-        let bullets = specInfo ? specInfo.bullets : (shapeInfo ? shapeInfo.bullets : ["• Direct answer for " + flowState.selectedChapter]);
-        let speakMsg = specInfo ? specInfo.speak : (shapeInfo ? shapeInfo.speak : "");
+        let title = matchedInfo ? (matchedInfo.title || (matchedInfo.name + " — Quick Look")) : (flowState.selectedSubject + " — Answer");
+        let bullets = matchedInfo ? matchedInfo.bullets : ["• Direct answer for " + flowState.selectedChapter];
+        let speakMsg = matchedInfo ? matchedInfo.speak : "";
 
-        if (!specInfo && !shapeInfo) {
+        if (!matchedInfo) {
           const aiData = await fetchGeminiSpecificAnswer(text);
           if (aiData && aiData.outOfScope) {
             setTutorMotionState("idle");
